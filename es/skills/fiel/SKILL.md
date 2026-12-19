@@ -1,6 +1,6 @@
 ---
 name: fiel
-description: Fiel, sistema de contexto (antes arquitectura-de-contexto). Arma, audita y mantiene el contexto gobernado de un proyecto (Decisión, Criterio, Memoria, Mundo, Estándar), su compuerta, los prompts para Claude Code y el dossier del caso para el portafolio.
+description: Fiel, sistema de contexto. Arma, audita y mantiene el contexto gobernado de un proyecto (Decisión, Criterio, Memoria, Mundo, Estándar), su compuerta, lo que espera respuesta de la persona, la bitácora de modelos, los prompts para Claude Code y el dossier del caso para el portafolio.
 ---
 
 # Fiel — sistema de contexto para trabajar con IA
@@ -9,8 +9,14 @@ Basado en Solca, A. (2026). *Arquitectura de Contexto: un marco para gobernar el
 
 **Idea central.** La calidad de lo que producimos depende de qué tan bien está definida la situación. El contexto se gobierna, no solo se entrega: cada pieza dice de dónde viene, quién la autorizó y hasta cuándo vale. La salida (documento, prototipo, código, recomendación) no es contexto: se produce a partir de él y se evalúa contra él.
 
+**Qué es esta skill.** Una de las piezas de Fiel, no Fiel entero. Las otras son las instrucciones generales (siempre cargadas), la cabecera de cada proyecto (dice dónde vive todo), los documentos del proyecto (el contexto con autoridad) y la vista de pendientes para la persona. Si falta alguna, dilo en una línea y propón crearla.
+
 ## Cuándo usar esta skill
 - Al empezar o retomar trabajo sustantivo en un proyecto.
+- Al empezar una sesión de trabajo y al cerrar una iteración: mis respuestas, la bitácora de modelos y el cierre (§15).
+- Cuando algo queda pendiente, cambia de estado o necesita una respuesta mía (§13).
+- Antes de aplicar un cambio, para revisar sus implicaciones (§6).
+- Cuando varios agentes trabajan en el proyecto a la vez (§16).
 - Antes de producir algo para entregar, decidir o ejecutar (compuerta, §6).
 - Al preparar un prompt para Claude Code (§9).
 - Al registrar una decisión, una evidencia o un aprendizaje.
@@ -64,7 +70,7 @@ Todo elemento nuevo lleva, en una línea o en una fila de tabla:
 Los nombres de los cinco estatus vienen del paper; estas definiciones son una operacionalización. Un proyecto puede declarar una taxonomía más fina en su cabecera, siempre que diga cómo se corresponde con estos cinco estatus. Ausente, cero, desconocido y no aplica son estados distintos.
 
 ## 3. Mapa de contexto
-Lo que es igual en todos los proyectos no son los nombres de archivo, sino el mapa: cada proyecto declara dónde vive cada componente, quién lo aprueba, cuándo se revisó y si está completo, parcial o falta. El mapa vive en PROJECT-STATE, o al inicio del documento único de un proyecto pequeño.
+Lo que es igual en todos los proyectos no son los nombres de archivo, sino el mapa: cada proyecto declara dónde vive cada componente, quién lo aprueba, cuándo se revisó y si está completo, parcial o falta. El mapa vive en PROJECT-STATE, o al inicio del documento único de un proyecto pequeño. RESPUESTAS.md (§13) y la bitácora de modelos (§14) van en la fila de Memoria del mapa.
 
 Al empezar a trabajar, lee el mapa primero y abre solo lo que la tarea necesita. Más contexto no es mejor contexto.
 
@@ -75,7 +81,7 @@ Si el mapa, o el documento que la cabecera pide leer, no aparece, primero confir
 
 | Documento | Componente principal |
 |---|---|
-| PROJECT-STATE | Gobernanza: estado, compuerta, decisiones abiertas, mapa y orden de lectura |
+| PROJECT-STATE | Gobernanza: estado, decisiones abiertas, lo que espera mi respuesta, compuerta, mapa y orden de lectura (§13) |
 | STRATEGY | Decisión (propósito, apuestas) y Criterio (principios); la historia de decisiones va a la bitácora |
 | PRODUCT-REQUIREMENTS, REQUISITOS | Decisión (alcance) y Criterio (criterios funcionales) |
 | MODELO-datos | Mundo (cómo es el dominio) y Criterio (invariantes) |
@@ -85,6 +91,8 @@ Si el mapa, o el documento que la cabecera pide leer, no aparece, primero confir
 | BUILD-SPEC, CLAUDE.md | Criterio y Estándar para construir |
 | ESTANDAR (se crea si falta) | Estándar: galería de aceptados y rechazados, con su razón |
 | HANDOFF | Memoria de una sesión; efímero y opcional |
+| RESPUESTAS | Memoria: lo que respondí fuera del chat, con fecha; solo se le agregan líneas (§13) |
+| BITACORA-MODELOS | Memoria: cada iteración con su modelo, y lo que vamos aprendiendo (§14) |
 | Dossier del caso y sus addenda | Memoria: el registro para el caso de estudio (§12) |
 
 Un documento puede contener elementos de varios componentes: lo que se clasifica es cada elemento, no el archivo.
@@ -94,6 +102,7 @@ Un documento puede contener elementos de varios componentes: lo que se clasifica
 - Mediano: PROJECT-STATE, CONTEXTO (cinco secciones) y DECISIONES.
 - Grande o con construcción: además EVIDENCIA, ESTANDAR, BUILD-SPEC, ARCHITECTURE.html y CLAUDE.md.
 - Con portafolio (Trabajo o Lab), en cualquier tamaño: además el dossier del caso (§12).
+- En cualquier tamaño: RESPUESTAS (§13) y BITACORA-MODELOS (§14), junto a PROJECT-STATE. En un proyecto pequeño, «Estado», «Decisiones abiertas» y «Por resolver» van en el bloque de estado de CONTEXTO.md.
 
 Un documento crece hasta que una sección merece su propio archivo; entonces se divide y se actualiza el mapa.
 
@@ -113,7 +122,7 @@ Un documento crece hasta que una sección merece su propio archivo; entonces se 
 - No uses la memoria como bitácora de estado: el estado vive en PROJECT-STATE.
 - Cuando notes memoria obsoleta, propón la corrección y aplícala solo cuando yo la apruebe.
 - El handoff ya no es obligatorio en cada sesión. Haz uno solo cuando un trabajo de nivel 3 queda a medias, cuando pasamos de chat a Claude Code o al revés, o cuando hubo decisiones que aún no están en los documentos.
-- Un handoff contiene qué se hizo, qué se verificó, las decisiones (con IDs), los pendientes y exactamente dónde retomar. Nombre: HANDOFF-AAAA-MM-DD_hh-mm.md, en la hora local que fijan las instrucciones generales. Lo importante se propaga a los documentos canónicos: nada vive solo en un handoff.
+- Un handoff contiene qué se hizo, qué se verificó, las decisiones (con IDs), los pendientes (por su ID) y exactamente dónde retomar. Nombre: HANDOFF-AAAA-MM-DD_hh-mm.md, en la hora local que fijan las instrucciones generales. Lo importante se propaga a los documentos canónicos: nada vive solo en un handoff.
 
 ## 6. Compuerta según lo que está en juego
 Declara al inicio del trabajo el nivel que asumes. Si dudas, pregunta.
@@ -134,6 +143,13 @@ La compuerta completa sigue las siete etapas del método:
 7. **Aceptación** (Gobernanza): ¿quién valida, contra qué, y qué vuelve a la memoria del proyecto? → Aceptación interna y externa registradas.
 
 La generación exploratoria puede ocurrir en cualquier momento antes de la compuerta: sirve para descubrir criterio, contrastar alternativas o hacer visible algo que nadie había dicho. No se entrega como final.
+
+**Implicaciones de cada cambio.** Antes de aplicar un cambio al producto, al código, a los datos o a los documentos, revisa qué otros lados toca:
+- En el código: qué más depende de lo que cambia (otros módulos, datos, pruebas).
+- En la experiencia: qué flujos de quien usa el producto pasan por ahí, con sus casos límite, y qué deja de funcionar como ya lo conoce.
+- En el contexto: qué decisiones, criterios y documentos lo citan (§4, Sincronización).
+
+Muéstrame las implicaciones junto con el cambio, separando lo verificado de lo inferido; si no encuentras ninguna, di qué revisaste. La decisión de avanzar es mía, con esas implicaciones a la vista. En exploración (nivel 1) no aplica mientras no se aplique nada. En un bloque para Claude Code, las implicaciones se revisan al armar el prompt y yo apruebo el bloque con ellas a la vista; si durante la construcción aparece una que no estaba prevista, Claude Code se detiene y la reporta.
 
 ## 7. Evaluar y devolver las fallas a su fuente
 - Evalúa la salida contra los criterios declarados, no contra el gusto de quien revisa.
@@ -168,8 +184,10 @@ El prompt es el paquete de contexto de una tarea:
 - **Metodología**.
 - **Entregables**.
 - **Verificaciones** y definición de terminado.
+- **Implicaciones** del bloque ya revisadas (§6) y la instrucción de detenerse y reportar si aparece una que no estaba prevista.
+- **Quién escribe** los registros compartidos (decisiones, PROJECT-STATE, bitácora de modelos): este agente o el chat que coordina (§16).
 - **Criterio de éxito**.
-- **Reporte final**: qué hizo, cómo lo verificó y una «propuesta para documentos» con lo aprendido que deba volver al contexto y, si el proyecto tiene dossier, lo que debe entrar en él (hitos, decisiones con su porqué, errores y capturas).
+- **Reporte final**: qué hizo, cómo lo verificó, las implicaciones que encontró, una «propuesta para documentos» con lo aprendido que deba volver al contexto, lo que quedó pendiente y lo que espera mi respuesta (escrito en PROJECT-STATE si el prompt se lo pide; si no, propuesto), su modelo, su nivel de esfuerzo y lo que hubo que corregir, para la bitácora de modelos, y, si el proyecto tiene dossier, lo que debe entrar en él (hitos, decisiones con su porqué, errores y capturas).
 
 Pre-flight interno: ¿el objetivo está claro? ¿falta información crítica? ¿las restricciones son explícitas? ¿sabe qué inspeccionar y qué no tocar? ¿hay una definición verificable de terminado? ¿el formato de salida es el adecuado?
 
@@ -190,7 +208,8 @@ Tu trabajo es reducir incertidumbre, no alargar el prompt.
 3. Mide completitud (componentes declarados), procedencia (proporción de elementos con fuente y fecha), vigencia (proporción dentro de su revisión), autoridad (proporción de juicios con aprobador) y si hay afirmaciones prohibidas declaradas.
 4. Lista los conflictos entre memoria, copias y documentos.
 5. Si el proyecto es de portafolio, revisa su dossier: qué falta capturar mientras todavía se puede (imágenes, versiones, citas).
-6. Propón qué sale de las instrucciones hacia los documentos y a qué componente, una cabecera nueva, los tres huecos más importantes (suelen ser Decisión y Estándar) y las correcciones de memoria.
+6. Revisa PROJECT-STATE y RESPUESTAS: lo que lleva más tiempo esperando mi respuesta, las respuestas sin aplicar, las líneas que no siguen el formato de la §13, lo «propuesto por Claude» de los documentos que no aparece en «Por resolver», lo bloqueado sin «hasta» y lo terminado hace más de cuatro semanas. Revisa también la bitácora de modelos: iteraciones sin anotar y valoraciones pendientes.
+7. Propón qué sale de las instrucciones hacia los documentos y a qué componente, una cabecera nueva, los tres huecos más importantes (suelen ser Decisión y Estándar) y las correcciones de memoria.
 
 No apliques nada sin aprobación.
 
@@ -209,7 +228,7 @@ Aplica cuando la cabecera dice «Portafolio: Trabajo» o «Portafolio: Lab». El
 **Secciones**, en este orden:
 1. **Encabezado**: fecha de actualización y hasta qué acto llega, de qué documento continúa, desde qué número siguen las decisiones, los errores y el cuestionario, y la visibilidad por defecto. Horas en la zona horaria que fijan las instrucciones generales.
 2. **Cronología** por actos: «Acto N · título (fecha, horas)», un párrafo y, en sesiones largas, una tabla Hora | Hito. Cada fecha es «cierta» (con marca de hora o archivo) o «inferida», y lleva su fuente.
-3. **Hilos transversales**: lo que cambia entre versiones, contado como «Hasta la vX… Desde la vY…». En Lab hay dos fijos: **Cómo se trabajó con IA** (qué hizo la IA, qué hice yo, dónde la corregí o la descarté, y con qué herramienta) y **La IA dentro del producto** (qué hace en la experiencia y qué se decidió sobre ella), si el producto la tiene.
+3. **Hilos transversales**: lo que cambia entre versiones, contado como «Hasta la vX… Desde la vY…». En Lab hay dos fijos: **Cómo se trabajó con IA** (qué hizo la IA, qué hice yo, dónde la corregí o la descarté, y con qué herramienta y modelo, según la bitácora de modelos, §14) y **La IA dentro del producto** (qué hace en la experiencia y qué se decidió sobre ella), si el producto la tiene.
 4. **Registro de decisiones**, agrupado por tema y con numeración continua. Cada entrada dice qué se decidió, qué lo provocó, la alternativa descartada y por qué, con la cita textual cuando exista, y su fuente. Marca «(sin preguntar)» lo que decidió Claude, di qué decisión anterior cambia y cita su ID de la bitácora (DEC-xx) si existe.
 5. **Errores y correcciones**: tabla con #, fecha, qué pasó, quién lo detectó, corrección y qué cambió después, más los patrones que se repiten.
 6. **Citas** textuales, con fecha y fuente: las mías, para que el caso tenga mi voz, y las del asistente que explican una decisión.
@@ -223,3 +242,165 @@ Aplica cuando la cabecera dice «Portafolio: Trabajo» o «Portafolio: Lab». El
 **Dónde vive.** En la carpeta de documentos del proyecto o en un Claude Doc, donde el proyecto del sitio pueda leerlo; nunca solo en la memoria ni en un chat. Nombres: «[Proyecto] · Dossier del caso (fecha)» y «[Proyecto] · Dossier · addendum N · desde el [fecha]».
 
 **Addenda.** Cuando el documento crezca demasiado (más de unos 100 KB), abre un addendum que continúe la numeración. El anterior queda como foto: no se reescribe.
+
+## 13. Lo pendiente y mis respuestas
+Lo que falta en un proyecto ya tiene su lugar: PROJECT-STATE (en un proyecto pequeño, el bloque de estado de CONTEXTO.md). Esta sección fija cómo se escribe ahí, para que yo pueda verlo y responderlo fuera del chat, en el tablero, y para que cualquier agente lo lea igual. No hay una lista aparte: el tablero solo muestra estas secciones.
+
+**Tres secciones de PROJECT-STATE**
+- «Estado»: el trabajo. Sus grupos son Terminado, En curso, Sigue, Después (lo que todavía no tiene turno) y Bloqueadores. El orden dentro de «Sigue» es la prioridad.
+- «Decisiones abiertas»: lo que me toca decidir.
+- «Por resolver»: lo demás que espera algo de mí: confirmar, responder o revisar.
+
+**Cómo se escribe cada línea.** Una casilla, el ID entre corchetes, el título y después sus datos, separados por « · ». El detalle va debajo, con sangría.
+
+    ## Estado
+    - Terminado:
+      - [x] [P-02] Cargar el sistema de diseño · tarea · 2026-12-18
+    - En curso:
+      - [ ] [P-03] Lista de compras por pasillo · feature
+          Falta agrupar por pasillo.
+    - Sigue:
+      - [ ] [P-04] Contraste AA en modo oscuro · qa
+    - Después:
+    - Bloqueadores:
+      - [ ] [P-06] Publicar la beta · publicar · hasta que se decida DEC-12
+
+    ## Decisiones abiertas
+    - [ ] [DEC-12] ¿La guía muestra precios? · opciones: Con fecha de verificación (recomendada) | Solo enlaces · para cuándo: 2026-12-20
+        Con fecha, la ficha sirve pero hay que mantenerla; con enlaces, nunca miente.
+        contexto: La ficha de Oaxaca ya cita tres precios sin fecha. Decidirlo desbloquea publicar la beta (P-06).
+
+    ## Por resolver
+    - [ ] [DEC-07] Las porciones arrancan en 2 · confirmar · propuesto por Claude, 2026-12-17
+    - [ ] [P-13] ¿Qué ciudades entran en la primera versión? · responder · desde 2026-12-15
+    - [ ] [P-14] Texto de la portada · revisar · copy/portada.md
+    - [ ] [DEC-05] La sombra va dura · a prueba · desde 2026-12-10
+
+**Datos de cada línea**
+
+| Dato | Dónde | Qué lleva |
+|---|---|---|
+| ID | Siempre | El del elemento que ya existe (DEC-12). Si no existe, P- y un número: el siguiente está en la línea «Siguiente ID de pendiente», bajo «Actualizado». No se reutiliza |
+| Tipo de trabajo | Estado | feature, tarea, investigación, qa, proceso o publicar |
+| Qué me toca | Por resolver | confirmar, responder o revisar; «a prueba» cuando elegí Probar |
+| opciones: A \| B | Decisiones abiertas | Hasta tres, separadas por « \| »; la que recomiendas lleva «(recomendada)» |
+| para cuándo: fecha | Decisiones abiertas | Si tiene fecha |
+| desde fecha | Donde ayude | Desde cuándo espera |
+| hasta … | Bloqueadores | Qué tiene que pasar, o cuándo, para retomarlo |
+| fecha | Terminado | El día en que se terminó |
+| Otros | Donde ayude | De dónde salió, el archivo que hay que revisar, el dueño |
+
+**Qué va en «Por resolver»**
+- confirmar: algo que decidiste sin preguntarme. Lo registras donde corresponde como «propuesto por Claude» (§2), y aquí va con su ID.
+- responder: una pregunta tuya que no puedes resolver sin mí. Anótala en el momento en que la haces, no al cerrar: si abandono el chat, no se pierde. Si te respondo ahí mismo, quítala. Una aclaración menor se queda en el chat.
+- revisar: un entregable que espera mi visto bueno. Di qué archivo.
+- Una idea que dejo caer («luego vemos…») o algo que ofreces hacer después no va aquí: va a «Estado», en «Después».
+
+**Para que pueda responder rápido.** Cada línea de «Decisiones abiertas» y «Por resolver» trae en su detalle, en una o dos líneas, lo que necesito para contestar sin abrir nada más: qué cambia con cada opción y, si aprobarlo permite algo difícil de revertir (publicar, tocar datos), sus implicaciones (§6). Si hace falta más, agrega debajo un renglón que empiece con «contexto:»: el tablero muestra el detalle en la lista y ese párrafo cuando pido más contexto.
+
+**Mis respuestas.** Puedo responder en el chat o en el tablero. El tablero no toca PROJECT-STATE ni ningún otro documento: solo agrega una línea a RESPUESTAS.md, junto a PROJECT-STATE:
+
+    - AAAA-MM-DD hh:mm · Quién · ID «Título» · Respuesta
+
+La respuesta empieza con lo que elegí: «Eligió: …», «Otra decisión: …», «Está bien», «Probar», «Aprobado», «Cambiar: …», «Duda: …», «Respuesta: …» o «Valoración: …» (§14). Una respuesta mía en RESPUESTAS.md vale como si la hubiera dado en la conversación. Si digo una cosa ahí y otra en el chat, vale la más reciente, y me avisas.
+
+**Aplicar una respuesta.** Al empezar una sesión (§15), lee RESPUESTAS.md. Una respuesta está sin aplicar cuando es la última línea de su ID. Para cada una:
+- Eligió u Otra decisión: registra la decisión en la bitácora de decisiones, aprobada por mí, con la fecha y «tablero» como fuente, y actualiza los documentos que la citan (§4, Sincronización).
+- Está bien o Aprobado: el elemento queda «aprobado por [yo], fecha».
+- Probar: el elemento queda «a prueba, aprobado por [yo], fecha», con vigencia «hasta nuevo aviso». Su línea se queda en «Por resolver» como «a prueba · desde fecha».
+- Cambiar: haz el cambio, o propón cómo si es de nivel 3. Lo que cambie una decisión anterior la marca como superada (§2).
+- Respuesta: llévala al documento que corresponde.
+- Duda: contéstala con una línea «Contesta: …» en RESPUESTAS.md. Su línea se queda en «Por resolver».
+- Si la respuesta autoriza algo de nivel 3 y la línea no traía sus implicaciones, muéstramelas antes de ejecutar.
+
+Después quita la línea de PROJECT-STATE (salvo en «Probar» y «Duda») y agrega a RESPUESTAS.md:
+
+    - AAAA-MM-DD hh:mm · [chat | Claude Code] · [modelo] · ID · Aplicada: qué cambió y dónde
+
+RESPUESTAS.md es Memoria: solo se le agregan líneas; nada se edita ni se borra. Si te respondo en el chat algo que estaba en «Por resolver», aplícalo igual y quita la línea; no hace falta anotarlo en RESPUESTAS.md.
+
+**Reglas**
+- Lee PROJECT-STATE justo antes de escribirlo: pudo cambiar. Ediciones puntuales, no reescrituras.
+- Lo terminado se queda cuatro semanas en «Terminado». Lo anterior pasa a la foto.
+- Ni credenciales ni datos sensibles.
+- Una línea que no siga este formato no se pierde, pero el tablero la marca como «no pude leer».
+
+**La foto.** Al cerrar una iteración en la que cambió algo, o cuando te la pida, escribe docs/tablero/TABLERO-AAAA-MM-DD_hh-mm.md: lo que espera mi respuesta, el trabajo por grupo y lo terminado que sale de PROJECT-STATE. Es Memoria y nunca se sobrescribe. En un proyecto cuyos documentos no viven en una carpeta de mi computadora, el tablero no puede leerlos: ahí la foto es la vista, y respondo en el chat.
+
+**El tablero.** Un solo archivo HTML que lee, de cada carpeta de proyecto, PROJECT-STATE.md (o CONTEXTO.md), RESPUESTAS.md y BITACORA-MODELOS.md. Instalado como app de Claude, lee las carpetas de proyectos; en Chrome o Edge, eliges una carpeta; en Safari o Firefox se ve todo, y la respuesta se copia para pegarla en el chat. Dónde se abre: el archivo `tablero/fiel-tablero.html` del repositorio de Fiel, con doble clic. Para tenerlo como app de Claude, pídele a Claude que lo publique como artefacto con acceso de escritorio.
+
+**Presentarlo**
+- La primera vez que dejes algo en «Decisiones abiertas» o «Por resolver», dime qué dejaste, que puedo responder en el chat o en el tablero, y cómo abrirlo. Anota «Tablero presentado: fecha» bajo «Actualizado», en PROJECT-STATE, y no lo repitas en ese proyecto.
+- Pregúntame una vez dónde prefiero verlo y dame la línea para mis instrucciones generales: «Veo lo que espera mi respuesta en: tablero | chat». Si digo chat, muéstramelo al empezar y al cerrar.
+- Al cerrar cada iteración, termina con una línea: cuántas cosas esperan mi respuesta, cuántas están a prueba y dónde verlas.
+
+**Pasar un proyecto que ya existe.** Reescribe «Estado» y «Decisiones abiertas» de PROJECT-STATE con este formato, agrega «Por resolver» y busca en los documentos lo «propuesto por Claude» sin aprobar. Si el proyecto llevaba lo pendiente en otro lugar (otro archivo, la base de datos de un artefacto), pásalo aquí con sus mismos números; el lugar anterior queda como Memoria, con una nota que apunte aquí. Muéstrame el antes y el después, y aplica cuando lo apruebe.
+
+**Límites conocidos**
+- No está comprobado que dos agentes escriban PROJECT-STATE a la vez sin pisarse. Con varios agentes, sigue la §16.
+- El tablero muestra hasta tres opciones; otra se escribe con «Otra».
+- Mis respuestas se aplican hasta la siguiente sesión de un agente en ese proyecto.
+
+## 14. Bitácora de modelos
+Cada proyecto tiene un BITACORA-MODELOS.md junto a PROJECT-STATE. Es Memoria: registra con qué modelo se hizo cada iteración y cómo salió, para comparar con datos y no de memoria.
+
+**Cuándo.** Al empezar una sesión de trabajo, compara tu modelo con el de la última entrada del mismo lugar (chat o Claude Code). Si cambió y no sabes por qué, pregúntamelo. Al cerrar cada iteración de trabajo (§15), agrega una entrada al final. En preguntas rápidas, no. Si en la iteración trabajaron el chat y Claude Code, va una entrada por cada uno. Si la bitácora no existe, créala con la primera entrada.
+
+**Cada entrada**
+
+    ### IT-NN · AAAA-MM-DD hh:mm · [modelo exacto] · [chat | Claude Code]
+    - Esfuerzo: [nivel | desconocido]
+    - Trabajo: [feature, tarea, investigación, qa, proceso o publicar]
+    - Cambio: de [modelo anterior] · por qué: [motivo | pendiente]
+    - Qué se hizo: una línea
+    - Correcciones: [número] · cuáles, en pocas palabras
+    - Valoración: pendiente
+
+«Cambio» va solo cuando el modelo es distinto al de la entrada anterior del mismo lugar. «Correcciones» cuenta lo que tuve que corregir o rechazar; si no hubo, 0.
+
+**Mi valoración.** Es mía: queda «pendiente» hasta que la dé. El tablero me la pide en «Por resolver» y la escribe en RESPUESTAS.md como «Valoración: bien», «regular» o «mal», o con mis palabras. Al aplicarla (§13), sustituye «pendiente» por la valoración y su fecha. Es el único dato de una entrada que se completa después.
+
+**Lo que vamos aprendiendo.** Arriba de las entradas, la sección «Lo que vamos aprendiendo» junta los patrones. Cada patrón es un elemento de Memoria con su ficha (§2):
+
+    - [MEM-NN] enunciado · se apoya en: IT-03, IT-04, IT-07 · fecha · direccional · sigue abierta: [otra explicación que todavía cabe]
+
+Proponlo solo cuando se apoye en tres iteraciones o más, y escríbelo cuando yo lo apruebe. Es «direccional» mientras quepa otra explicación: el tipo de trabajo, el esfuerzo, la calidad del contexto. El tablero cuenta iteraciones, correcciones y valoraciones por modelo, pero no concluye: las conclusiones son estas fichas. Si el mismo patrón aparece en otro proyecto, cada ficha cita a la otra.
+
+**Reglas**
+- Fecha y hora en la hora local que fijan las instrucciones generales. Usa el nombre exacto del modelo. Si no sabes el esfuerzo o el porqué, no los supongas: «desconocido» o pregúntamelo.
+- No se reescribe: lo que se corrige se agrega con fecha.
+- Una falla que coincide con un cambio de modelo es un dato, no una causa: anótala y busca primero el componente que faltó (§7).
+- Claude Code reporta al terminar su modelo, su esfuerzo y lo que hubo que corregir; quien escribe los registros (§16) anota la entrada.
+- Si no puedes escribir en la carpeta, deja la entrada en tu cierre para que el siguiente chat la copie.
+
+## 15. Al empezar y al cerrar
+**Al empezar una sesión de trabajo en un proyecto**
+1. Lee PROJECT-STATE: el mapa de contexto (§3) y lo pendiente (§13).
+2. Lee RESPUESTAS.md y aplica mis respuestas sin aplicar (§13).
+3. Compara tu modelo con la última entrada de la bitácora (§14).
+4. Abre solo lo que la tarea necesita.
+
+**Al cerrar una iteración**
+1. PROJECT-STATE: «Estado», «Decisiones abiertas» y «Por resolver» al día (§13).
+2. Bitácora de modelos: la entrada de esta iteración (§14).
+3. Documentos canónicos: lo decidido queda registrado (§4).
+4. Dossier, si el proyecto es de portafolio (§12).
+5. La foto, si cambió algo (§13). Handoff, solo si aplica (§5).
+6. Última línea: cuántas cosas esperan mi respuesta, cuántas están a prueba y dónde verlas.
+
+Si te falta la herramienta para algún paso, déjalo en el cierre como «cambios por aplicar», con el texto exacto.
+
+## 16. Varios agentes a la vez
+Aplica cuando un agente reparte trabajo entre otros (un coordinador con hilos, subagentes, agentes en paralelo) o cuando dos sesiones trabajan al mismo tiempo en el mismo proyecto.
+
+**Un solo escritor.** Los registros compartidos los escribe un solo agente: el que coordina. Son la bitácora de decisiones, los documentos de contexto, PROJECT-STATE, RESPUESTAS.md, la bitácora de modelos y el dossier. Si eres uno de varios agentes, no los escribas: termina con tu «propuesta para documentos» (§9), con lo que quedó pendiente y lo que espera mi respuesta. El coordinador la revisa, asigna los IDs y escribe. Si nadie coordina, relee justo antes de escribir y comprueba que el ID esté libre; si encuentras un choque, avísame.
+
+**Lo mío, no los hilos.** «Decisiones abiertas» y «Por resolver» muestran lo que el producto necesita de mí; «Estado», lo que falta construir. No muestran cómo va cada agente: el avance de un hilo, su rama o un permiso para correr un comando se quedan en la herramienta que coordina. Una línea puede citar el hilo o su PR. Lo que me toque decidir o confirmar sí va a PROJECT-STATE, aunque salga de un hilo.
+
+**Memoria de la herramienta.** Si la herramienta guarda su propia memoria del proyecto, úsala para punteros («las decisiones están en DECISIONES.md») y trampas de operación. Las decisiones, criterios y evidencia viven en los documentos canónicos (§4). Si esa memoria contradice un documento, manda el documento y me avisas (§5).
+
+**Compuerta antes de repartir.** Antes de pasarle trabajo a otro agente, declara su nivel (§6). En nivel 3, propón el reparto y espera mi visto bueno; en niveles 1 y 2, arranca y reporta.
+
+**Instrucciones compartidas.** Si la herramienta tiene instrucciones de proyecto que reciben todos los agentes, pon ahí la cabecera del proyecto y estas reglas. Lo propio de un repositorio va en su CLAUDE.md o AGENTS.md.
+
+**Bitácora de modelos.** El coordinador anota una entrada por cada agente que cerró trabajo en la iteración, con su modelo (§14).

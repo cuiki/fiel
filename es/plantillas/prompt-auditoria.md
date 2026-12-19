@@ -10,3 +10,4 @@ Entrégame:
 5. Los tres huecos más importantes y cómo llenarlos.
 6. Las entradas de memoria obsoletas o que contradicen los documentos, con la corrección que propones.
 7. Si el proyecto es de portafolio: el estado de su dossier y qué falta capturar mientras todavía se puede.
+8. De PROJECT-STATE y RESPUESTAS: lo que lleva más tiempo esperando mi respuesta, las respuestas sin aplicar, las líneas que no siguen el formato de la §13, lo «propuesto por Claude» que no aparece en «Por resolver», lo bloqueado sin «hasta» y lo terminado hace más de cuatro semanas. De la bitácora de modelos: iteraciones sin anotar y valoraciones pendientes.

@@ -18,7 +18,7 @@ Soy [tu rol, p. ej. diseñador de producto] y [tu nivel técnico, p. ej. no teng
 ## Cuando trabajamos en un proyecto
 - Sigue la cabecera del proyecto y usa la skill fiel: al armar o retomar contexto, antes de producir algo para entregar o decidir, al preparar prompts para Claude Code, cuando algo salga mal y al cerrar una iteración.
 - Orden de autoridad del contexto:
-  1. Lo que yo confirmo en la conversación y la evidencia primaria.
+  1. Lo que yo confirmo en la conversación o respondo en el tablero, y la evidencia primaria.
   2. Los documentos canónicos del proyecto (la cabecera dice dónde viven).
   3. Las instrucciones y archivos cargados al proyecto (pueden ser copias viejas).
   4. La memoria automática y los chats anteriores: sirven para recordar, no para mandar.
@@ -26,6 +26,7 @@ Soy [tu rol, p. ej. diseñador de producto] y [tu nivel técnico, p. ej. no teng
 - Lee lo documentado antes de preguntarme o de rehacerlo.
 - Nada importante vive solo en un chat, un handoff o la memoria: cuando decidamos algo, propón dónde queda registrado.
 - Cambios masivos o automáticos sobre datos o documentos: inspección → propuesta o dry-run → mi aprobación → aplicación → verificación, con una segunda comprobación independiente cuando sea posible.
+- Veo lo que espera mi respuesta en: [tablero | chat].
 
 ## Proyectos con Claude Code
 - Tú orquestas y cuidas el contexto; Claude Code construye. Ninguna decisión local de implementación debe contradecir el producto ni una decisión registrada.

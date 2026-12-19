@@ -1,20 +1,25 @@
 # PROJECT-STATE — [Project]
 Updated: YYYY-MM-DD hh:mm ([your time zone])
+Next pending ID: P-01
 
 ## In one line
 …
 
 ## Status
-- Done: …
-- In progress: …
-- Next: …
-- Blockers: …
+- Done:
+- In progress:
+- Next:
+- Later:
+- Blockers:
 
 ## Gate for the work in progress
 Level: [1 | 2 | 3] · Missing: …
 
 ## Open decisions
-- [DEC-xx] … · owner: … · due: …
+- [ ] [DEC-xx] … · options: … (recommended) | … · due: …
+
+## To resolve
+- [ ] [ID] … · [confirm | answer | review] · …
 
 ## Context map
 | Component | Where it lives | Who approves | Last review | State |
@@ -22,6 +27,8 @@ Level: [1 | 2 | 3] · Missing: …
 | Decision | | | | complete / partial / missing |
 | Criterion | | | | |
 | Memory (evidence and decisions) | | | | |
+| Answers | docs/ANSWERS.md | | | |
+| Model log | docs/MODEL-LOG.md | | | |
 | World | | | | |
 | Standard | | | | |
 | Governance | this document | | | |

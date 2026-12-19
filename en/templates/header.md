@@ -7,7 +7,7 @@ My general instructions and the fiel-en skill apply. This header adds only what 
 - **Your role here:** [e.g. orchestrator and product architect | design collaborator | strategy consultant | critical reviewer]
 - **Who approves what:** me → …; [client or role] → …
 - **Where the truth lives:** [local repo or folder | Claude Docs | …]. Written by: [Claude Code | Claude with folder access | me]. Files uploaded to the project are reference copies.
-- **To start:** read PROJECT-STATE (status, gate and context map). If you can't open it, ask me for access; if it really doesn't exist yet, the project is just starting: propose creating it.
+- **To start:** read PROJECT-STATE (status, gate and context map) and apply my answers from ANSWERS.md. If you can't open it, ask me for access; if it really doesn't exist yet, the project is just starting: propose creating it.
 - **Default gate:** level [1 · exploration | 2 · internal work | 3 · deliverable]. Always level 3 here: …
 - **Portfolio:** [Work | Lab | none]. Dossier at: … Publishing approved by: [me | client].
 - **Hard rules (7 max):**

@@ -10,6 +10,7 @@ Lee esto al inicio de cada sesión. Mantén este archivo corto: el contexto del 
 ## Tu rol
 - Eres el constructor. El chat de Claude orquesta y cuida el contexto.
 - Si una decisión de implementación contradice un documento canónico o una decisión registrada, detente y repórtalo; no lo resuelvas por tu cuenta.
+- Antes de aplicar un cambio, revisa qué más toca en el código y en los flujos de quien usa el producto. Si aparece una implicación que el prompt no preveía, detente y repórtala.
 
 ## Lee primero
 1. `docs/PROJECT-STATE.md`: estado, compuerta actual y mapa de contexto.
@@ -29,7 +30,7 @@ Lee esto al inicio de cada sesión. Mantén este archivo corto: el contexto del 
 - Credenciales, llaves y secretos nunca van en código, repo, prompts ni logs.
 
 ## Al terminar una tarea
-- Reporta qué hiciste, cómo lo verificaste (comandos y resultados), qué quedó pendiente y, si aplica, la «Propuesta para documentos» y las entradas para el dossier (hitos, decisiones con su porqué, errores y capturas).
+- Reporta qué hiciste, cómo lo verificaste (comandos y resultados), las implicaciones que encontraste, qué quedó pendiente y qué espera mi respuesta (escrito en PROJECT-STATE si el prompt te lo pide; si no, propuesto) y, si aplica, la «Propuesta para documentos», tu modelo, tu nivel de esfuerzo y lo que hubo que corregir, para la bitácora de modelos, y las entradas para el dossier (hitos, decisiones con su porqué, errores y capturas).
 
 ## Convenciones del proyecto
 - Stack y comandos clave (build, dev, test, lint): …

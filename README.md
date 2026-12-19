@@ -14,6 +14,7 @@ Your decisions stay yours: your vision and the evidence travel with the work, in
 - `en/templates/`: general instructions for Claude, project header, `PROJECT-STATE`, `CLAUDE.md` for Claude Code, the case dossier for a portfolio, and the audit, closing, start and case prompts.
 - `es/`: the same in Spanish, with the `fiel` skill.
 - `dist/`: both skills as ZIP files, ready to upload to Claude.
+- `tablero/`: the board, a single HTML file where you see what waits for your answer in each project and answer it. Open `fiel-tablero.html` with a double click (Chrome or Edge).
 
 Install one version per agent.
 
@@ -66,6 +67,7 @@ Fiel es un sistema de contexto para trabajar con Claude y otros agentes. Con Fie
 - `es/plantillas/`: instrucciones generales para Claude, cabecera de proyecto, `PROJECT-STATE`, `CLAUDE.md` para Claude Code, el dossier del caso para portafolio y los prompts de auditoría, cierre, arranque y caso.
 - `en/`: lo mismo en inglés, con la skill `fiel-en`.
 - `dist/`: las dos skills en ZIP, listas para subir a Claude.
+- `tablero/`: el tablero, un solo archivo HTML donde ves lo que espera tu respuesta en cada proyecto y lo respondes. Abre `fiel-tablero.html` con doble clic (Chrome o Edge).
 
 Instala una sola versión por agente.
 

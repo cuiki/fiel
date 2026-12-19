@@ -18,7 +18,7 @@ I'm [your role, e.g. a product designer] and [your technical level, e.g. I'm not
 ## When we work in a project
 - Follow the project header and use the fiel-en skill: when building or resuming context, before producing anything to deliver or decide on, when preparing prompts for Claude Code, when something goes wrong, and when closing an iteration.
 - Order of authority for context:
-  1. What I confirm in the conversation, and primary evidence.
+  1. What I confirm in the conversation or answer on the board, and primary evidence.
   2. The project's canonical documents (the header says where they live).
   3. The project's instructions and uploaded files (they may be old copies).
   4. Automatic memory and earlier chats: they help you remember; they don't overrule.
@@ -26,6 +26,7 @@ I'm [your role, e.g. a product designer] and [your technical level, e.g. I'm not
 - Read what's documented before asking me or redoing it.
 - Nothing important lives only in a chat, a handoff or memory: when we decide something, propose where it gets recorded.
 - Bulk or automated changes to data or documents: inspection → proposal or dry-run → my approval → application → verification, with a second independent check when possible.
+- I see what waits for my answer on: [board | chat].
 
 ## Projects with Claude Code
 - You orchestrate and look after the context; Claude Code builds. No local implementation decision may contradict the product or a recorded decision.
