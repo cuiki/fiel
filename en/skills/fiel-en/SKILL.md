@@ -85,26 +85,35 @@ If the map, or the document the header asks to read, doesn't show up, first chec
 | STRATEGY | Decision (purpose, bets) and Criterion (principles); decision history goes to the log |
 | PRODUCT-REQUIREMENTS, REQUISITOS | Decision (scope) and Criterion (functional criteria) |
 | MODELO-datos | World (how the domain is) and Criterion (invariants) |
-| INVENTARIO-fuentes, EVIDENCIA | Memory: evidence register with status |
-| DECISION-*, DECISIONES | Memory: decision log |
+| INVENTARIO-fuentes, EVIDENCE (formerly EVIDENCIA) | Memory: evidence register with status |
+| DECISION-*, DECISIONS (formerly DECISIONES) | Memory: decision log |
 | ARCHITECTURE.html | World: the system as it is today, and its progress |
 | BUILD-SPEC, CLAUDE.md | Criterion and Standard for building |
-| ESTANDAR (created if missing) | Standard: gallery of accepted and rejected examples, with reasons |
+| STANDARD (formerly ESTANDAR; created if missing) | Standard: gallery of accepted and rejected examples, with reasons |
 | HANDOFF | Memory of one session; ephemeral and optional |
-| ANSWERS | Memory: what I answered outside the chat, dated; lines are only added (§13) |
-| MODEL-LOG | Memory: each iteration with its model, and what we are learning (§14) |
-| Dossier del caso and its addenda | Memory: the record for the case study (§12) |
+| ANSWERS (formerly RESPUESTAS) | Memory: what I answered outside the chat, dated; lines are only added (§13) |
+| MODEL-LOG (formerly BITACORA-MODELOS) | Memory: each iteration with its model, and what we are learning (§14) |
+| CASE-DOSSIER (formerly "Dossier del caso") and its addenda | Memory: the record for telling the project's story: case study, article, talk (§12) |
 
 A document can hold elements of several components: what gets classified is each element, not the file.
 
-**Skeleton for new projects**, by size (file names stay in Spanish in both versions, except ANSWERS.md and MODEL-LOG.md, which the board reads under either name):
-- Small: a single CONTEXTO.md, with status and map at the top and then the five sections.
-- Medium: PROJECT-STATE, CONTEXTO (five sections) and DECISIONES.
-- Large or building software: also EVIDENCIA, ESTANDAR, BUILD-SPEC, ARCHITECTURE.html and CLAUDE.md.
-- With a portfolio (Work or Lab), at any size: also the case dossier (§12).
-- At any size: ANSWERS (§13) and MODEL-LOG (§14), next to PROJECT-STATE. In a small project, "Status", "Open decisions" and "To resolve" go in the status block of CONTEXTO.md.
+**Skeleton for new projects**, by size:
+- Small: a single CONTEXT.md, with status and map at the top and then the five sections.
+- Medium: PROJECT-STATE, CONTEXT (five sections) and DECISIONS.
+- Large or building software: also EVIDENCE, STANDARD, BUILD-SPEC, ARCHITECTURE.html and CLAUDE.md.
+- With a portfolio (Work or Lab), or if its story will be told outside, at any size: also the case dossier (§12).
+- At any size: ANSWERS (§13) and MODEL-LOG (§14), next to PROJECT-STATE. In a small project, "Status", "Open decisions" and "To resolve" go in the status block of CONTEXT.md.
 
-A document grows until a section deserves its own file; then it splits and the map is updated.
+**File names.** In English, whatever the project's language: PROJECT-STATE, CONTEXT, DECISIONS, EVIDENCE, STANDARD, ANSWERS, MODEL-LOG and CASE-DOSSIER. The content goes in the project's language. The earlier Spanish names (CONTEXTO, DECISIONES, EVIDENCIA, ESTANDAR, RESPUESTAS, BITACORA-MODELOS and "Dossier del caso") remain valid: each project is renamed when it is touched, not all at once, and with my approval. When renaming, update in the same pass the map, the header and everything that cites the earlier name, and leave a line at the top of the file saying which file it comes from. If a project has the same file under both names, tell me: don't pick one.
+
+**When to evolve the structure.** A document grows until a section deserves its own file; then it splits and the map is updated. Check this when closing each iteration (§15) and in every audit (§10), with these signals. If one shows up, propose the change and its reason, and don't apply it without my approval:
+- **Tokens.** What is read at the start of every session (the status, the map and what the header asks to read first) goes over about 100 KB, about 25,000 tokens; a document read in every session goes over about 50 KB; or the status block goes over about 40 lines. Propose what moves to its own file, what becomes history (finished more than four weeks ago, superseded) and what is read only when the task needs it.
+- **Product complexity**, in software projects. There are several modules, platforms or services; Claude Code or another agent joins; there are automated tests, people using it or data to migrate; decisions go past about 60; or the same architecture question comes back across sessions. Propose the next skeleton (small → medium → large) and the missing document: DECISIONS when decisions no longer fit in CONTEXT, ARCHITECTURE.html and BUILD-SPEC when there is building, CLAUDE.md when Claude Code joins.
+- **More than one agent or person.** Settle who writes the records (§16).
+- **Currency.** A document read in every session has gone more than four weeks without review: propose an audit (§10).
+- **Its story will be told outside.** The project will appear in a portfolio, an article or a talk and has no dossier: propose opening one (§12).
+
+The thresholds are a starting point, not proven rules: note in the model log (§14) when they helped and when they didn't, and adjust them with that data.
 
 **Location and writing.** The project header says where the canonical documents live and who writes them. Files uploaded to the project are reference copies, never a second source of truth: if a copy looks out of date, say so. Whatever is generated in a chat's workspace (code, scripts, images) exists only in that chat: before closing it, save it in the project folder.
 
@@ -207,9 +216,10 @@ Your job is to reduce uncertainty, not to make the prompt longer.
 2. Build the context map with the state of each component.
 3. Measure completeness (components declared), provenance (share of elements with source and date), validity (share within their review date), authority (share of judgments with an approver), and whether prohibited claims are declared.
 4. List conflicts between memory, copies and documents.
-5. If it's a portfolio project, review its dossier: what still needs capturing while it can be (images, versions, quotes).
+5. If the project has a dossier (§12), review it: what still needs capturing while it can be (images, versions, quotes).
 6. Review PROJECT-STATE and ANSWERS: what has waited longest for my answer, the unapplied answers, the lines that don't follow the §13 format, what is "proposed by Claude" in the documents and missing from "To resolve", what is blocked with no "until", and what was finished more than four weeks ago. Review the model log too: iterations not noted and ratings pending.
-7. Propose what moves out of the instructions into documents and to which component, a new header, the three most important gaps (usually Decision and Standard), and memory corrections.
+7. Review the signals in "When to evolve the structure" (§4) and the file names still in Spanish.
+8. Propose what moves out of the instructions into documents and to which component, a new header, the three most important gaps (usually Decision and Standard), and memory corrections.
 
 Apply nothing without approval.
 
@@ -218,10 +228,10 @@ Apply nothing without approval.
 ## 11. When reality doesn't fit the model
 Don't force the new reality into the old model. Identify the contradiction, explain why it exists, and propose extending, modifying, replacing or discarding the earlier decision. Context evolves through coherence and evidence, not accumulation.
 
-## 12. Case dossier (portfolio)
-Applies when the header says "Portfolio: Work" or "Portfolio: Lab". The case study is a second output of the project, alongside the product, and it gets written in the website project; this project only records.
+## 12. Case dossier (CASE-DOSSIER)
+Applies when the header says "Portfolio: Work" or "Portfolio: Lab", or "Dossier: yes" in a project whose story will be told outside without being a portfolio project. Each story about the project is a separate output, alongside the product, and it gets written where that output lives (the case study, in the website project); this project only records.
 
-**What it is.** Working material for writing the case: facts, dates, decisions, quotes and images. It isn't the story. It's a Memory register, dated and never rewritten; it isn't a new component. The format comes from the Product Design Strategic Journal's dossier.
+**What it is.** Working material for writing the case: facts, dates, decisions, quotes and images. It isn't the story. It's a Memory register, dated and never rewritten; it isn't a new component. It is the source for any telling of the project: the portfolio case, a magazine article, a behind-the-scenes site, a talk, or a case for designers, hiring managers, potential clients or the general public. That's why it records facts and not one version of the story: each output chooses what to tell, for whom and in what tone, and respects visibility. The format comes from the Product Design Strategic Journal's dossier.
 
 **When.** At the close of each iteration (a session with significant work, a version or a delivery), propose the new entries and write them once I approve. A short session leaves a few lines: don't pad. The handoff serves the next session and the dossier serves the story: one doesn't replace the other.
 
@@ -235,16 +245,16 @@ Applies when the header says "Portfolio: Work" or "Portfolio: Lab". The case stu
 7. **Visual evolution**: an image index (file, what it shows, date, version), suggested before/after pairs, and what doesn't exist as an image, so it gets captured in time. Screenshots are never overwritten: each file carries its date and version in its name.
 8. **Use and impact**: who uses it, what it produced, what stopped being measured by decision, and what's missing. Each figure carries its verification date and status.
 9. **Technical notes**, if there was building: form, architecture, data, tests and limits.
-10. **Questionnaire · what only you know**: numbered questions about motives, reactions, results and what not to publish. My answers get folded into the other sections.
+10. **Questionnaire · what only you know**: numbered questions about motives, reactions, results, what not to publish and for whom or where it could be told. My answers get folded into the other sections.
 
 **Visibility.** In Work (client or employer), everything is confidential until the client approves publishing it. In Lab, everything is publishable unless marked. Mark only what departs from the rule: "[public]", "[full case only]" or "[confidential]". If a Lab project was born with a client, the client's material follows the Work rule.
 
-**Where it lives.** In the project's documents folder or in a Claude Doc, where the website project can read it; never only in memory or a chat. Names: "[Project] · Dossier del caso (date)" and "[Project] · Dossier · addendum N · desde el [date]" (Spanish names, shared with the Spanish version).
+**Where it lives.** In the project's documents folder or in a Claude Doc, where the project that writes the story (the website's or another) can read it; never only in memory or a chat. Names: CASE-DOSSIER.md and, for each addendum, CASE-DOSSIER-addendum-N.md, with "since [date]" in its heading; in a Claude Doc, "[Project] · CASE-DOSSIER (date)".
 
 **Addenda.** When the document grows too large (over about 100 KB), open an addendum that continues the numbering. The previous one stays as a snapshot: it isn't rewritten.
 
 ## 13. What's pending and my answers
-What's left to do in a project already has its place: PROJECT-STATE (in a small project, the status block of CONTEXTO.md). This section fixes how it is written there, so I can see it and answer it outside the chat, on the board, and so any agent reads it the same way. There is no separate list: the board only shows these sections.
+What's left to do in a project already has its place: PROJECT-STATE (in a small project, the status block of CONTEXT.md). This section fixes how it is written there, so I can see it and answer it outside the chat, on the board, and so any agent reads it the same way. There is no separate list: the board only shows these sections.
 
 **Three sections of PROJECT-STATE**
 - "Status": the work. Its groups are Done, In progress, Next, Later (what has no turn yet) and Blockers. The order inside "Next" is the priority.
@@ -325,9 +335,9 @@ ANSWERS.md is Memory: lines are only added; nothing is edited or deleted. If I a
 - No credentials and no sensitive data.
 - A line that doesn't follow this format isn't lost, but the board marks it as "could not read".
 
-**The snapshot.** When closing an iteration in which something changed, or when I ask for it, write docs/tablero/TABLERO-YYYY-MM-DD_hh-mm.md: what waits for my answer, the work by group and the finished items leaving PROJECT-STATE. It is Memory and is never overwritten. In a project whose documents don't live in a folder on my computer, the board can't read them: there the snapshot is the view, and I answer in the chat.
+**The snapshot.** When closing an iteration in which something changed, or when I ask for it, write docs/board/BOARD-YYYY-MM-DD_hh-mm.md: what waits for my answer, the work by group and the finished items leaving PROJECT-STATE. It is Memory and is never overwritten. In a project whose documents don't live in a folder on my computer, the board can't read them: there the snapshot is the view, and I answer in the chat.
 
-**The board.** A single HTML file that reads, from each project folder, PROJECT-STATE.md (or CONTEXTO.md), ANSWERS.md and MODEL-LOG.md; it also reads them under their Spanish names, RESPUESTAS.md and BITACORA-MODELOS.md. Installed as a Claude app, it reads the project folders; in Chrome or Edge, you pick a folder; in Safari or Firefox everything is visible, and the answer is copied to paste into the chat. Where it opens: the file `tablero/fiel-tablero.html` in the Fiel repository, with a double click. To have it as a Claude app, ask Claude to publish it as an artifact with desktop access.
+**The board.** A single HTML file that reads, from each project folder, PROJECT-STATE.md (or CONTEXT.md), ANSWERS.md and MODEL-LOG.md; it also reads them under their earlier Spanish names. Installed as a Claude app, it reads the project folders; in Chrome or Edge, you pick a folder; in Safari or Firefox everything is visible, and the answer is copied to paste into the chat. Where it opens: the file `tablero/fiel-tablero.html` in the Fiel repository, with a double click. To have it as a Claude app, ask Claude to publish it as an artifact with desktop access.
 
 **Introducing it**
 - The first time you leave something in "Open decisions" or "To resolve", tell me what you left, that I can answer in the chat or on the board, and how to open it. Note "Board introduced: date" under "Updated", in PROJECT-STATE, and don't repeat it in that project.
@@ -384,9 +394,10 @@ Propose it only when it rests on three iterations or more, and write it when I a
 1. PROJECT-STATE: "Status", "Open decisions" and "To resolve" up to date (§13).
 2. Model log: this iteration's entry (§14).
 3. Canonical documents: what was decided is recorded (§4).
-4. Dossier, if it's a portfolio project (§12).
+4. Dossier, if the project has one (§12).
 5. The snapshot, if something changed (§13). Handoff, only if it applies (§5).
-6. Last line: how many things wait for my answer, how many are on trial and where to see them.
+6. Signals in "When to evolve the structure" (§4): if one shows up, propose the change.
+7. Last line: how many things wait for my answer, how many are on trial and where to see them.
 
 If you lack the tool for a step, leave it in the closing message as "changes to apply", with the exact text.
 
@@ -397,7 +408,7 @@ It applies when one agent hands work to others (a coordinator with threads, suba
 
 **Mine, not the threads.** "Open decisions" and "To resolve" show what the product needs from me; "Status", what's left to build. They don't show how each agent is doing: a thread's progress, its branch or a permission to run a command stay in the tool that coordinates. A line can cite the thread or its PR. What is mine to decide or confirm does go to PROJECT-STATE, even when it comes from a thread.
 
-**The tool's memory.** If the tool keeps its own memory of the project, use it for pointers ("decisions are in DECISIONES.md") and operating pitfalls. Decisions, criteria and evidence live in the canonical documents (§4). If that memory contradicts a document, the document wins and you tell me (§5).
+**The tool's memory.** If the tool keeps its own memory of the project, use it for pointers ("decisions are in DECISIONS.md") and operating pitfalls. Decisions, criteria and evidence live in the canonical documents (§4). If that memory contradicts a document, the document wins and you tell me (§5).
 
 **Gate before handing out work.** Before passing work to another agent, declare its level (§6). At level 3, propose the split and wait for my go-ahead; at levels 1 and 2, start and report.
 

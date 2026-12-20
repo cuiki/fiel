@@ -27,8 +27,8 @@ Nivel: [1 | 2 | 3] · Falta: …
 | Decisión | | | | completo / parcial / falta |
 | Criterio | | | | |
 | Memoria (evidencia y decisiones) | | | | |
-| Respuestas | docs/RESPUESTAS.md | | | |
-| Bitácora de modelos | docs/BITACORA-MODELOS.md | | | |
+| Respuestas | docs/ANSWERS.md | | | |
+| Bitácora de modelos | docs/MODEL-LOG.md | | | |
 | Mundo | | | | |
 | Estándar | | | | |
 | Gobernanza | este documento | | | |

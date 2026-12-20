@@ -1,4 +1,4 @@
-# [Proyecto] · Dossier del caso ([fecha])
+# [Proyecto] · CASE-DOSSIER ([fecha])
 
 Material de trabajo para escribir el caso de estudio. No es la historia: son los hechos, fechas, decisiones, citas e imágenes con los que se escribe.
 

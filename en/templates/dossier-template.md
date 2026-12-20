@@ -1,4 +1,4 @@
-# [Project] · Dossier del caso ([date])
+# [Project] · CASE-DOSSIER ([date])
 
 Working material for writing the case study. It isn't the story: it's the facts, dates, decisions, quotes and images the story is written from.
 

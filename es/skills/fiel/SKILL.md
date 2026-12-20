@@ -70,7 +70,7 @@ Todo elemento nuevo lleva, en una línea o en una fila de tabla:
 Los nombres de los cinco estatus vienen del paper; estas definiciones son una operacionalización. Un proyecto puede declarar una taxonomía más fina en su cabecera, siempre que diga cómo se corresponde con estos cinco estatus. Ausente, cero, desconocido y no aplica son estados distintos.
 
 ## 3. Mapa de contexto
-Lo que es igual en todos los proyectos no son los nombres de archivo, sino el mapa: cada proyecto declara dónde vive cada componente, quién lo aprueba, cuándo se revisó y si está completo, parcial o falta. El mapa vive en PROJECT-STATE, o al inicio del documento único de un proyecto pequeño. RESPUESTAS.md (§13) y la bitácora de modelos (§14) van en la fila de Memoria del mapa.
+Lo que es igual en todos los proyectos no son los nombres de archivo, sino el mapa: cada proyecto declara dónde vive cada componente, quién lo aprueba, cuándo se revisó y si está completo, parcial o falta. El mapa vive en PROJECT-STATE, o al inicio del documento único de un proyecto pequeño. ANSWERS.md (§13) y la bitácora de modelos (§14) van en la fila de Memoria del mapa.
 
 Al empezar a trabajar, lee el mapa primero y abre solo lo que la tarea necesita. Más contexto no es mejor contexto.
 
@@ -85,26 +85,35 @@ Si el mapa, o el documento que la cabecera pide leer, no aparece, primero confir
 | STRATEGY | Decisión (propósito, apuestas) y Criterio (principios); la historia de decisiones va a la bitácora |
 | PRODUCT-REQUIREMENTS, REQUISITOS | Decisión (alcance) y Criterio (criterios funcionales) |
 | MODELO-datos | Mundo (cómo es el dominio) y Criterio (invariantes) |
-| INVENTARIO-fuentes, EVIDENCIA | Memoria: registro de evidencia con estatus |
-| DECISION-*, DECISIONES | Memoria: bitácora de decisiones |
+| INVENTARIO-fuentes, EVIDENCE (antes EVIDENCIA) | Memoria: registro de evidencia con estatus |
+| DECISION-*, DECISIONS (antes DECISIONES) | Memoria: bitácora de decisiones |
 | ARCHITECTURE.html | Mundo: el sistema como es hoy, y su progreso |
 | BUILD-SPEC, CLAUDE.md | Criterio y Estándar para construir |
-| ESTANDAR (se crea si falta) | Estándar: galería de aceptados y rechazados, con su razón |
+| STANDARD (antes ESTANDAR; se crea si falta) | Estándar: galería de aceptados y rechazados, con su razón |
 | HANDOFF | Memoria de una sesión; efímero y opcional |
-| RESPUESTAS | Memoria: lo que respondí fuera del chat, con fecha; solo se le agregan líneas (§13) |
-| BITACORA-MODELOS | Memoria: cada iteración con su modelo, y lo que vamos aprendiendo (§14) |
-| Dossier del caso y sus addenda | Memoria: el registro para el caso de estudio (§12) |
+| ANSWERS (antes RESPUESTAS) | Memoria: lo que respondí fuera del chat, con fecha; solo se le agregan líneas (§13) |
+| MODEL-LOG (antes BITACORA-MODELOS) | Memoria: cada iteración con su modelo, y lo que vamos aprendiendo (§14) |
+| CASE-DOSSIER (antes «Dossier del caso») y sus addenda | Memoria: el registro para contar el proyecto: caso de estudio, artículo, charla (§12) |
 
 Un documento puede contener elementos de varios componentes: lo que se clasifica es cada elemento, no el archivo.
 
 **Esqueleto para proyectos nuevos**, según tamaño:
-- Pequeño: un solo CONTEXTO.md, con estado y mapa arriba y luego las cinco secciones.
-- Mediano: PROJECT-STATE, CONTEXTO (cinco secciones) y DECISIONES.
-- Grande o con construcción: además EVIDENCIA, ESTANDAR, BUILD-SPEC, ARCHITECTURE.html y CLAUDE.md.
-- Con portafolio (Trabajo o Lab), en cualquier tamaño: además el dossier del caso (§12).
-- En cualquier tamaño: RESPUESTAS (§13) y BITACORA-MODELOS (§14), junto a PROJECT-STATE. En un proyecto pequeño, «Estado», «Decisiones abiertas» y «Por resolver» van en el bloque de estado de CONTEXTO.md.
+- Pequeño: un solo CONTEXT.md, con estado y mapa arriba y luego las cinco secciones.
+- Mediano: PROJECT-STATE, CONTEXT (cinco secciones) y DECISIONS.
+- Grande o con construcción: además EVIDENCE, STANDARD, BUILD-SPEC, ARCHITECTURE.html y CLAUDE.md.
+- Con portafolio (Trabajo o Lab), o si se va a contar fuera, en cualquier tamaño: además el dossier del caso (§12).
+- En cualquier tamaño: ANSWERS (§13) y MODEL-LOG (§14), junto a PROJECT-STATE. En un proyecto pequeño, «Estado», «Decisiones abiertas» y «Por resolver» van en el bloque de estado de CONTEXT.md.
 
-Un documento crece hasta que una sección merece su propio archivo; entonces se divide y se actualiza el mapa.
+**Nombres de archivo.** En inglés, sea cual sea el idioma del proyecto: PROJECT-STATE, CONTEXT, DECISIONS, EVIDENCE, STANDARD, ANSWERS, MODEL-LOG y CASE-DOSSIER. El contenido va en el idioma del proyecto. Los nombres anteriores en español (CONTEXTO, DECISIONES, EVIDENCIA, ESTANDAR, RESPUESTAS, BITACORA-MODELOS y «Dossier del caso») siguen valiendo: cada proyecto se renombra cuando se toca, no todos a la vez, y con mi aprobación. Al renombrar, actualiza en la misma pasada el mapa, la cabecera y todo lo que cite el nombre anterior, y deja arriba del archivo una línea que diga de cuál viene. Si un proyecto tiene el mismo archivo con los dos nombres, avísame: no elijas.
+
+**Cuándo evolucionar la estructura.** Un documento crece hasta que una sección merece su propio archivo; entonces se divide y se actualiza el mapa. Revísalo al cerrar cada iteración (§15) y en cada auditoría (§10) con estas señales. Si aparece alguna, propón el cambio con su porqué y no lo apliques sin mi aprobación:
+- **Tokens.** Lo que se lee al empezar cada sesión (el estado, el mapa y lo que la cabecera pide leer primero) pasa de unos 100 KB, unos 25 000 tokens; un documento que se lee en cada sesión pasa de unos 50 KB; o el bloque de estado pasa de unas 40 líneas. Propón qué se mueve a su propio archivo, qué pasa a historia (lo terminado hace más de cuatro semanas, lo superado) y qué se lee solo cuando la tarea lo pide.
+- **Complejidad del producto**, en proyectos de software. Hay varios módulos, plataformas o servicios; entra Claude Code u otro agente; hay pruebas automáticas, personas usándolo o datos que migrar; las decisiones pasan de unas 60; o la misma pregunta de arquitectura vuelve en varias sesiones. Propón el siguiente esqueleto (pequeño → mediano → grande) y el documento que falta: DECISIONS cuando las decisiones ya no caben en CONTEXT, ARCHITECTURE.html y BUILD-SPEC cuando hay construcción, CLAUDE.md cuando entra Claude Code.
+- **Más de un agente o persona.** Fija quién escribe los registros (§16).
+- **Vigencia.** Un documento que se lee en cada sesión lleva más de cuatro semanas sin revisarse: propón una auditoría (§10).
+- **Se va a contar fuera.** El proyecto va a aparecer en un portafolio, un artículo o una charla y no tiene dossier: propón abrirlo (§12).
+
+Los umbrales son un punto de partida, no reglas probadas: anota en la bitácora de modelos (§14) cuándo ayudaron y cuándo no, y ajústalos con esos datos.
 
 **Ubicación y escritura.** La cabecera del proyecto dice dónde viven los documentos canónicos y quién los escribe. Los archivos cargados al proyecto son copias de consulta, nunca una segunda fuente de verdad: si detectas que una copia está vieja, dilo. Lo que se genera en el espacio de trabajo de un chat (código, scripts, imágenes) solo existe en ese chat: antes de cerrarlo, guárdalo en la carpeta del proyecto.
 
@@ -207,9 +216,10 @@ Tu trabajo es reducir incertidumbre, no alargar el prompt.
 2. Construye el mapa de contexto con el estado de cada componente.
 3. Mide completitud (componentes declarados), procedencia (proporción de elementos con fuente y fecha), vigencia (proporción dentro de su revisión), autoridad (proporción de juicios con aprobador) y si hay afirmaciones prohibidas declaradas.
 4. Lista los conflictos entre memoria, copias y documentos.
-5. Si el proyecto es de portafolio, revisa su dossier: qué falta capturar mientras todavía se puede (imágenes, versiones, citas).
-6. Revisa PROJECT-STATE y RESPUESTAS: lo que lleva más tiempo esperando mi respuesta, las respuestas sin aplicar, las líneas que no siguen el formato de la §13, lo «propuesto por Claude» de los documentos que no aparece en «Por resolver», lo bloqueado sin «hasta» y lo terminado hace más de cuatro semanas. Revisa también la bitácora de modelos: iteraciones sin anotar y valoraciones pendientes.
-7. Propón qué sale de las instrucciones hacia los documentos y a qué componente, una cabecera nueva, los tres huecos más importantes (suelen ser Decisión y Estándar) y las correcciones de memoria.
+5. Si el proyecto tiene dossier (§12), revísalo: qué falta capturar mientras todavía se puede (imágenes, versiones, citas).
+6. Revisa PROJECT-STATE y ANSWERS: lo que lleva más tiempo esperando mi respuesta, las respuestas sin aplicar, las líneas que no siguen el formato de la §13, lo «propuesto por Claude» de los documentos que no aparece en «Por resolver», lo bloqueado sin «hasta» y lo terminado hace más de cuatro semanas. Revisa también la bitácora de modelos: iteraciones sin anotar y valoraciones pendientes.
+7. Revisa las señales de «Cuándo evolucionar la estructura» (§4) y los nombres de archivo que siguen en español.
+8. Propón qué sale de las instrucciones hacia los documentos y a qué componente, una cabecera nueva, los tres huecos más importantes (suelen ser Decisión y Estándar) y las correcciones de memoria.
 
 No apliques nada sin aprobación.
 
@@ -218,10 +228,10 @@ No apliques nada sin aprobación.
 ## 11. Cuando la realidad no cabe en el modelo
 No fuerces la nueva realidad dentro del modelo viejo. Identifica la contradicción, explica por qué existe y propón ampliar, modificar, reemplazar o descartar la decisión anterior. El contexto evoluciona por coherencia y evidencia, no por acumulación.
 
-## 12. Dossier del caso (portafolio)
-Aplica cuando la cabecera dice «Portafolio: Trabajo» o «Portafolio: Lab». El caso de estudio es una segunda salida del proyecto, junto al producto, y se escribe en el proyecto del sitio web; aquí solo se registra.
+## 12. Dossier del caso (CASE-DOSSIER)
+Aplica cuando la cabecera dice «Portafolio: Trabajo» o «Portafolio: Lab», o «Dossier: sí» en un proyecto que se va a contar fuera sin ser de portafolio. Cada historia del proyecto es una salida aparte, junto al producto, y se escribe donde vive esa salida (el caso de estudio, en el proyecto del sitio web); aquí solo se registra.
 
-**Qué es.** Material de trabajo para escribir el caso: hechos, fechas, decisiones, citas e imágenes. No es la historia. Es un registro de Memoria, fechado y que no se reescribe; no es un componente nuevo. El formato viene del dossier del Product Design Strategic Journal.
+**Qué es.** Material de trabajo para escribir el caso: hechos, fechas, decisiones, citas e imágenes. No es la historia. Es un registro de Memoria, fechado y que no se reescribe; no es un componente nuevo. Sirve de fuente para cualquier narración del proyecto: el caso del portafolio, un artículo para una revista, un sitio de «detrás de escena», una charla, o un caso para diseñadores, reclutadores, clientes potenciales o público general. Por eso registra hechos y no una versión de la historia: cada salida elige qué contar, para quién y con qué tono, y respeta la visibilidad. El formato viene del dossier del Product Design Strategic Journal.
 
 **Cuándo.** Al cerrar cada iteración (una sesión con trabajo significativo, una versión o una entrega), propón las entradas nuevas y escríbelas cuando yo las apruebe. Una sesión corta deja pocas líneas: no rellenes. El handoff sirve a la próxima sesión y el dossier, a la historia: uno no sustituye al otro.
 
@@ -235,16 +245,16 @@ Aplica cuando la cabecera dice «Portafolio: Trabajo» o «Portafolio: Lab». El
 7. **Evolución visual**: índice de imágenes (archivo, qué muestra, fecha, versión), pares antes/después sugeridos y lo que no existe como imagen, para capturarlo a tiempo. Las capturas nunca se sobrescriben: cada archivo lleva fecha y versión en su nombre.
 8. **Uso e impacto**: quién lo usa, qué produjo, qué dejó de medirse por decisión y qué falta. Cada cifra lleva su fecha de verificación y su estatus.
 9. **Notas técnicas**, si hubo construcción: forma, arquitectura, datos, pruebas y límites.
-10. **Cuestionario · lo que solo tú sabes**: preguntas numeradas sobre motivos, reacciones, resultados y qué no publicar. Mis respuestas se integran a las demás secciones.
+10. **Cuestionario · lo que solo tú sabes**: preguntas numeradas sobre motivos, reacciones, resultados, qué no publicar y para quién o dónde podría contarse. Mis respuestas se integran a las demás secciones.
 
 **Visibilidad.** En Trabajo (cliente o empleador), todo es confidencial hasta que el cliente apruebe publicarlo. En Lab, todo es publicable salvo marca. Marca solo lo que se aparta de la regla: «[público]», «[solo caso completo]» o «[confidencial]». Si un proyecto Lab nació con un cliente, el material del cliente sigue la regla de Trabajo.
 
-**Dónde vive.** En la carpeta de documentos del proyecto o en un Claude Doc, donde el proyecto del sitio pueda leerlo; nunca solo en la memoria ni en un chat. Nombres: «[Proyecto] · Dossier del caso (fecha)» y «[Proyecto] · Dossier · addendum N · desde el [fecha]».
+**Dónde vive.** En la carpeta de documentos del proyecto o en un Claude Doc, donde el proyecto que escriba la historia (el del sitio u otro) pueda leerlo; nunca solo en la memoria ni en un chat. Nombres: CASE-DOSSIER.md y, para cada addendum, CASE-DOSSIER-addendum-N.md, con «desde el [fecha]» en su encabezado; en un Claude Doc, «[Proyecto] · CASE-DOSSIER (fecha)».
 
 **Addenda.** Cuando el documento crezca demasiado (más de unos 100 KB), abre un addendum que continúe la numeración. El anterior queda como foto: no se reescribe.
 
 ## 13. Lo pendiente y mis respuestas
-Lo que falta en un proyecto ya tiene su lugar: PROJECT-STATE (en un proyecto pequeño, el bloque de estado de CONTEXTO.md). Esta sección fija cómo se escribe ahí, para que yo pueda verlo y responderlo fuera del chat, en el tablero, y para que cualquier agente lo lea igual. No hay una lista aparte: el tablero solo muestra estas secciones.
+Lo que falta en un proyecto ya tiene su lugar: PROJECT-STATE (en un proyecto pequeño, el bloque de estado de CONTEXT.md). Esta sección fija cómo se escribe ahí, para que yo pueda verlo y responderlo fuera del chat, en el tablero, y para que cualquier agente lo lea igual. No hay una lista aparte: el tablero solo muestra estas secciones.
 
 **Tres secciones de PROJECT-STATE**
 - «Estado»: el trabajo. Sus grupos son Terminado, En curso, Sigue, Después (lo que todavía no tiene turno) y Bloqueadores. El orden dentro de «Sigue» es la prioridad.
@@ -298,26 +308,26 @@ Lo que falta en un proyecto ya tiene su lugar: PROJECT-STATE (en un proyecto peq
 
 **Para que pueda responder rápido.** Cada línea de «Decisiones abiertas» y «Por resolver» trae en su detalle, en una o dos líneas, lo que necesito para contestar sin abrir nada más: qué cambia con cada opción y, si aprobarlo permite algo difícil de revertir (publicar, tocar datos), sus implicaciones (§6). Si hace falta más, agrega debajo un renglón que empiece con «contexto:»: el tablero muestra el detalle en la lista y ese párrafo cuando pido más contexto.
 
-**Mis respuestas.** Puedo responder en el chat o en el tablero. El tablero no toca PROJECT-STATE ni ningún otro documento: solo agrega una línea a RESPUESTAS.md, junto a PROJECT-STATE:
+**Mis respuestas.** Puedo responder en el chat o en el tablero. El tablero no toca PROJECT-STATE ni ningún otro documento: solo agrega una línea a ANSWERS.md, junto a PROJECT-STATE:
 
     - AAAA-MM-DD hh:mm · Quién · ID «Título» · Respuesta
 
-La respuesta empieza con lo que elegí: «Eligió: …», «Otra decisión: …», «Está bien», «Probar», «Aprobado», «Cambiar: …», «Duda: …», «Respuesta: …» o «Valoración: …» (§14). Una respuesta mía en RESPUESTAS.md vale como si la hubiera dado en la conversación. Si digo una cosa ahí y otra en el chat, vale la más reciente, y me avisas.
+La respuesta empieza con lo que elegí: «Eligió: …», «Otra decisión: …», «Está bien», «Probar», «Aprobado», «Cambiar: …», «Duda: …», «Respuesta: …» o «Valoración: …» (§14). Una respuesta mía en ANSWERS.md vale como si la hubiera dado en la conversación. Si digo una cosa ahí y otra en el chat, vale la más reciente, y me avisas.
 
-**Aplicar una respuesta.** Al empezar una sesión (§15), lee RESPUESTAS.md. Una respuesta está sin aplicar cuando es la última línea de su ID. Para cada una:
+**Aplicar una respuesta.** Al empezar una sesión (§15), lee ANSWERS.md. Una respuesta está sin aplicar cuando es la última línea de su ID. Para cada una:
 - Eligió u Otra decisión: registra la decisión en la bitácora de decisiones, aprobada por mí, con la fecha y «tablero» como fuente, y actualiza los documentos que la citan (§4, Sincronización).
 - Está bien o Aprobado: el elemento queda «aprobado por [yo], fecha».
 - Probar: el elemento queda «a prueba, aprobado por [yo], fecha», con vigencia «hasta nuevo aviso». Su línea se queda en «Por resolver» como «a prueba · desde fecha».
 - Cambiar: haz el cambio, o propón cómo si es de nivel 3. Lo que cambie una decisión anterior la marca como superada (§2).
 - Respuesta: llévala al documento que corresponde.
-- Duda: contéstala con una línea «Contesta: …» en RESPUESTAS.md. Su línea se queda en «Por resolver».
+- Duda: contéstala con una línea «Contesta: …» en ANSWERS.md. Su línea se queda en «Por resolver».
 - Si la respuesta autoriza algo de nivel 3 y la línea no traía sus implicaciones, muéstramelas antes de ejecutar.
 
-Después quita la línea de PROJECT-STATE (salvo en «Probar» y «Duda») y agrega a RESPUESTAS.md:
+Después quita la línea de PROJECT-STATE (salvo en «Probar» y «Duda») y agrega a ANSWERS.md:
 
     - AAAA-MM-DD hh:mm · [chat | Claude Code] · [modelo] · ID · Aplicada: qué cambió y dónde
 
-RESPUESTAS.md es Memoria: solo se le agregan líneas; nada se edita ni se borra. Si te respondo en el chat algo que estaba en «Por resolver», aplícalo igual y quita la línea; no hace falta anotarlo en RESPUESTAS.md.
+ANSWERS.md es Memoria: solo se le agregan líneas; nada se edita ni se borra. Si te respondo en el chat algo que estaba en «Por resolver», aplícalo igual y quita la línea; no hace falta anotarlo en ANSWERS.md.
 
 **Reglas**
 - Lee PROJECT-STATE justo antes de escribirlo: pudo cambiar. Ediciones puntuales, no reescrituras.
@@ -325,9 +335,9 @@ RESPUESTAS.md es Memoria: solo se le agregan líneas; nada se edita ni se borra.
 - Ni credenciales ni datos sensibles.
 - Una línea que no siga este formato no se pierde, pero el tablero la marca como «no pude leer».
 
-**La foto.** Al cerrar una iteración en la que cambió algo, o cuando te la pida, escribe docs/tablero/TABLERO-AAAA-MM-DD_hh-mm.md: lo que espera mi respuesta, el trabajo por grupo y lo terminado que sale de PROJECT-STATE. Es Memoria y nunca se sobrescribe. En un proyecto cuyos documentos no viven en una carpeta de mi computadora, el tablero no puede leerlos: ahí la foto es la vista, y respondo en el chat.
+**La foto.** Al cerrar una iteración en la que cambió algo, o cuando te la pida, escribe docs/board/BOARD-AAAA-MM-DD_hh-mm.md: lo que espera mi respuesta, el trabajo por grupo y lo terminado que sale de PROJECT-STATE. Es Memoria y nunca se sobrescribe. En un proyecto cuyos documentos no viven en una carpeta de mi computadora, el tablero no puede leerlos: ahí la foto es la vista, y respondo en el chat.
 
-**El tablero.** Un solo archivo HTML que lee, de cada carpeta de proyecto, PROJECT-STATE.md (o CONTEXTO.md), RESPUESTAS.md y BITACORA-MODELOS.md. Instalado como app de Claude, lee las carpetas de proyectos; en Chrome o Edge, eliges una carpeta; en Safari o Firefox se ve todo, y la respuesta se copia para pegarla en el chat. Dónde se abre: el archivo `tablero/fiel-tablero.html` del repositorio de Fiel, con doble clic. Para tenerlo como app de Claude, pídele a Claude que lo publique como artefacto con acceso de escritorio.
+**El tablero.** Un solo archivo HTML que lee, de cada carpeta de proyecto, PROJECT-STATE.md (o CONTEXT.md), ANSWERS.md y MODEL-LOG.md; también los lee con sus nombres anteriores en español. Instalado como app de Claude, lee las carpetas de proyectos; en Chrome o Edge, eliges una carpeta; en Safari o Firefox se ve todo, y la respuesta se copia para pegarla en el chat. Dónde se abre: el archivo `tablero/fiel-tablero.html` del repositorio de Fiel, con doble clic. Para tenerlo como app de Claude, pídele a Claude que lo publique como artefacto con acceso de escritorio.
 
 **Presentarlo**
 - La primera vez que dejes algo en «Decisiones abiertas» o «Por resolver», dime qué dejaste, que puedo responder en el chat o en el tablero, y cómo abrirlo. Anota «Tablero presentado: fecha» bajo «Actualizado», en PROJECT-STATE, y no lo repitas en ese proyecto.
@@ -342,7 +352,7 @@ RESPUESTAS.md es Memoria: solo se le agregan líneas; nada se edita ni se borra.
 - Mis respuestas se aplican hasta la siguiente sesión de un agente en ese proyecto.
 
 ## 14. Bitácora de modelos
-Cada proyecto tiene un BITACORA-MODELOS.md junto a PROJECT-STATE. Es Memoria: registra con qué modelo se hizo cada iteración y cómo salió, para comparar con datos y no de memoria.
+Cada proyecto tiene un MODEL-LOG.md junto a PROJECT-STATE. Es Memoria: registra con qué modelo se hizo cada iteración y cómo salió, para comparar con datos y no de memoria.
 
 **Cuándo.** Al empezar una sesión de trabajo, compara tu modelo con el de la última entrada del mismo lugar (chat o Claude Code). Si cambió y no sabes por qué, pregúntamelo. Al cerrar cada iteración de trabajo (§15), agrega una entrada al final. En preguntas rápidas, no. Si en la iteración trabajaron el chat y Claude Code, va una entrada por cada uno. Si la bitácora no existe, créala con la primera entrada.
 
@@ -358,7 +368,7 @@ Cada proyecto tiene un BITACORA-MODELOS.md junto a PROJECT-STATE. Es Memoria: re
 
 «Cambio» va solo cuando el modelo es distinto al de la entrada anterior del mismo lugar. «Correcciones» cuenta lo que tuve que corregir o rechazar; si no hubo, 0.
 
-**Mi valoración.** Es mía: queda «pendiente» hasta que la dé. El tablero me la pide en «Por resolver» y la escribe en RESPUESTAS.md como «Valoración: bien», «regular» o «mal», o con mis palabras. Al aplicarla (§13), sustituye «pendiente» por la valoración y su fecha. Es el único dato de una entrada que se completa después.
+**Mi valoración.** Es mía: queda «pendiente» hasta que la dé. El tablero me la pide en «Por resolver» y la escribe en ANSWERS.md como «Valoración: bien», «regular» o «mal», o con mis palabras. Al aplicarla (§13), sustituye «pendiente» por la valoración y su fecha. Es el único dato de una entrada que se completa después.
 
 **Lo que vamos aprendiendo.** Arriba de las entradas, la sección «Lo que vamos aprendiendo» junta los patrones. Cada patrón es un elemento de Memoria con su ficha (§2):
 
@@ -376,7 +386,7 @@ Proponlo solo cuando se apoye en tres iteraciones o más, y escríbelo cuando yo
 ## 15. Al empezar y al cerrar
 **Al empezar una sesión de trabajo en un proyecto**
 1. Lee PROJECT-STATE: el mapa de contexto (§3) y lo pendiente (§13).
-2. Lee RESPUESTAS.md y aplica mis respuestas sin aplicar (§13).
+2. Lee ANSWERS.md y aplica mis respuestas sin aplicar (§13).
 3. Compara tu modelo con la última entrada de la bitácora (§14).
 4. Abre solo lo que la tarea necesita.
 
@@ -384,20 +394,21 @@ Proponlo solo cuando se apoye en tres iteraciones o más, y escríbelo cuando yo
 1. PROJECT-STATE: «Estado», «Decisiones abiertas» y «Por resolver» al día (§13).
 2. Bitácora de modelos: la entrada de esta iteración (§14).
 3. Documentos canónicos: lo decidido queda registrado (§4).
-4. Dossier, si el proyecto es de portafolio (§12).
+4. Dossier, si el proyecto lo tiene (§12).
 5. La foto, si cambió algo (§13). Handoff, solo si aplica (§5).
-6. Última línea: cuántas cosas esperan mi respuesta, cuántas están a prueba y dónde verlas.
+6. Señales de «Cuándo evolucionar la estructura» (§4): si aparece alguna, propón el cambio.
+7. Última línea: cuántas cosas esperan mi respuesta, cuántas están a prueba y dónde verlas.
 
 Si te falta la herramienta para algún paso, déjalo en el cierre como «cambios por aplicar», con el texto exacto.
 
 ## 16. Varios agentes a la vez
 Aplica cuando un agente reparte trabajo entre otros (un coordinador con hilos, subagentes, agentes en paralelo) o cuando dos sesiones trabajan al mismo tiempo en el mismo proyecto.
 
-**Un solo escritor.** Los registros compartidos los escribe un solo agente: el que coordina. Son la bitácora de decisiones, los documentos de contexto, PROJECT-STATE, RESPUESTAS.md, la bitácora de modelos y el dossier. Si eres uno de varios agentes, no los escribas: termina con tu «propuesta para documentos» (§9), con lo que quedó pendiente y lo que espera mi respuesta. El coordinador la revisa, asigna los IDs y escribe. Si nadie coordina, relee justo antes de escribir y comprueba que el ID esté libre; si encuentras un choque, avísame.
+**Un solo escritor.** Los registros compartidos los escribe un solo agente: el que coordina. Son la bitácora de decisiones, los documentos de contexto, PROJECT-STATE, ANSWERS.md, la bitácora de modelos y el dossier. Si eres uno de varios agentes, no los escribas: termina con tu «propuesta para documentos» (§9), con lo que quedó pendiente y lo que espera mi respuesta. El coordinador la revisa, asigna los IDs y escribe. Si nadie coordina, relee justo antes de escribir y comprueba que el ID esté libre; si encuentras un choque, avísame.
 
 **Lo mío, no los hilos.** «Decisiones abiertas» y «Por resolver» muestran lo que el producto necesita de mí; «Estado», lo que falta construir. No muestran cómo va cada agente: el avance de un hilo, su rama o un permiso para correr un comando se quedan en la herramienta que coordina. Una línea puede citar el hilo o su PR. Lo que me toque decidir o confirmar sí va a PROJECT-STATE, aunque salga de un hilo.
 
-**Memoria de la herramienta.** Si la herramienta guarda su propia memoria del proyecto, úsala para punteros («las decisiones están en DECISIONES.md») y trampas de operación. Las decisiones, criterios y evidencia viven en los documentos canónicos (§4). Si esa memoria contradice un documento, manda el documento y me avisas (§5).
+**Memoria de la herramienta.** Si la herramienta guarda su propia memoria del proyecto, úsala para punteros («las decisiones están en DECISIONS.md») y trampas de operación. Las decisiones, criterios y evidencia viven en los documentos canónicos (§4). Si esa memoria contradice un documento, manda el documento y me avisas (§5).
 
 **Compuerta antes de repartir.** Antes de pasarle trabajo a otro agente, declara su nivel (§6). En nivel 3, propón el reparto y espera mi visto bueno; en niveles 1 y 2, arranca y reporta.
 
