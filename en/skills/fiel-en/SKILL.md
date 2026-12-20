@@ -1,6 +1,6 @@
 ---
 name: fiel-en
-description: Fiel, a context system. Builds, audits and maintains a project's governed context (Decision, Criterion, Memory, World, Standard), its gate, what waits for the person's answer, the model log, Claude Code prompts and the case dossier for the portfolio.
+description: Fiel, a context system. Builds, audits and maintains a project's governed context (Decision, Criterion, Memory, World, Standard), its gate, what waits for the person's answer, the model log, Claude Code prompts and the case dossier for the portfolio and other stories.
 ---
 
 # Fiel — a context system for working with AI
