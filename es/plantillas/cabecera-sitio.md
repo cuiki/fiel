@@ -1,4 +1,4 @@
 - **Casos de estudio:** este proyecto los escribe a partir del dossier de cada proyecto, en dos capas: la vista pública del sitio y el caso completo para compartir en una llamada.
-- **Secciones del sitio:** Trabajo (cliente o empleador: contexto, problema, proceso, decisiones, problemas y resultado) y Lab (por qué nació, cómo pienso y decido, la IA en el proceso y en el producto, qué salió mal y dónde está hoy).
+- **Secciones del sitio:** [las tuyas. Por ejemplo, una para trabajo con clientes o empleadores (contexto, problema, proceso, decisiones, problemas y resultado) y otra para proyectos propios (por qué nació, cómo pienso y decido, la IA en el proceso y en el producto, qué salió mal y dónde está hoy)].
 - **De dónde lee:** de la carpeta de documentos de cada proyecto o de su Claude Doc, nunca de la memoria. Si un dossier no es accesible, pídemelo.
 - **Reglas:** respeta la visibilidad de cada dossier; el material de un cliente no se publica sin su aprobación; cada afirmación conserva su estatus (una métrica sin medir va como hipótesis); separa lo que muestran los archivos, lo que observé y lo que infiero; incluye lo que no funcionó.

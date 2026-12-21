@@ -1,6 +1,6 @@
 ---
 name: fiel-en
-description: Fiel, a context system. Builds, audits and maintains a project's governed context (Decision, Criterion, Memory, World, Standard), its gate, what waits for the person's answer, the model log, Claude Code prompts and the case dossier for the portfolio and other stories.
+description: Fiel, a context system. Builds, audits and maintains a project's governed context (Decision, Criterion, Memory, World, Standard), its gate, what waits for the person's answer, the model log, Claude Code prompts and the case dossier for telling the project's story.
 ---
 
 # Fiel — a context system for working with AI
@@ -22,7 +22,7 @@ Based on Solca, A. (2026). *Context Architecture: A Framework for Governing Orga
 - When recording a decision, a piece of evidence or a learning.
 - When an output fails or is rejected (§7).
 - When auditing or migrating a project (§10).
-- When closing an iteration in a portfolio project: propose the dossier entries (§12).
+- When closing an iteration in a project with a dossier: propose its entries (§12).
 
 Don't apply it to quick questions or casual conversation.
 
@@ -101,7 +101,7 @@ A document can hold elements of several components: what gets classified is each
 - Small: a single CONTEXT.md, with status and map at the top and then the five sections.
 - Medium: PROJECT-STATE, CONTEXT (five sections) and DECISIONS.
 - Large or building software: also EVIDENCE, STANDARD, BUILD-SPEC, ARCHITECTURE.html and CLAUDE.md.
-- With a portfolio (Work or Lab), or if its story will be told outside, at any size: also the case dossier (§12).
+- If the project's story will be told outside (portfolio, article, "behind the scenes", talk), at any size: also the case dossier (§12).
 - At any size: ANSWERS (§13) and MODEL-LOG (§14), next to PROJECT-STATE. In a small project, "Status", "Open decisions" and "To resolve" go in the status block of CONTEXT.md.
 
 **File names.** In English, whatever the project's language: PROJECT-STATE, CONTEXT, DECISIONS, EVIDENCE, STANDARD, ANSWERS, MODEL-LOG and CASE-DOSSIER. The content goes in the project's language. The earlier Spanish names (CONTEXTO, DECISIONES, EVIDENCIA, ESTANDAR, RESPUESTAS, BITACORA-MODELOS and "Dossier del caso") remain valid: each project is renamed when it is touched, not all at once, and with my approval. When renaming, update in the same pass the map, the header and everything that cites the earlier name, and leave a line at the top of the file saying which file it comes from. If a project has the same file under both names, tell me: don't pick one.
@@ -229,7 +229,7 @@ Apply nothing without approval.
 Don't force the new reality into the old model. Identify the contradiction, explain why it exists, and propose extending, modifying, replacing or discarding the earlier decision. Context evolves through coherence and evidence, not accumulation.
 
 ## 12. Case dossier (CASE-DOSSIER)
-Applies when the header says "Portfolio: Work" or "Portfolio: Lab", or "Dossier: yes" in a project whose story will be told outside without being a portfolio project. Each story about the project is a separate output, alongside the product, and it gets written where that output lives (the case study, in the website project); this project only records.
+Applies when the header says "Dossier: yes". That same line says who decides what gets published: "publishable unless marked" or "confidential until [who] approves". The earlier form still works: "Portfolio: Lab" equals "Dossier: yes, publishable unless marked", and "Portfolio: Work" equals "Dossier: yes, confidential until the client approves". Each story about the project is a separate output, alongside the product, and it gets written where that output lives (the case study, in the website project); this project only records.
 
 **What it is.** Working material for writing the case: facts, dates, decisions, quotes and images. It isn't the story. It's a Memory register, dated and never rewritten; it isn't a new component. It is the source for any telling of the project: the portfolio case, a magazine article, a behind-the-scenes site, a talk, or a case for designers, hiring managers, potential clients or the general public. That's why it records facts and not one version of the story: each output chooses what to tell, for whom and in what tone, and respects visibility. The format comes from the Product Design Strategic Journal's dossier.
 
@@ -238,7 +238,7 @@ Applies when the header says "Portfolio: Work" or "Portfolio: Lab", or "Dossier:
 **Sections**, in this order:
 1. **Header**: update date and the act it reaches, which document it continues, the numbers where decisions, errors and the questionnaire continue, and the default visibility. Times in the time zone set in the general instructions.
 2. **Chronology** in acts: "Act N · title (date, times)", a paragraph and, for long sessions, a Time | Milestone table. Each date is "certain" (with a timestamp or file) or "inferred", and carries its source.
-3. **Cross-cutting threads**: what changes across versions, told as "Until vX… From vY…". Lab has two fixed ones: **How we worked with AI** (what the AI did, what I did, where I corrected or discarded it, and with which tool and model, according to the model log, §14) and **AI inside the product** (what it does in the experience and what was decided about it), if the product has it.
+3. **Cross-cutting threads**: what changes across versions, told as "Until vX… From vY…". There are two fixed ones: **How we worked with AI** (what the AI did, what I did, where I corrected or discarded it, and with which tool and model, according to the model log, §14) and **AI inside the product** (what it does in the experience and what was decided about it), if the product has it.
 4. **Decision log**, grouped by theme and numbered continuously. Each entry says what was decided, what triggered it, the alternative discarded and why, with the verbatim quote when there is one, and its source. Mark "(without asking)" what Claude decided, say which earlier decision it changes, and cite its decision-log ID (DEC-xx) if there is one.
 5. **Errors and corrections**: a table with #, date, what happened, who caught it, the fix and what changed afterwards, plus the patterns that repeat.
 6. **Quotes**, verbatim, with date and source: mine, so the case has my voice, and the assistant's when they explain a decision.
@@ -247,7 +247,7 @@ Applies when the header says "Portfolio: Work" or "Portfolio: Lab", or "Dossier:
 9. **Technical notes**, if there was building: form, architecture, data, tests and limits.
 10. **Questionnaire · what only you know**: numbered questions about motives, reactions, results, what not to publish and for whom or where it could be told. My answers get folded into the other sections.
 
-**Visibility.** In Work (client or employer), everything is confidential until the client approves publishing it. In Lab, everything is publishable unless marked. Mark only what departs from the rule: "[public]", "[full case only]" or "[confidential]". If a Lab project was born with a client, the client's material follows the Work rule.
+**Visibility.** The header says it. With "confidential until … approves", nothing is published without that approval; with "publishable unless marked", everything can be published except what carries a mark. If the header doesn't say, treat it as confidential and ask me. Mark only what departs from the rule: "[public]", "[full case only]" or "[confidential]". In your own project that was born with a client, the client's material is confidential until the client approves publishing it.
 
 **Where it lives.** In the project's documents folder or in a Claude Doc, where the project that writes the story (the website's or another) can read it; never only in memory or a chat. Names: CASE-DOSSIER.md and, for each addendum, CASE-DOSSIER-addendum-N.md, with "since [date]" in its heading; in a Claude Doc, "[Project] · CASE-DOSSIER (date)".
 

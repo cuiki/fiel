@@ -1,4 +1,4 @@
 - **Case studies:** this project writes them from each project's dossier, in two layers: the public view on the site and the full case to share in a call.
-- **Site sections:** Work (client or employer: context, problem, process, decisions, issues and result) and Lab (why it started, how I think and decide, AI in the process and in the product, what went wrong and where it stands today).
+- **Site sections:** [yours. For example, one for client or employer work (context, problem, process, decisions, issues and result) and one for your own projects (why it started, how I think and decide, AI in the process and in the product, what went wrong and where it stands today)].
 - **Where it reads from:** each project's documents folder or its Claude Doc, never memory. If a dossier isn't reachable, ask me for it.
 - **Rules:** respect each dossier's visibility; a client's material isn't published without their approval; every claim keeps its status (an unmeasured metric goes in as a hypothesis); separate what the files show, what I observed and what I infer; include what didn't work.

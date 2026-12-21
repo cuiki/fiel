@@ -1,8 +1,8 @@
 # [Project] · CASE-DOSSIER ([date])
 
-Working material for writing the case study. It isn't the story: it's the facts, dates, decisions, quotes and images the story is written from.
+Working material for telling the project's story: case study, article, talk. It isn't the story: it's the facts, dates, decisions, quotes and images the story is written from.
 
-**Updated:** YYYY-MM-DD, up to Act N. **Continues:** [previous document | start]. **Numbering:** decisions from 1 · errors from 1 · questionnaire from 1. **Portfolio:** [Work | Lab]. **Default visibility:** [confidential until the client approves | publishable unless marked]. Times in your time zone; each date is "certain" or "inferred", with its source.
+**Updated:** YYYY-MM-DD, up to Act N. **Continues:** [previous document | start]. **Numbering:** decisions from 1 · errors from 1 · questionnaire from 1. **Default visibility:** [publishable unless marked | confidential until [who] approves]. Times in your time zone; each date is "certain" or "inferred", with its source.
 
 ## Chronology
 

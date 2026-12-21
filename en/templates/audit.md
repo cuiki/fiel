@@ -9,5 +9,5 @@ Give me:
 4. A new header for this project, ready to paste.
 5. The three most important gaps and how to fill them.
 6. Memory entries that are stale or contradict the documents, with the correction you propose.
-7. If it's a portfolio project: the state of its dossier and what still needs capturing while it can be.
+7. If the project has a dossier: the state of its dossier and what still needs capturing while it can be.
 8. From PROJECT-STATE and ANSWERS: what has waited longest for my answer, the unapplied answers, the lines that don't follow the §13 format, what is “proposed by Claude” and missing from “To resolve”, what is blocked with no “until”, and what was finished more than four weeks ago. From the model log: iterations not noted and ratings pending.

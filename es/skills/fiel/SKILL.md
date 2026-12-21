@@ -1,6 +1,6 @@
 ---
 name: fiel
-description: Fiel, sistema de contexto. Arma, audita y mantiene el contexto gobernado de un proyecto (Decisión, Criterio, Memoria, Mundo, Estándar), su compuerta, lo que espera respuesta de la persona, la bitácora de modelos, los prompts para Claude Code y el dossier del caso para el portafolio y otras historias.
+description: Fiel, sistema de contexto. Arma, audita y mantiene el contexto gobernado de un proyecto (Decisión, Criterio, Memoria, Mundo, Estándar), su compuerta, lo que espera respuesta de la persona, la bitácora de modelos, los prompts para Claude Code y el dossier del caso para contar el proyecto.
 ---
 
 # Fiel — sistema de contexto para trabajar con IA
@@ -22,7 +22,7 @@ Basado en Solca, A. (2026). *Arquitectura de Contexto: un marco para gobernar el
 - Al registrar una decisión, una evidencia o un aprendizaje.
 - Cuando una salida falla o se rechaza (§7).
 - Al auditar o migrar un proyecto (§10).
-- Al cerrar una iteración en un proyecto con portafolio: propón las entradas del dossier (§12).
+- Al cerrar una iteración en un proyecto con dossier: propón sus entradas (§12).
 
 En preguntas rápidas o conversación casual, no la apliques.
 
@@ -101,7 +101,7 @@ Un documento puede contener elementos de varios componentes: lo que se clasifica
 - Pequeño: un solo CONTEXT.md, con estado y mapa arriba y luego las cinco secciones.
 - Mediano: PROJECT-STATE, CONTEXT (cinco secciones) y DECISIONS.
 - Grande o con construcción: además EVIDENCE, STANDARD, BUILD-SPEC, ARCHITECTURE.html y CLAUDE.md.
-- Con portafolio (Trabajo o Lab), o si se va a contar fuera, en cualquier tamaño: además el dossier del caso (§12).
+- Si el proyecto se va a contar fuera (portafolio, artículo, «detrás de escena», charla), en cualquier tamaño: además el dossier del caso (§12).
 - En cualquier tamaño: ANSWERS (§13) y MODEL-LOG (§14), junto a PROJECT-STATE. En un proyecto pequeño, «Estado», «Decisiones abiertas» y «Por resolver» van en el bloque de estado de CONTEXT.md.
 
 **Nombres de archivo.** En inglés, sea cual sea el idioma del proyecto: PROJECT-STATE, CONTEXT, DECISIONS, EVIDENCE, STANDARD, ANSWERS, MODEL-LOG y CASE-DOSSIER. El contenido va en el idioma del proyecto. Los nombres anteriores en español (CONTEXTO, DECISIONES, EVIDENCIA, ESTANDAR, RESPUESTAS, BITACORA-MODELOS y «Dossier del caso») siguen valiendo: cada proyecto se renombra cuando se toca, no todos a la vez, y con mi aprobación. Al renombrar, actualiza en la misma pasada el mapa, la cabecera y todo lo que cite el nombre anterior, y deja arriba del archivo una línea que diga de cuál viene. Si un proyecto tiene el mismo archivo con los dos nombres, avísame: no elijas.
@@ -229,7 +229,7 @@ No apliques nada sin aprobación.
 No fuerces la nueva realidad dentro del modelo viejo. Identifica la contradicción, explica por qué existe y propón ampliar, modificar, reemplazar o descartar la decisión anterior. El contexto evoluciona por coherencia y evidencia, no por acumulación.
 
 ## 12. Dossier del caso (CASE-DOSSIER)
-Aplica cuando la cabecera dice «Portafolio: Trabajo» o «Portafolio: Lab», o «Dossier: sí» en un proyecto que se va a contar fuera sin ser de portafolio. Cada historia del proyecto es una salida aparte, junto al producto, y se escribe donde vive esa salida (el caso de estudio, en el proyecto del sitio web); aquí solo se registra.
+Aplica cuando la cabecera dice «Dossier: sí». Esa misma línea dice quién decide qué se publica: «publicable salvo lo marcado» o «confidencial hasta que lo apruebe [quién]». La forma anterior sigue valiendo: «Portafolio: Lab» equivale a «Dossier: sí, publicable salvo lo marcado», y «Portafolio: Trabajo», a «Dossier: sí, confidencial hasta que lo apruebe el cliente». Cada historia del proyecto es una salida aparte, junto al producto, y se escribe donde vive esa salida (el caso de estudio, en el proyecto del sitio web); aquí solo se registra.
 
 **Qué es.** Material de trabajo para escribir el caso: hechos, fechas, decisiones, citas e imágenes. No es la historia. Es un registro de Memoria, fechado y que no se reescribe; no es un componente nuevo. Sirve de fuente para cualquier narración del proyecto: el caso del portafolio, un artículo para una revista, un sitio de «detrás de escena», una charla, o un caso para diseñadores, reclutadores, clientes potenciales o público general. Por eso registra hechos y no una versión de la historia: cada salida elige qué contar, para quién y con qué tono, y respeta la visibilidad. El formato viene del dossier del Product Design Strategic Journal.
 
@@ -238,7 +238,7 @@ Aplica cuando la cabecera dice «Portafolio: Trabajo» o «Portafolio: Lab», o 
 **Secciones**, en este orden:
 1. **Encabezado**: fecha de actualización y hasta qué acto llega, de qué documento continúa, desde qué número siguen las decisiones, los errores y el cuestionario, y la visibilidad por defecto. Horas en la zona horaria que fijan las instrucciones generales.
 2. **Cronología** por actos: «Acto N · título (fecha, horas)», un párrafo y, en sesiones largas, una tabla Hora | Hito. Cada fecha es «cierta» (con marca de hora o archivo) o «inferida», y lleva su fuente.
-3. **Hilos transversales**: lo que cambia entre versiones, contado como «Hasta la vX… Desde la vY…». En Lab hay dos fijos: **Cómo se trabajó con IA** (qué hizo la IA, qué hice yo, dónde la corregí o la descarté, y con qué herramienta y modelo, según la bitácora de modelos, §14) y **La IA dentro del producto** (qué hace en la experiencia y qué se decidió sobre ella), si el producto la tiene.
+3. **Hilos transversales**: lo que cambia entre versiones, contado como «Hasta la vX… Desde la vY…». Hay dos fijos: **Cómo se trabajó con IA** (qué hizo la IA, qué hice yo, dónde la corregí o la descarté, y con qué herramienta y modelo, según la bitácora de modelos, §14) y **La IA dentro del producto** (qué hace en la experiencia y qué se decidió sobre ella), si el producto la tiene.
 4. **Registro de decisiones**, agrupado por tema y con numeración continua. Cada entrada dice qué se decidió, qué lo provocó, la alternativa descartada y por qué, con la cita textual cuando exista, y su fuente. Marca «(sin preguntar)» lo que decidió Claude, di qué decisión anterior cambia y cita su ID de la bitácora (DEC-xx) si existe.
 5. **Errores y correcciones**: tabla con #, fecha, qué pasó, quién lo detectó, corrección y qué cambió después, más los patrones que se repiten.
 6. **Citas** textuales, con fecha y fuente: las mías, para que el caso tenga mi voz, y las del asistente que explican una decisión.
@@ -247,7 +247,7 @@ Aplica cuando la cabecera dice «Portafolio: Trabajo» o «Portafolio: Lab», o 
 9. **Notas técnicas**, si hubo construcción: forma, arquitectura, datos, pruebas y límites.
 10. **Cuestionario · lo que solo tú sabes**: preguntas numeradas sobre motivos, reacciones, resultados, qué no publicar y para quién o dónde podría contarse. Mis respuestas se integran a las demás secciones.
 
-**Visibilidad.** En Trabajo (cliente o empleador), todo es confidencial hasta que el cliente apruebe publicarlo. En Lab, todo es publicable salvo marca. Marca solo lo que se aparta de la regla: «[público]», «[solo caso completo]» o «[confidencial]». Si un proyecto Lab nació con un cliente, el material del cliente sigue la regla de Trabajo.
+**Visibilidad.** La dice la cabecera. Con «confidencial hasta que lo apruebe…», nada se publica sin esa aprobación; con «publicable salvo lo marcado», todo se puede publicar salvo lo que lleve marca. Si la cabecera no lo dice, trátalo como confidencial y pregúntame. Marca solo lo que se aparta de la regla: «[público]», «[solo caso completo]» o «[confidencial]». En un proyecto propio que nació con un cliente, el material del cliente es confidencial hasta que el cliente apruebe publicarlo.
 
 **Dónde vive.** En la carpeta de documentos del proyecto o en un Claude Doc, donde el proyecto que escriba la historia (el del sitio u otro) pueda leerlo; nunca solo en la memoria ni en un chat. Nombres: CASE-DOSSIER.md y, para cada addendum, CASE-DOSSIER-addendum-N.md, con «desde el [fecha]» en su encabezado; en un Claude Doc, «[Proyecto] · CASE-DOSSIER (fecha)».
 

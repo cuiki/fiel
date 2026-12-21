@@ -1,8 +1,8 @@
 # [Proyecto] · CASE-DOSSIER ([fecha])
 
-Material de trabajo para escribir el caso de estudio. No es la historia: son los hechos, fechas, decisiones, citas e imágenes con los que se escribe.
+Material de trabajo para contar el proyecto: caso de estudio, artículo, charla. No es la historia: son los hechos, fechas, decisiones, citas e imágenes con los que se escribe.
 
-**Actualizado:** AAAA-MM-DD, hasta el Acto N. **Continúa:** [documento anterior | inicio]. **Numeración:** decisiones desde 1 · errores desde 1 · cuestionario desde 1. **Portafolio:** [Trabajo | Lab]. **Visibilidad por defecto:** [confidencial hasta que el cliente apruebe | publicable salvo marca]. Horas en tu zona horaria; cada fecha es «cierta» o «inferida», con su fuente.
+**Actualizado:** AAAA-MM-DD, hasta el Acto N. **Continúa:** [documento anterior | inicio]. **Numeración:** decisiones desde 1 · errores desde 1 · cuestionario desde 1. **Visibilidad por defecto:** [publicable salvo lo marcado | confidencial hasta que lo apruebe [quién]]. Horas en tu zona horaria; cada fecha es «cierta» o «inferida», con su fuente.
 
 ## Cronología
 
