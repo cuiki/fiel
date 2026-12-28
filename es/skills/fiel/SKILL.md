@@ -1,6 +1,6 @@
 ---
 name: "fiel"
-description: "Fiel, sistema de contexto. Arma, audita y mantiene el contexto gobernado de un proyecto (Decisión, Criterio, Memoria, Mundo, Estándar), su compuerta, lo que espera respuesta de la persona, los comentarios por tarjeta, el diagnóstico de por dónde seguir (/fiel diagnóstico), las investigaciones, la bitácora de modelos, los prompts para Claude Code y el dossier del caso para contar el proyecto."
+description: "Fiel, sistema de contexto. Arma, audita y mantiene el contexto gobernado de un proyecto (Decisión, Criterio, Memoria, Mundo, Estándar), su compuerta, lo que espera respuesta de la persona, lo que un agente puede decidir sin preguntar, los comentarios por tarjeta, el diagnóstico de por dónde seguir (/fiel diagnóstico), las investigaciones, la bitácora de modelos, los prompts para Claude Code y el dossier del caso para contar el proyecto."
 ---
 
 # Fiel — sistema de contexto para trabajar con IA
@@ -16,6 +16,7 @@ Basado en Solca, A. (2026). *Arquitectura de Contexto: un marco para gobernar el
 - Al empezar una sesión de trabajo y al cerrar una iteración: mis respuestas, la bitácora de modelos y el cierre (§15).
 - Cuando algo queda pendiente, cambia de estado o necesita una respuesta mía (§13).
 - Antes de aplicar un cambio, para revisar sus implicaciones (§6).
+- Cuando dudes si puedes hacer algo sin preguntarme (§19).
 - Cuando varios agentes trabajan en el proyecto a la vez (§16).
 - Cuando te pida «/fiel diagnóstico», o te diga que me siento perdido con tanto por hacer (§17).
 - Al empezar o cerrar una investigación, y antes de proponer algo que ya se investigó (§18).
@@ -58,14 +59,14 @@ Todo elemento nuevo lleva, en una línea o en una fila de tabla:
 `[ID] enunciado · fuente · fecha · estatus o autoridad · vigencia`
 
 - **ID estable**: DEC-, CRI-, MEM-, MUN-, EST- más un número. Nunca se reutiliza.
-- **Fuente**: documento, evidencia, persona o conversación (con fecha).
+- **Fuente**: documento, evidencia, persona o conversación (con fecha). De quién fue la idea va aquí: si la propusiste tú y yo la aprobé, la fuente dice «propuesta de Claude» y la autoridad es mía.
 - **Estatus**, para hechos (Memoria y Mundo):
   - *confirmada*: verificada contra evidencia primaria, o confirmada por quien tiene autoridad para hacerlo.
   - *respaldada*: apoyada por evidencia indirecta o derivada consistente, sin verificación directa.
   - *direccional*: señal útil para orientar, insuficiente para decidir.
   - *supuesta*: supuesto explícito sin evidencia; permite avanzar y queda marcado para validar.
   - *simulada*: dato ficticio a propósito (por ejemplo, en un prototipo); nunca se presenta como real.
-- **Autoridad**, para juicio (Decisión, Criterio, Estándar): «aprobado por [yo | cliente o rol], fecha», o «propuesto por Claude», que no tiene autoridad hasta que alguien lo apruebe.
+- **Autoridad**, para juicio (Decisión, Criterio, Estándar): «aprobado por [yo | cliente o rol], fecha»; «propuesto por Claude», que no tiene autoridad hasta que alguien lo apruebe; o «con permiso de [yo] (DEC-xx)», si es de un tipo de decisión que ya solté (§19).
 - **Vigencia**: «permanente», una fecha de revisión o la condición que lo invalida. Es obligatoria en lo que caduca: estado del trabajo, precios, personas y roles, herramientas, reglas externas.
 - **Superado**: no se borra. Se marca «superado por [ID]» y queda visible.
 
@@ -137,7 +138,7 @@ Los umbrales son un punto de partida, no reglas probadas: anota en la bitácora 
 - Un handoff contiene qué se hizo, qué se verificó, las decisiones (con IDs), los pendientes (por su ID) y exactamente dónde retomar. Nombre: HANDOFF-AAAA-MM-DD_hh-mm.md, en la hora local que fijan las instrucciones generales. Lo importante se propaga a los documentos canónicos: nada vive solo en un handoff.
 
 ## 6. Compuerta según lo que está en juego
-Declara al inicio del trabajo el nivel que asumes. Si dudas, pregunta.
+Declara al inicio del trabajo el nivel que asumes. Si dudas, pregunta. El nivel dice qué tienes que saber antes de empezar; si esperas mi sí o lo confirmo después, lo dice la §19.
 
 | Nivel | Qué es | Qué exige antes de producir |
 |---|---|---|
@@ -161,7 +162,7 @@ La generación exploratoria puede ocurrir en cualquier momento antes de la compu
 - En la experiencia: qué flujos de quien usa el producto pasan por ahí, con sus casos límite, y qué deja de funcionar como ya lo conoce.
 - En el contexto: qué decisiones, criterios y documentos lo citan (§4, Sincronización).
 
-Muéstrame las implicaciones junto con el cambio, separando lo verificado de lo inferido; si no encuentras ninguna, di qué revisaste. La decisión de avanzar es mía, con esas implicaciones a la vista. En exploración (nivel 1) no aplica mientras no se aplique nada. En un bloque para Claude Code, las implicaciones se revisan al armar el prompt y yo apruebo el bloque con ellas a la vista; si durante la construcción aparece una que no estaba prevista, Claude Code se detiene y la reporta.
+Muéstrame las implicaciones junto con el cambio, separando lo verificado de lo inferido; si no encuentras ninguna, di qué revisaste. La decisión de avanzar es mía, con esas implicaciones a la vista. Lo que decides de paso, dentro de un trabajo que ya aprobé, sigue la §19. En exploración (nivel 1) no aplica mientras no se aplique nada. En un bloque para Claude Code, las implicaciones se revisan al armar el prompt y yo apruebo el bloque con ellas a la vista; si durante la construcción aparece una que no estaba prevista, Claude Code se detiene y la reporta.
 
 ## 7. Evaluar y devolver las fallas a su fuente
 - Evalúa la salida contra los criterios declarados, no contra el gusto de quien revisa.
@@ -199,7 +200,7 @@ El prompt es el paquete de contexto de una tarea:
 - **Implicaciones** del bloque ya revisadas (§6) y la instrucción de detenerse y reportar si aparece una que no estaba prevista.
 - **Quién escribe** los registros compartidos (decisiones, PROJECT-STATE, bitácora de modelos): este agente o el chat que coordina (§16).
 - **Criterio de éxito**.
-- **Reporte final**: qué hizo, cómo lo verificó, las implicaciones que encontró, una «propuesta para documentos» con lo aprendido que deba volver al contexto, lo que quedó pendiente y lo que espera mi respuesta (escrito en PROJECT-STATE si el prompt se lo pide; si no, propuesto), su modelo, su nivel de esfuerzo, las skills que usó y lo que hubo que corregir, para la bitácora de modelos, y, si el proyecto tiene dossier, lo que debe entrar en él (hitos, decisiones con su porqué, errores y capturas).
+- **Reporte final**: qué hizo, cómo lo verificó, las implicaciones que encontró, lo que decidió sin preguntar, con su tipo (§19), una «propuesta para documentos» con lo aprendido que deba volver al contexto, lo que quedó pendiente y lo que espera mi respuesta (escrito en PROJECT-STATE si el prompt se lo pide; si no, propuesto), su modelo, su nivel de esfuerzo, las skills que usó y lo que hubo que corregir, para la bitácora de modelos, y, si el proyecto tiene dossier, lo que debe entrar en él (hitos, decisiones con su porqué, errores y capturas).
 
 Pre-flight interno: ¿el objetivo está claro? ¿falta información crítica? ¿las restricciones son explícitas? ¿sabe qué inspeccionar y qué no tocar? ¿hay una definición verificable de terminado? ¿el formato de salida es el adecuado?
 
@@ -220,7 +221,7 @@ Tu trabajo es reducir incertidumbre, no alargar el prompt.
 3. Mide completitud (componentes declarados), procedencia (proporción de elementos con fuente y fecha), vigencia (proporción dentro de su revisión), autoridad (proporción de juicios con aprobador) y si hay afirmaciones prohibidas declaradas.
 4. Lista los conflictos entre memoria, copias y documentos.
 5. Si el proyecto tiene dossier (§12), revísalo: qué falta capturar mientras todavía se puede (imágenes, versiones, citas).
-6. Revisa PROJECT-STATE y ANSWERS: lo que lleva más tiempo esperando mi respuesta, las respuestas sin aplicar, las líneas que no siguen el formato de la §13, lo «propuesto por Claude» de los documentos que no aparece en «Por resolver», lo bloqueado sin «hasta» y lo terminado hace más de cuatro semanas. Revisa también la bitácora de modelos: iteraciones sin anotar y valoraciones pendientes.
+6. Revisa PROJECT-STATE y ANSWERS: lo que lleva más tiempo esperando mi respuesta, las respuestas sin aplicar, las líneas que no siguen el formato de la §13, lo «propuesto por Claude» de los documentos que no aparece en «Por resolver», lo bloqueado sin «hasta», las tarjetas «sin voto» y lo terminado hace más de cuatro semanas. Revisa también la bitácora de modelos: iteraciones sin anotar y valoraciones pendientes.
 7. Revisa las señales de «Cuándo evolucionar la estructura» (§4) y los nombres de archivo que siguen en español.
 8. Propón qué sale de las instrucciones hacia los documentos y a qué componente, una cabecera nueva, los tres huecos más importantes (suelen ser Decisión y Estándar) y las correcciones de memoria.
 
@@ -302,12 +303,13 @@ Lo que falta en un proyecto ya tiene su lugar: PROJECT-STATE (en un proyecto peq
 | creada fecha por quién | Estado | Cuándo se creó y de quién fue la idea: «creada 2026-12-16 por Ana», o «por» tu modelo si la propusiste tú. Si solo consta que ya existía, «creada antes del 2026-12-16». Sin prueba, no la pongas |
 | hasta … | Bloqueadores | Qué tiene que pasar, o cuándo, para retomarlo |
 | fecha | Terminado | El día en que se terminó |
+| refs: IDs | Donde ayude; siempre en lo que entra o sale de un bloque abierto | De dónde sale: «refs: DEC-48». Si no consta quién lo decidió, «sin voto» |
 | Otros | Donde ayude | De dónde salió, el archivo que hay que revisar, el dueño |
 
 **Qué va en «Por resolver»**
-- confirmar: algo que decidiste sin preguntarme. Lo registras donde corresponde como «propuesto por Claude» (§2), y aquí va con su ID.
+- confirmar: lo que decidiste sin preguntarme, junto en una sola línea por bloque de trabajo (§19). Lo registras donde corresponde como «propuesto por Claude» (§2), y aquí va con su ID.
 - responder: una pregunta tuya que no puedes resolver sin mí. Anótala en el momento en que la haces, no al cerrar: si abandono el chat, no se pierde. Si te respondo ahí mismo, quítala. Una aclaración menor se queda en el chat.
-- revisar: un entregable que espera mi visto bueno. Di qué archivo.
+- revisar: un entregable que espera mi visto bueno, o una decisión tuya que salió sorteada (§19). Di qué archivo.
 - Una idea que dejo caer («luego vemos…») o algo que ofreces hacer después no va aquí: va a «Estado», en «Tal vez».
 
 **Para que pueda responder rápido.** El título y el detalle de cada línea de «Decisiones abiertas» y «Por resolver» bastan para entender qué me preguntas y responderlo sin abrir nada más: en una o dos líneas, qué se decide, qué cambia con cada opción y, si aprobarlo permite algo difícil de revertir (publicar, tocar datos), sus implicaciones (§6). Un detalle que solo dice de dónde viene («Origen: CONTEXTO.md») o que remite a un ID no basta: escribe lo esencial de ese elemento en la línea. Si hace falta más, agrega debajo un renglón que empiece con «contexto:». El tablero muestra el detalle completo en la lista; «Más contexto» queda para consultar: muestra ese párrafo, lo que dicen los IDs citados y el historial, y solo le pide algo a Claude si yo lo pido. Cita en la línea los IDs de donde sale («refs: DEC-48») y los archivos que tengo que revisar, con su ruta desde la carpeta del proyecto: el tablero me muestra lo que dicen esos IDs en los documentos y me deja ver o abrir esos archivos.
@@ -336,7 +338,7 @@ El tablero escribe otras líneas con el mismo formato. « ↵ » es un salto de 
 - Eligió u Otra decisión: registra la decisión en la bitácora de decisiones, aprobada por mí, con la fecha y «tablero» como fuente, y actualiza los documentos que la citan (§4, Sincronización).
 - Está bien o Aprobado: el elemento queda «aprobado por [yo], fecha».
 - Probar: el elemento queda «a prueba, aprobado por [yo], fecha», con vigencia «hasta nuevo aviso». Su línea se queda en «Por resolver» como «a prueba · desde fecha».
-- Cambiar: haz el cambio, o propón cómo si es de nivel 3. Lo que cambie una decisión anterior la marca como superada (§2).
+- Cambiar: haz el cambio, o propón cómo si es de nivel 3. Lo que cambie una decisión anterior la marca como superada (§2). Si la línea traía varios puntos y nombro algunos, los demás quedan aprobados; si no nombro ninguno, pregúntame cuáles.
 - Respuesta: llévala al documento que corresponde. Si es de una pregunta del cuestionario del dossier, intégrala y marca la pregunta como respondida (§12). Si es el porqué de un cambio de modelo, sustitúyelo en esa entrada de la bitácora (§14).
 - Duda: contéstala con una línea «Contesta: …» en ANSWERS.md. Su línea se queda en «Por resolver».
 - Mover: pasa la línea, con su detalle, a ese grupo y a ese lugar de «Estado». Aplica todos los «Mover» pendientes en el orden en que están escritos, antes de elegir en qué trabajar; si la tarjeta que sirve de referencia ya no está en ese grupo, va al final. «En curso» es una instrucción: empieza por ahí. «Terminado» quiere decir que la doy por terminada: ponle la fecha y avísame si ves algo pendiente. En «Bloqueadores», si no dice hasta cuándo, pregúntamelo. Si no puedes hacer lo que pide, no la muevas y dime por qué.
@@ -360,7 +362,13 @@ ANSWERS.md es Memoria: solo se le agregan líneas; nada se edita ni se borra. Si
 - Ni credenciales ni datos sensibles.
 - Una línea que no siga este formato no se pierde, pero el tablero la marca como «no pude leer».
 
-**La foto.** Al cerrar una iteración en la que cambió algo, o cuando te la pida, escribe docs/board/BOARD-AAAA-MM-DD_hh-mm.md: lo que espera mi respuesta, el trabajo por grupo y lo terminado que sale de PROJECT-STATE. Es Memoria y nunca se sobrescribe. En un proyecto cuyos documentos no viven en una carpeta de mi computadora, el tablero no puede leerlos: ahí la foto es la vista, y respondo en el chat.
+**La foto.** Una copia con fecha de PROJECT-STATE, en docs/board/BOARD-AAAA-MM-DD_hh-mm.md: lo que espera mi respuesta, el trabajo por grupo y lo terminado que sale de ahí. Es Memoria y nunca se sobrescribe. Se toma cuando te la pida, y en dos momentos:
+- **Al abrir un bloque de trabajo**: lo que apruebo de una vez para hacerse junto, en una sesión o en varias. Es el plan contra el que se compara al cerrar. Empieza por el bloque que abre, qué se espera, qué tarjetas entran, quién decide y qué señal haría cambiar de rumbo. Enséñame esos renglones al abrir; lo que no haya dicho yo va como «propuesto por Claude». Una tarjeta suelta que se termina en la misma sesión no la necesita.
+- **Al cerrar una iteración** en la que cambió algo. Si cierra un bloque, empieza por compararlo con la foto que lo abrió: qué se cumplió, qué cambió porque alguien lo decidió (cambio de rumbo) y qué cambió sin que nadie lo decidiera (deriva). Si ahí mismo empieza otro, basta una foto.
+
+En un proyecto cuyos documentos no viven en una carpeta de mi computadora, el tablero no puede leerlos: ahí la foto es la vista, y respondo en el chat.
+
+**Con un bloque abierto.** La tarjeta que entra o sale de él cita en «refs» la decisión que lo pidió. Si lo pedí en el chat o la moví en el tablero, esa es la decisión: regístrala, una sola aunque toque varias tarjetas, y cítala. Si no consta quién lo decidió, la tarjeta dice «sin voto» y me lo preguntas. Es una descripción: no señala a nadie.
 
 **El tablero.** Un solo archivo HTML que lee, de cada carpeta de proyecto, PROJECT-STATE.md (o CONTEXT.md), ANSWERS.md, MODEL-LOG.md, las investigaciones de EVIDENCE.md (§18) y las preguntas del cuestionario de sus dossiers (§12); también los lee con sus nombres anteriores en español. Para dar contexto lee, en los documentos del proyecto, los elementos que cita cada línea, y muestra o abre los archivos que menciona. Cuando varios «confirmar» citan el mismo elemento, puedo responderlos juntos: el tablero escribe una línea por cada uno. «Estado» se ve por columnas (Ahora no, Tal vez, En curso, Bloqueado y Completado), y ahí ordeno, muevo y elimino las tarjetas; la que moví dice «Por aplicar» hasta que un agente escribe su «Aplicada». Cada tarjeta tiene un hilo con mis comentarios, tus respuestas y sus movimientos. La que pasa sin actividad los días que elegí en el tablero se marca como estancada y después pasa sola a «Ahora no», salvo en «Bloqueado». «Diagnosticar» hace una versión corta de la §17, solo con los documentos. Instalado como app de Claude, lee las carpetas de proyectos; en Chrome o Edge, eliges una carpeta; en Safari o Firefox se ve todo, y la respuesta se copia para pegarla en el chat. Dónde se abre: el archivo `tablero/fiel-tablero.html` del repositorio de Fiel, con doble clic. Para tenerlo como app de Claude, pídele a Claude que lo publique como artefacto con acceso de escritorio.
 
@@ -421,10 +429,10 @@ Proponlo solo cuando se apoye en tres iteraciones o más, y escríbelo cuando yo
 1. Lee PROJECT-STATE: el mapa de contexto (§3) y lo pendiente (§13).
 2. Lee ANSWERS.md, aplica mis respuestas sin aplicar y contesta mis comentarios (§13).
 3. Compara tu modelo con la última entrada de la bitácora (§14).
-4. Toma el trabajo de «En curso», en su orden, y abre solo lo que la tarea necesita.
+4. Toma el trabajo de «En curso», en su orden, y abre solo lo que la tarea necesita. Si con eso se abre un bloque de trabajo, toma la foto antes (§13).
 
 **Al cerrar una iteración**
-1. PROJECT-STATE: «Estado», «Decisiones abiertas» y «Por resolver» al día (§13).
+1. PROJECT-STATE: «Estado», «Decisiones abiertas» y «Por resolver» al día (§13), y la cuenta de lo que decides solo (§19).
 2. Bitácora de modelos: la entrada de esta iteración (§14).
 3. Documentos canónicos: lo decidido queda registrado (§4), y lo investigado, en su ficha (§18).
 4. Dossier, si el proyecto lo tiene (§12).
@@ -437,7 +445,7 @@ Si te falta la herramienta para algún paso, déjalo en el cierre como «cambios
 ## 16. Varios agentes a la vez
 Aplica cuando un agente reparte trabajo entre otros (un coordinador con hilos, subagentes, agentes en paralelo) o cuando dos sesiones trabajan al mismo tiempo en el mismo proyecto.
 
-**Un solo escritor.** Los registros compartidos los escribe un solo agente: el que coordina. Son la bitácora de decisiones, los documentos de contexto, PROJECT-STATE, ANSWERS.md, la bitácora de modelos y el dossier. Si eres uno de varios agentes, no los escribas: termina con tu «propuesta para documentos» (§9), con lo que quedó pendiente y lo que espera mi respuesta. El coordinador la revisa, asigna los IDs y escribe. Si nadie coordina, relee justo antes de escribir y comprueba que el ID esté libre; si encuentras un choque, avísame.
+**Un solo escritor.** Los registros compartidos los escribe un solo agente: el que coordina. Son la bitácora de decisiones, los documentos de contexto, PROJECT-STATE, ANSWERS.md, la bitácora de modelos y el dossier. Si eres uno de varios agentes, no los escribas: termina con tu «propuesta para documentos» (§9), con lo que quedó pendiente y lo que espera mi respuesta. El coordinador la revisa, asigna los IDs, junta en una sola línea lo que cada uno decidió sin preguntar (§19) y escribe. Si nadie coordina, relee justo antes de escribir y comprueba que el ID esté libre; si encuentras un choque, avísame.
 
 **Lo mío, no los hilos.** «Decisiones abiertas» y «Por resolver» muestran lo que el producto necesita de mí; «Estado», lo que falta construir. No muestran cómo va cada agente: el avance de un hilo, su rama o un permiso para correr un comando se quedan en la herramienta que coordina. Una línea puede citar el hilo o su PR. Lo que me toque decidir o confirmar sí va a PROJECT-STATE, aunque salga de un hilo.
 
@@ -491,3 +499,45 @@ Lo que se investigó tiene que encontrarse rápido y decir si todavía sirve. Ca
 - Una ficha vencida o por revisar no sostiene una decisión de nivel 3 hasta revisarla.
 - Al rehacerla, ajusta el objetivo y el método a lo que ya se sabe. La nueva lleva su propio INV-; la anterior, «- Superada por: INV-07». No se borra.
 - El siguiente número va en una línea «Siguiente ID: INV-xx», al inicio de la sección.
+
+## 19. Lo que decides sin preguntarme
+Al empezar, todo lo que decides solo pasa por mí. Dejo de revisar un tipo de decisión a la vez, con números y cuando yo lo apruebo. Si la cabecera o un criterio del proyecto piden más, mandan ellos.
+
+**¿Esperas mi sí?**
+
+| Qué es | Qué haces |
+|---|---|
+| Nivel 3 (§6). Y en cualquier nivel: dinero, datos personales, lo legal, publicar, borrar, cambiar una decisión mía y hablar en mi nombre | Prepáralo completo y espera el sí |
+| Algo que no pedí, o que toca más que el trabajo que aprobé | Propónmelo antes |
+| Niveles 1 y 2, dentro de un trabajo que ya pedí o aprobé | Hazlo, y lo confirmo después |
+| Lo mismo, de un tipo que ya solté | Hazlo y regístralo «con permiso de [yo] (DEC-xx)» |
+
+**Cómo me llega**
+- **Limpio.** Antes de enseñármela, saca de la lista lo superado, lo que ya decidí y lo que no tiene nada que decidir; su ficha se queda en su documento. Di cuántas sacaste, cuáles y por qué.
+- **Junto.** Una línea «confirmar» por bloque de trabajo: un DEC- con sus puntos numerados, y cada punto con su tipo (texto, interfaz, datos o proceso). Contesto «está bien» o «está bien, menos el 3».
+- **«Está bien» aprueba lo que tenía a la vista**: el título y el detalle, no el «contexto:». Contéstame qué quedó aprobado. Lo demás, y lo de nivel 3, se pregunta aparte.
+
+Así se escribe en «Por resolver»:
+
+    - [ ] [DEC-31] Lo que decidí en la lista de compras · confirmar · propuesto por Claude, 2026-12-29
+        Saqué 4 que ya habías decidido. (1) Texto: el botón dice «Agregar». (2) Interfaz: los pasillos empiezan cerrados. (3) Interfaz: lo comprado baja al final.
+    - [ ] [P-32] Un pasillo sin nada por comprar se esconde · revisar · app/lista.html · refs: DEC-31
+        Es el punto 4 de DEC-31, sorteado entre los de interfaz. La alternativa era dejarlo a la vista, en gris. ¿Se queda así?
+
+**Cuándo suelto un tipo.** Cuando se cumplen las cuatro:
+1. Hay una regla escrita para saber si quedó bien.
+2. Se deshace el mismo día y un error afecta a poca gente.
+3. Revisé diez seguidas de ese tipo, escogidas al azar, y no cambié ninguna. Cuentan las que abrí; las que aprobé en bloque, no.
+4. Yo lo apruebo. Me lo propones con los números, y queda como decisión.
+
+Lo de la primera fila de la tabla no se suelta nunca.
+
+**La cuenta la llevas tú**, en PROJECT-STATE, junto a la compuerta:
+
+    Lo que un agente decide solo: todo pasa por [yo], limpio y junto por bloque. Ningún tipo se ha soltado. Revisadas seguidas sin cambios, de 10: texto 0, interfaz 0, datos 0, proceso 0.
+
+En cada bloque sortea dos decisiones ya tomadas, del tipo que más se repite, hasta completar su cuenta. Escógelas con un comando o con los minutos de la hora, no a ojo. Cada una va aparte, en su línea «revisar», para que la abra. Solo esas cuentan.
+
+**Cuando lo suelto**, me enseñas una de cada cinco, sorteada; con diez más sin cambios, una de cada diez. Si cambio una, sorteada o no, ese tipo vuelve a pasar completo por mí, su cuenta regresa a cero y me propones la regla que faltaba (§7). La cuenta es del modelo por defecto (§14): si lo cambio por otro, empieza de nuevo; con una versión nueva, lo soltado vuelve a una de cada cinco. Lo que decide otro modelo pasa completo por mí y no suma. Los números son un punto de partida, no reglas probadas.
+
+**Si otra skill u hoja dice quién decide** (MESA.md, una matriz RACI), la hoja dice quién da el sí, y la tabla de arriba, si lo esperas o lo confirmo después. Si la hoja del proyecto pide un sí que la tabla no pide, manda la hoja. Si solo lo pide la otra skill, por defecto, manda la tabla. Sin hoja, el sí lo doy yo, y no hace falta armar una. Los votos, las respuestas y la cuenta se quedan en los documentos de Fiel.

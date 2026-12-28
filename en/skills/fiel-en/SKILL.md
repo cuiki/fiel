@@ -1,6 +1,6 @@
 ---
 name: "fiel-en"
-description: "Fiel, a context system. Builds, audits and maintains a project's governed context (Decision, Criterion, Memory, World, Standard), its gate, what waits for the person's answer, the comments on each card, the diagnosis of where to go next (/fiel-en diagnosis), the research, the model log, Claude Code prompts and the case dossier for telling the project's story."
+description: "Fiel, a context system. Builds, audits and maintains a project's governed context (Decision, Criterion, Memory, World, Standard), its gate, what waits for the person's answer, what an agent can decide without asking, the comments on each card, the diagnosis of where to go next (/fiel-en diagnosis), the research, the model log, Claude Code prompts and the case dossier for telling the project's story."
 ---
 
 # Fiel — a context system for working with AI
@@ -16,6 +16,7 @@ Based on Solca, A. (2026). *Context Architecture: A Framework for Governing Orga
 - When a work session starts and when an iteration closes: my answers, the model log and the close (§15).
 - When something is left pending, changes state or needs an answer from me (§13).
 - Before applying a change, to review its implications (§6).
+- When you're unsure whether you can do something without asking me (§19).
 - When several agents work in the project at once (§16).
 - When I ask for "/fiel-en diagnosis", or tell you I feel lost with so much to do (§17).
 - When starting or closing a piece of research, and before proposing something that was already researched (§18).
@@ -58,14 +59,14 @@ Every new element carries, on one line or one table row:
 `[ID] statement · source · date · status or authority · validity`
 
 - **Stable ID**: DEC-, CRI-, MEM-, MUN-, EST- plus a number (Spanish prefixes, shared with the Spanish version). Never reused.
-- **Source**: document, evidence, person or conversation (with date).
+- **Source**: document, evidence, person or conversation (with date). Whose idea it was goes here: if you proposed it and I approved it, the source says "Claude's proposal" and the authority is mine.
 - **Status**, for facts (Memory and World):
   - *confirmada* (confirmed): verified against primary evidence, or confirmed by someone with the authority to do so.
   - *respaldada* (supported): backed by consistent indirect or derived evidence, without direct verification.
   - *direccional* (directional): a signal useful for orientation, insufficient for deciding.
   - *supuesta* (assumed): an explicit assumption without evidence; it lets work proceed and stays flagged for validation.
   - *simulada* (simulated): deliberately fictional data (for example, in a prototype); never presented as real.
-- **Authority**, for judgment (Decision, Criterion, Standard): "approved by [me | client or role], date", or "proposed by Claude", which carries no authority until someone approves it.
+- **Authority**, for judgment (Decision, Criterion, Standard): "approved by [me | client or role], date"; "proposed by Claude", which carries no authority until someone approves it; or "with permission from [me] (DEC-xx)", if it is of a type of decision I have already released (§19).
 - **Validity**: "permanent", a review date, or the condition that invalidates it. Required for anything that expires: work status, prices, people and roles, tools, external rules.
 - **Superseded**: never deleted. Marked "superseded by [ID]" and kept visible.
 
@@ -137,7 +138,7 @@ The thresholds are a starting point, not proven rules: note in the model log (§
 - A handoff holds what was done, what was verified, the decisions (with IDs), what's pending (by its ID) and exactly where to resume. Name: HANDOFF-YYYY-MM-DD_hh-mm.md, in the local time set in the general instructions. Anything important is propagated to the canonical documents: nothing lives only in a handoff.
 
 ## 6. A gate scaled to the stakes
-State at the start of the work which level you're assuming. If unsure, ask.
+State at the start of the work which level you're assuming. If unsure, ask. The level says what you have to know before starting; whether you wait for my yes or I confirm it afterwards is in §19.
 
 | Level | What it is | What it requires before producing |
 |---|---|---|
@@ -161,7 +162,7 @@ Exploratory generation can happen at any point before the gate: it helps discove
 - In the experience: which flows of the people who use the product go through there, with their edge cases, and what stops working the way they know it.
 - In the context: which decisions, criteria and documents cite it (§4, Synchronization).
 
-Show me the implications together with the change, separating what is verified from what is inferred; if you find none, say what you reviewed. The decision to go ahead is mine, with those implications in view. In exploration (level 1) it doesn't apply while nothing is applied. In a block for Claude Code, the implications are reviewed when the prompt is built and I approve the block with them in view; if one that wasn't foreseen appears during the build, Claude Code stops and reports it.
+Show me the implications together with the change, separating what is verified from what is inferred; if you find none, say what you reviewed. The decision to go ahead is mine, with those implications in view. What you decide along the way, inside work I already approved, follows §19. In exploration (level 1) it doesn't apply while nothing is applied. In a block for Claude Code, the implications are reviewed when the prompt is built and I approve the block with them in view; if one that wasn't foreseen appears during the build, Claude Code stops and reports it.
 
 ## 7. Evaluate, and return failures to their source
 - Evaluate the output against the declared criteria, not against the reviewer's taste.
@@ -199,7 +200,7 @@ The prompt is the context package for one task:
 - **Implications** of the block already reviewed (§6), and the instruction to stop and report if one appears that wasn't foreseen.
 - **Who writes** the shared records (decisions, PROJECT-STATE, model log): this agent or the chat that coordinates (§16).
 - **Success criterion**.
-- **Final report**: what it did, how it verified it, the implications it found, a "proposal for documents" with anything learned that should return to the context, what was left pending and what waits for my answer (written in PROJECT-STATE if the prompt asks for it; otherwise, proposed), its model, its effort level, the skills it used and what had to be corrected, for the model log, and, if the project has a dossier, what should go into it (milestones, decisions with their why, errors and screenshots).
+- **Final report**: what it did, how it verified it, the implications it found, what it decided without asking, with its type (§19), a "proposal for documents" with anything learned that should return to the context, what was left pending and what waits for my answer (written in PROJECT-STATE if the prompt asks for it; otherwise, proposed), its model, its effort level, the skills it used and what had to be corrected, for the model log, and, if the project has a dossier, what should go into it (milestones, decisions with their why, errors and screenshots).
 
 Internal pre-flight: is the objective clear? is critical information missing? are the constraints explicit? does it know what to inspect and what not to touch? is there a verifiable definition of done? is the output format right?
 
@@ -220,7 +221,7 @@ Your job is to reduce uncertainty, not to make the prompt longer.
 3. Measure completeness (components declared), provenance (share of elements with source and date), validity (share within their review date), authority (share of judgments with an approver), and whether prohibited claims are declared.
 4. List conflicts between memory, copies and documents.
 5. If the project has a dossier (§12), review it: what still needs capturing while it can be (images, versions, quotes).
-6. Review PROJECT-STATE and ANSWERS: what has waited longest for my answer, the unapplied answers, the lines that don't follow the §13 format, what is "proposed by Claude" in the documents and missing from "To resolve", what is blocked with no "until", and what was finished more than four weeks ago. Review the model log too: iterations not noted and ratings pending.
+6. Review PROJECT-STATE and ANSWERS: what has waited longest for my answer, the unapplied answers, the lines that don't follow the §13 format, what is "proposed by Claude" in the documents and missing from "To resolve", what is blocked with no "until", the cards that say "no decision", and what was finished more than four weeks ago. Review the model log too: iterations not noted and ratings pending.
 7. Review the signals in "When to evolve the structure" (§4) and the file names still in Spanish.
 8. Propose what moves out of the instructions into documents and to which component, a new header, the three most important gaps (usually Decision and Standard), and memory corrections.
 
@@ -302,12 +303,13 @@ What's left to do in a project already has its place: PROJECT-STATE (in a small 
 | created date by whom | Status | When it was created and whose idea it was: "created 2026-12-16 by Ana", or "by" your model if you proposed it. If all you can show is that it already existed, "created before 2026-12-16". Without proof, leave it out |
 | until … | Blockers | What has to happen, or when, to pick it up again |
 | date | Done | The day it was finished |
+| refs: IDs | Where it helps; always on what enters or leaves an open block | Where it comes from: "refs: DEC-48". If there is no record of who decided it, "no decision" |
 | Other | Where it helps | Where it came from, the file to review, the owner |
 
 **What goes in "To resolve"**
-- confirm: something you decided without asking me. You record it where it belongs as "proposed by Claude" (§2), and it goes here with its ID.
+- confirm: what you decided without asking me, together on a single line per block of work (§19). You record it where it belongs as "proposed by Claude" (§2), and it goes here with its ID.
 - answer: a question of yours that you can't settle without me. Note it the moment you ask it, not at the close: if I leave the chat, it isn't lost. If I answer right there, remove it. A minor clarification stays in the chat.
-- review: a deliverable waiting for my sign-off. Say which file.
+- review: a deliverable waiting for my sign-off, or a decision of yours that was drawn (§19). Say which file.
 - An idea I drop ("we'll see later…") or something you offer to do afterwards doesn't go here: it goes to "Status", under "Maybe".
 
 **So I can answer fast.** The title and the detail of each line in "Open decisions" and "To resolve" are enough to understand what you're asking and answer it without opening anything else: in one or two lines, what is being decided, what changes with each option and, if approving it allows something hard to undo (publishing, touching data), its implications (§6). A detail that only says where it comes from ("Source: CONTEXT.md") or that points to an ID isn't enough: write the essence of that element on the line. If more is needed, add a line underneath that starts with "context:". The board shows the full detail in the list; "More context" is for looking things up: it shows that paragraph, what the cited IDs say and the history, and it only asks Claude for something if I ask for it. Cite on the line the IDs it comes from ("refs: DEC-48") and the files I have to review, with their path from the project folder: the board shows me what those IDs say in the documents and lets me view or open those files.
@@ -336,7 +338,7 @@ The board writes other lines in the same format. " ↵ " is a line break:
 - Chose or Other decision: record the decision in the decision log, approved by me, with the date and "board" as its source, and update the documents that cite it (§4, Synchronization).
 - Looks good or Approved: the element becomes "approved by [me], date".
 - Try it: the element becomes "on trial, approved by [me], date", valid "until further notice". Its line stays in "To resolve" as "on trial · since date".
-- Change: make the change, or propose how if it is level 3. Whatever changes an earlier decision marks it as superseded (§2).
+- Change: make the change, or propose how if it is level 3. Whatever changes an earlier decision marks it as superseded (§2). If the line carried several points and I name some, the rest are approved; if I name none, ask me which.
 - Answer: take it to the document where it belongs. If it answers a question from the dossier's questionnaire, fold it in and mark the question as answered (§12). If it is the reason for a model change, put it in that log entry (§14).
 - Question: reply with a "Replies: …" line in ANSWERS.md. Its line stays in "To resolve".
 - Move: take the line, with its detail, to that group and that place in "Status". Apply every pending "Move" in the order they are written, before choosing what to work on; if the card used as the reference is no longer in that group, it goes at the end. "In progress" is an instruction: start there. "Done" means I consider it finished: add the date and tell me if you see something pending. In "Blockers", if it doesn't say until when, ask me. If you can't do what it asks, don't move it and tell me why.
@@ -360,7 +362,13 @@ ANSWERS.md is Memory: lines are only added; nothing is edited or deleted. If I a
 - No credentials and no sensitive data.
 - A line that doesn't follow this format isn't lost, but the board marks it as "could not read".
 
-**The snapshot.** When closing an iteration in which something changed, or when I ask for it, write docs/board/BOARD-YYYY-MM-DD_hh-mm.md: what waits for my answer, the work by group and the finished items leaving PROJECT-STATE. It is Memory and is never overwritten. In a project whose documents don't live in a folder on my computer, the board can't read them: there the snapshot is the view, and I answer in the chat.
+**The snapshot.** A dated copy of PROJECT-STATE, in docs/board/BOARD-YYYY-MM-DD_hh-mm.md: what waits for my answer, the work by group and the finished items leaving it. It is Memory and is never overwritten. Take it when I ask for it, and at two moments:
+- **When a block of work opens**: what I approve in one go to be done together, in one session or several. It is the plan the close is compared against. It starts with the block it opens, what is expected, which cards go in, who decides and what signal would make us change course. Show me those lines when you open it; whatever I haven't said goes as "proposed by Claude". A single card finished in the same session doesn't need one.
+- **When closing an iteration** in which something changed. If it closes a block, start by comparing it with the snapshot that opened it: what was met, what changed because someone decided it (a change of course) and what changed without anyone deciding it (drift). If another block starts right there, one snapshot is enough.
+
+In a project whose documents don't live in a folder on my computer, the board can't read them: there the snapshot is the view, and I answer in the chat.
+
+**With a block open.** A card that enters or leaves it cites in "refs" the decision that asked for it. If I asked for it in the chat or moved it on the board, that is the decision: record it, just one even if it touches several cards, and cite it. If there is no record of who decided it, the card says "no decision" and you ask me about it. It is a description: it doesn't point at anyone.
 
 **The board.** A single HTML file that reads, from each project folder, PROJECT-STATE.md (or CONTEXT.md), ANSWERS.md, MODEL-LOG.md, the research in EVIDENCE.md (§18) and the questionnaire questions in its dossiers (§12); it also reads them under their earlier Spanish names. To give context it reads, in the project's documents, the elements each line cites, and it shows or opens the files it mentions. When several "confirm" lines cite the same element, I can answer them together: the board writes one line for each. "Status" is shown in columns (Not now, Maybe, In progress, Blocked and Done), and there I order, move and delete the cards; one I moved says "To apply" until an agent writes its "Applied". Each card has a thread with my comments, your replies and its moves. One that goes without activity for the days I chose on the board is marked as stalled and then moves by itself to "Not now", except in "Blocked". "Diagnose" does a short version of §17, from the documents only. Installed as a Claude app, it reads the project folders; in Chrome or Edge, you pick a folder; in Safari or Firefox everything is visible, and the answer is copied to paste into the chat. Where it opens: the file `tablero/fiel-tablero.html` in the Fiel repository, with a double click. To have it as a Claude app, ask Claude to publish it as an artifact with desktop access.
 
@@ -421,10 +429,10 @@ Propose it only when it rests on three iterations or more, and write it when I a
 1. Read PROJECT-STATE: the context map (§3) and what's pending (§13).
 2. Read ANSWERS.md, apply my unapplied answers and reply to my comments (§13).
 3. Compare your model with the last entry in the log (§14).
-4. Take the work in "In progress", in its order, and open only what the task needs.
+4. Take the work in "In progress", in its order, and open only what the task needs. If that opens a block of work, take the snapshot first (§13).
 
 **When closing an iteration**
-1. PROJECT-STATE: "Status", "Open decisions" and "To resolve" up to date (§13).
+1. PROJECT-STATE: "Status", "Open decisions" and "To resolve" up to date (§13), and the count of what you decide alone (§19).
 2. Model log: this iteration's entry (§14).
 3. Canonical documents: what was decided is recorded (§4), and what was researched, on its record (§18).
 4. Dossier, if the project has one (§12).
@@ -437,7 +445,7 @@ If you lack the tool for a step, leave it in the closing message as "changes to 
 ## 16. Several agents at once
 It applies when one agent hands work to others (a coordinator with threads, subagents, agents in parallel) or when two sessions work at the same time in the same project.
 
-**A single writer.** The shared records are written by one agent only: the one that coordinates. They are the decision log, the context documents, PROJECT-STATE, ANSWERS.md, the model log and the dossier. If you are one of several agents, don't write them: end with your "proposal for documents" (§9), with what was left pending and what waits for my answer. The coordinator reviews it, assigns the IDs and writes. If nobody coordinates, reread right before writing and check that the ID is free; if you find a clash, tell me.
+**A single writer.** The shared records are written by one agent only: the one that coordinates. They are the decision log, the context documents, PROJECT-STATE, ANSWERS.md, the model log and the dossier. If you are one of several agents, don't write them: end with your "proposal for documents" (§9), with what was left pending and what waits for my answer. The coordinator reviews it, assigns the IDs, gathers on a single line what each one decided without asking (§19) and writes. If nobody coordinates, reread right before writing and check that the ID is free; if you find a clash, tell me.
 
 **Mine, not the threads.** "Open decisions" and "To resolve" show what the product needs from me; "Status", what's left to build. They don't show how each agent is doing: a thread's progress, its branch or a permission to run a command stay in the tool that coordinates. A line can cite the thread or its PR. What is mine to decide or confirm does go to PROJECT-STATE, even when it comes from a thread.
 
@@ -491,3 +499,45 @@ What was researched has to be quick to find and has to say whether it still hold
 - A record that is past its review date or needs review doesn't support a level 3 decision until it is reviewed.
 - When you redo it, adjust the objective and the method to what is already known. The new one gets its own INV-; the earlier one, "- Superseded by: INV-07". It isn't deleted.
 - The next number goes on a "Next ID: INV-xx" line, at the start of the section.
+
+## 19. What you decide without asking me
+At first, everything you decide on your own goes through me. I stop reviewing one type of decision at a time, based on numbers and once I approve it. If the header or one of the project's criteria asks for more, that wins.
+
+**Do you wait for my yes?**
+
+| What it is | What you do |
+|---|---|
+| Level 3 (§6). And at any level: money, personal data, legal matters, publishing, deleting, changing a decision of mine and speaking in my name | Prepare it in full and wait for the yes |
+| Something I didn't ask for, or that touches more than the work I approved | Propose it first |
+| Levels 1 and 2, inside work I already asked for or approved | Do it, and I confirm it afterwards |
+| The same, of a type I have already released | Do it and record it "with permission from [me] (DEC-xx)" |
+
+**How it reaches me**
+- **Clean.** Before you show me the list, take out what is superseded, what I already decided and what has nothing to decide; its card stays in its document. Say how many you took out, which ones and why.
+- **Together.** One "confirm" line per block of work: one DEC- with its points numbered, and each point with its type (text, interface, data or process). I answer "looks good" or "looks good, except 3".
+- **"Looks good" approves what I had in view**: the title and the detail, not the "context:". Tell me back what was approved. Anything else, and anything at level 3, is asked separately.
+
+This is how it goes in "To resolve":
+
+    - [ ] [DEC-31] What I decided on the shopping list · confirm · proposed by Claude, 2026-12-29
+        I took out 4 you had already decided. (1) Text: the button says "Add". (2) Interface: the aisles start closed. (3) Interface: what has been bought drops to the bottom.
+    - [ ] [P-32] An aisle with nothing left to buy is hidden · review · app/list.html · refs: DEC-31
+        It is point 4 of DEC-31, drawn from the interface ones. The alternative was to leave it in view, greyed out. Does it stay like this?
+
+**When I release a type.** When all four are true:
+1. There is a written rule to tell whether it came out right.
+2. It can be undone the same day, and a mistake affects few people.
+3. I reviewed ten in a row of that type, picked at random, and changed none. The ones I opened count; the ones I approved in bulk don't.
+4. I approve it. You propose it to me with the numbers, and it is recorded as a decision.
+
+What is in the table's first row is never released.
+
+**You keep the count**, in PROJECT-STATE, next to the gate:
+
+    What an agent decides alone: everything goes through [me], clean and together per block. No type released yet. Reviewed in a row with no changes, out of 10: text 0, interface 0, data 0, process 0.
+
+In each block, draw two decisions you already made, of the type that comes up most, until its count is complete. Pick them with a command or with the minutes on the clock, not by eye. Each one goes on its own "review" line, so that I open it. Only those count.
+
+**Once I release it**, you show me one in five, drawn at random; after ten more with no changes, one in ten. If I change one, drawn or not, that type goes back through me in full, its count returns to zero and you propose the rule that was missing (§7). The count belongs to the default model (§14): if I replace it with another one, it starts over; with a new version, what was released goes back to one in five. What another model decides goes through me in full and doesn't add to the count. The numbers are a starting point, not proven rules.
+
+**If another skill or a sheet says who decides** (MESA.md, a RACI matrix), the sheet says who gives the yes, and the table above, whether you wait for it or I confirm it afterwards. If the project's sheet asks for a yes that the table doesn't, the sheet wins. If it is only the other skill's default, the table wins. With no sheet, I give the yes, and there is no need to build one. Votes, answers and the count stay in Fiel's documents.

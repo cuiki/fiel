@@ -14,6 +14,7 @@ Next pending ID: P-01
 
 ## Gate for the work in progress
 Level: [1 | 2 | 3] · Missing: …
+What an agent decides alone: everything goes through me, clean and together per block. No type released yet. Reviewed in a row with no changes, out of 10: text 0, interface 0, data 0, process 0.
 
 ## Open decisions
 - [ ] [DEC-xx] … · options: … (recommended) | … · due: …

@@ -14,6 +14,7 @@ Siguiente ID de pendiente: P-01
 
 ## Compuerta del trabajo en curso
 Nivel: [1 | 2 | 3] · Falta: …
+Lo que un agente decide solo: todo pasa por mí, limpio y junto por bloque. Ningún tipo se ha soltado. Revisadas seguidas sin cambios, de 10: texto 0, interfaz 0, datos 0, proceso 0.
 
 ## Decisiones abiertas
 - [ ] [DEC-xx] … · opciones: … (recomendada) | … · para cuándo: …
