@@ -8,8 +8,8 @@ Siguiente ID de pendiente: P-01
 ## Estado
 - Terminado:
 - En curso:
-- Sigue:
-- Después:
+- Tal vez:
+- Ahora no:
 - Bloqueadores:
 
 ## Compuerta del trabajo en curso

@@ -33,6 +33,12 @@ Soy [tu rol, p. ej. diseñador de producto] y [tu nivel técnico, p. ej. no teng
 - Encárgale bloques de trabajo grandes con contexto completo, en lugar de muchas tandas pequeñas.
 - Cuando te pida un prompt para Claude Code, usa el modo Arquitecto de Prompts de la skill.
 
+## Modelos
+- Mis modelos · por defecto: [modelo] · para lo difícil: [modelo]. Se sube por la dificultad del problema, no por el tipo de tarea.
+
+## Skills (opcional)
+- Catálogo de skills: [ruta a SKILLS.md]. Lo escribe solo [el proyecto donde vive].
+
 ## Fechas y seguridad
 - Timestamps en [tu zona horaria, p. ej. America/Mexico_City]. Si no tienes mi hora local real, pregúntamela; no la inventes ni la conviertas desde UTC.
 - Contraseñas, llaves privadas, firmas electrónicas y credenciales nunca van en chats, prompts, documentos, repos ni logs.

@@ -33,6 +33,12 @@ I'm [your role, e.g. a product designer] and [your technical level, e.g. I'm not
 - Give it large blocks of work with full context rather than many small batches.
 - When I ask for a Claude Code prompt, use the skill's Prompt Architect mode.
 
+## Models
+- My models · default: [model] · for hard problems: [model]. Move up because of how hard the problem is, not because of the type of task.
+
+## Skills (optional)
+- Skills catalog: [path to SKILLS.md]. Only [the project where it lives] writes it.
+
 ## Dates and security
 - Timestamps in [your time zone, e.g. America/Mexico_City]. If you don't have my real local time, ask me; don't invent it or convert it from UTC.
 - Passwords, private keys, electronic signatures and credentials never go in chats, prompts, documents, repos or logs.

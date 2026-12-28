@@ -30,7 +30,7 @@ Lee esto al inicio de cada sesión. Mantén este archivo corto: el contexto del 
 - Credenciales, llaves y secretos nunca van en código, repo, prompts ni logs.
 
 ## Al terminar una tarea
-- Reporta qué hiciste, cómo lo verificaste (comandos y resultados), las implicaciones que encontraste, qué quedó pendiente y qué espera mi respuesta (escrito en PROJECT-STATE si el prompt te lo pide; si no, propuesto) y, si aplica, la «Propuesta para documentos», tu modelo, tu nivel de esfuerzo y lo que hubo que corregir, para la bitácora de modelos, y las entradas para el dossier (hitos, decisiones con su porqué, errores y capturas).
+- Reporta qué hiciste, cómo lo verificaste (comandos y resultados), las implicaciones que encontraste, qué quedó pendiente y qué espera mi respuesta (escrito en PROJECT-STATE si el prompt te lo pide; si no, propuesto) y, si aplica, la «Propuesta para documentos», tu modelo, tu nivel de esfuerzo, las skills que usaste y lo que hubo que corregir, para la bitácora de modelos, y las entradas para el dossier (hitos, decisiones con su porqué, errores y capturas).
 
 ## Convenciones del proyecto
 - Stack y comandos clave (build, dev, test, lint): …

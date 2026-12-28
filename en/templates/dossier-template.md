@@ -50,4 +50,4 @@ Working material for telling the project's story: case study, article, talk. It 
 [If there was building: form, architecture, data, tests and limits.]
 
 ## Questionnaire · what only you know
-1. …
+[One question per line, with a number that isn't repeated: `- **p1.** question`]

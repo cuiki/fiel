@@ -30,7 +30,7 @@ Read this at the start of every session. Keep this file short: product context l
 - Credentials, keys and secrets never go in code, the repo, prompts or logs.
 
 ## When you finish a task
-- Report what you did, how you verified it (commands and results), the implications you found, what's pending and what waits for my answer (written in PROJECT-STATE if the prompt asks for it; otherwise, proposed) and, if applicable, the “Proposal for documents”, your model, your effort level and what had to be corrected, for the model log, and the entries for the dossier (milestones, decisions with their why, errors and screenshots).
+- Report what you did, how you verified it (commands and results), the implications you found, what's pending and what waits for my answer (written in PROJECT-STATE if the prompt asks for it; otherwise, proposed) and, if applicable, the “Proposal for documents”, your model, your effort level, the skills you used and what had to be corrected, for the model log, and the entries for the dossier (milestones, decisions with their why, errors and screenshots).
 
 ## Project conventions
 - Stack and key commands (build, dev, test, lint): …

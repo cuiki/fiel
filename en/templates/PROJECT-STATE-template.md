@@ -8,8 +8,8 @@ Next pending ID: P-01
 ## Status
 - Done:
 - In progress:
-- Next:
-- Later:
+- Maybe:
+- Not now:
 - Blockers:
 
 ## Gate for the work in progress

@@ -1,6 +1,6 @@
 ---
-name: fiel-en
-description: Fiel, a context system. Builds, audits and maintains a project's governed context (Decision, Criterion, Memory, World, Standard), its gate, what waits for the person's answer, the model log, Claude Code prompts and the case dossier for telling the project's story.
+name: "fiel-en"
+description: "Fiel, a context system. Builds, audits and maintains a project's governed context (Decision, Criterion, Memory, World, Standard), its gate, what waits for the person's answer, the comments on each card, the diagnosis of where to go next (/fiel-en diagnosis), the research, the model log, Claude Code prompts and the case dossier for telling the project's story."
 ---
 
 # Fiel — a context system for working with AI
@@ -17,6 +17,8 @@ Based on Solca, A. (2026). *Context Architecture: A Framework for Governing Orga
 - When something is left pending, changes state or needs an answer from me (§13).
 - Before applying a change, to review its implications (§6).
 - When several agents work in the project at once (§16).
+- When I ask for "/fiel-en diagnosis", or tell you I feel lost with so much to do (§17).
+- When starting or closing a piece of research, and before proposing something that was already researched (§18).
 - Before producing anything to deliver, decide on or execute (gate, §6).
 - When preparing a prompt for Claude Code (§9).
 - When recording a decision, a piece of evidence or a learning.
@@ -85,7 +87,7 @@ If the map, or the document the header asks to read, doesn't show up, first chec
 | STRATEGY | Decision (purpose, bets) and Criterion (principles); decision history goes to the log |
 | PRODUCT-REQUIREMENTS, REQUISITOS | Decision (scope) and Criterion (functional criteria) |
 | MODELO-datos | World (how the domain is) and Criterion (invariants) |
-| INVENTARIO-fuentes, EVIDENCE (formerly EVIDENCIA) | Memory: evidence register with status |
+| INVENTARIO-fuentes, EVIDENCE (formerly EVIDENCIA) | Memory: evidence register with status, and the research (§18) |
 | DECISION-*, DECISIONS (formerly DECISIONES) | Memory: decision log |
 | ARCHITECTURE.html | World: the system as it is today, and its progress |
 | BUILD-SPEC, CLAUDE.md | Criterion and Standard for building |
@@ -93,6 +95,7 @@ If the map, or the document the header asks to read, doesn't show up, first chec
 | HANDOFF | Memory of one session; ephemeral and optional |
 | ANSWERS (formerly RESPUESTAS) | Memory: what I answered outside the chat, dated; lines are only added (§13) |
 | MODEL-LOG (formerly BITACORA-MODELOS) | Memory: each iteration with its model, and what we are learning (§14) |
+| SKILLS (optional) | Memory: the catalog of the skills used, a single one for all my projects (§14) |
 | CASE-DOSSIER (formerly "Dossier del caso") and its addenda | Memory: the record for telling the project's story: case study, article, talk (§12) |
 
 A document can hold elements of several components: what gets classified is each element, not the file.
@@ -104,7 +107,7 @@ A document can hold elements of several components: what gets classified is each
 - If the project's story will be told outside (portfolio, article, "behind the scenes", talk), at any size: also the case dossier (§12).
 - At any size: ANSWERS (§13) and MODEL-LOG (§14), next to PROJECT-STATE. In a small project, "Status", "Open decisions" and "To resolve" go in the status block of CONTEXT.md.
 
-**File names.** In English, whatever the project's language: PROJECT-STATE, CONTEXT, DECISIONS, EVIDENCE, STANDARD, ANSWERS, MODEL-LOG and CASE-DOSSIER. The content goes in the project's language. The earlier Spanish names (CONTEXTO, DECISIONES, EVIDENCIA, ESTANDAR, RESPUESTAS, BITACORA-MODELOS and "Dossier del caso") remain valid: each project is renamed when it is touched, not all at once, and with my approval. When renaming, update in the same pass the map, the header and everything that cites the earlier name, and leave a line at the top of the file saying which file it comes from. If a project has the same file under both names, tell me: don't pick one.
+**File names.** In English, whatever the project's language: PROJECT-STATE, CONTEXT, DECISIONS, EVIDENCE, STANDARD, ANSWERS, MODEL-LOG and CASE-DOSSIER. The content goes in the project's language. The earlier Spanish names (CONTEXTO, DECISIONES, EVIDENCIA, ESTANDAR, RESPUESTAS, BITACORA-MODELOS and "Dossier del caso") remain valid: each project is renamed when it is touched, not all at once, and with my approval. When renaming, look for the earlier name in the canonical documents, the map, the header, the instructions and the project's memory, and update it in the same pass; what you can't change yourself, such as memory, propose to me. Leave a line at the top of the file saying which file it comes from. If a project has the same file under both names, tell me: don't pick one.
 
 **When to evolve the structure.** A document grows until a section deserves its own file; then it splits and the map is updated. Check this when closing each iteration (§15) and in every audit (§10), with these signals. If one shows up, propose the change and its reason, and don't apply it without my approval:
 - **Tokens.** What is read at the start of every session (the status, the map and what the header asks to read first) goes over about 100 KB, about 25,000 tokens; a document read in every session goes over about 50 KB; or the status block goes over about 40 lines. Propose what moves to its own file, what becomes history (finished more than four weeks ago, superseded) and what is read only when the task needs it.
@@ -196,7 +199,7 @@ The prompt is the context package for one task:
 - **Implications** of the block already reviewed (§6), and the instruction to stop and report if one appears that wasn't foreseen.
 - **Who writes** the shared records (decisions, PROJECT-STATE, model log): this agent or the chat that coordinates (§16).
 - **Success criterion**.
-- **Final report**: what it did, how it verified it, the implications it found, a "proposal for documents" with anything learned that should return to the context, what was left pending and what waits for my answer (written in PROJECT-STATE if the prompt asks for it; otherwise, proposed), its model, its effort level and what had to be corrected, for the model log, and, if the project has a dossier, what should go into it (milestones, decisions with their why, errors and screenshots).
+- **Final report**: what it did, how it verified it, the implications it found, a "proposal for documents" with anything learned that should return to the context, what was left pending and what waits for my answer (written in PROJECT-STATE if the prompt asks for it; otherwise, proposed), its model, its effort level, the skills it used and what had to be corrected, for the model log, and, if the project has a dossier, what should go into it (milestones, decisions with their why, errors and screenshots).
 
 Internal pre-flight: is the objective clear? is critical information missing? are the constraints explicit? does it know what to inspect and what not to touch? is there a verifiable definition of done? is the output format right?
 
@@ -245,7 +248,7 @@ Applies when the header says "Dossier: yes". That same line says who decides wha
 7. **Visual evolution**: an image index (file, what it shows, date, version), suggested before/after pairs, and what doesn't exist as an image, so it gets captured in time. Screenshots are never overwritten: each file carries its date and version in its name.
 8. **Use and impact**: who uses it, what it produced, what stopped being measured by decision, and what's missing. Each figure carries its verification date and status.
 9. **Technical notes**, if there was building: form, architecture, data, tests and limits.
-10. **Questionnaire · what only you know**: numbered questions about motives, reactions, results, what not to publish and for whom or where it could be told. My answers get folded into the other sections.
+10. **Questionnaire · what only you know**: questions about motives, reactions, results, what not to publish and for whom or where it could be told. Each question goes on its own line, with a number that isn't repeated in the project: "- **p12.** question". The board shows them to me so I can answer, and my answers reach ANSWERS.md with that number. My answers get folded into the other sections; when you fold one in, mark its question with "**Answered** (date)" at the end of the line, and the board stops showing it.
 
 **Visibility.** The header says it. With "confidential until … approves", nothing is published without that approval; with "publishable unless marked", everything can be published except what carries a mark. If the header doesn't say, treat it as confidential and ask me. Mark only what departs from the rule: "[public]", "[full case only]" or "[confidential]". In your own project that was born with a client, the client's material is confidential until the client approves publishing it.
 
@@ -257,7 +260,7 @@ Applies when the header says "Dossier: yes". That same line says who decides wha
 What's left to do in a project already has its place: PROJECT-STATE (in a small project, the status block of CONTEXT.md). This section fixes how it is written there, so I can see it and answer it outside the chat, on the board, and so any agent reads it the same way. There is no separate list: the board only shows these sections.
 
 **Three sections of PROJECT-STATE**
-- "Status": the work. Its groups are Done, In progress, Next, Later (what has no turn yet) and Blockers. The order inside "Next" is the priority.
+- "Status": the work. Its groups are Done, In progress, Maybe (it can be done, but I still have to decide it), Not now (off the table for the moment) and Blockers. You only take work from "In progress", in its order: the order is the priority. Nothing in "Maybe" starts without me; if "In progress" is empty, propose what to move up and wait. In Spanish: Terminado, En curso, Tal vez, Ahora no and Bloqueadores. The earlier names, "Next" and "Later", count as "Maybe" and "Not now": change them when you touch the project, with my approval.
 - "Open decisions": what is mine to decide.
 - "To resolve": everything else that waits on me: confirm, answer or review.
 
@@ -269,9 +272,9 @@ What's left to do in a project already has its place: PROJECT-STATE (in a small 
     - In progress:
       - [ ] [P-03] Shopping list by aisle · feature
           Grouping by aisle is still missing.
-    - Next:
-      - [ ] [P-04] AA contrast in dark mode · qa
-    - Later:
+    - Maybe:
+      - [ ] [P-04] AA contrast in dark mode · qa · created 2026-12-16 by Ana
+    - Not now:
     - Blockers:
       - [ ] [P-06] Publish the beta · publish · until DEC-12 is decided
 
@@ -296,6 +299,7 @@ What's left to do in a project already has its place: PROJECT-STATE (in a small 
 | options: A \| B | Open decisions | Up to three, separated by " \| "; the one you recommend carries "(recommended)" |
 | due: date | Open decisions | If it has a date |
 | since date | Where it helps | How long it has been waiting |
+| created date by whom | Status | When it was created and whose idea it was: "created 2026-12-16 by Ana", or "by" your model if you proposed it. If all you can show is that it already existed, "created before 2026-12-16". Without proof, leave it out |
 | until … | Blockers | What has to happen, or when, to pick it up again |
 | date | Done | The day it was finished |
 | Other | Where it helps | Where it came from, the file to review, the owner |
@@ -304,9 +308,9 @@ What's left to do in a project already has its place: PROJECT-STATE (in a small 
 - confirm: something you decided without asking me. You record it where it belongs as "proposed by Claude" (§2), and it goes here with its ID.
 - answer: a question of yours that you can't settle without me. Note it the moment you ask it, not at the close: if I leave the chat, it isn't lost. If I answer right there, remove it. A minor clarification stays in the chat.
 - review: a deliverable waiting for my sign-off. Say which file.
-- An idea I drop ("we'll see later…") or something you offer to do afterwards doesn't go here: it goes to "Status", under "Later".
+- An idea I drop ("we'll see later…") or something you offer to do afterwards doesn't go here: it goes to "Status", under "Maybe".
 
-**So I can answer fast.** Each line in "Open decisions" and "To resolve" carries in its detail, in one or two lines, what I need to answer without opening anything else: what changes with each option and, if approving it allows something hard to undo (publishing, touching data), its implications (§6). If more is needed, add a line underneath that starts with "context:": the board shows the detail in the list and that paragraph when I ask for more context.
+**So I can answer fast.** The title and the detail of each line in "Open decisions" and "To resolve" are enough to understand what you're asking and answer it without opening anything else: in one or two lines, what is being decided, what changes with each option and, if approving it allows something hard to undo (publishing, touching data), its implications (§6). A detail that only says where it comes from ("Source: CONTEXT.md") or that points to an ID isn't enough: write the essence of that element on the line. If more is needed, add a line underneath that starts with "context:". The board shows the full detail in the list; "More context" is for looking things up: it shows that paragraph, what the cited IDs say and the history, and it only asks Claude for something if I ask for it. Cite on the line the IDs it comes from ("refs: DEC-48") and the files I have to review, with their path from the project folder: the board shows me what those IDs say in the documents and lets me view or open those files.
 
 **My answers.** I can answer in the chat or on the board. The board doesn't touch PROJECT-STATE or any other document: it only adds a line to ANSWERS.md, next to PROJECT-STATE:
 
@@ -314,16 +318,37 @@ What's left to do in a project already has its place: PROJECT-STATE (in a small 
 
 The answer starts with what I chose: "Chose: …", "Other decision: …", "Looks good", "Try it", "Approved", "Change: …", "Question: …", "Answer: …" or "Rating: …" (§14). An answer of mine in ANSWERS.md counts as if I had given it in the conversation. If I say one thing there and another in the chat, the most recent one holds, and you tell me.
 
-**Applying an answer.** When a session starts (§15), read ANSWERS.md. An answer is unapplied when it is the last line for its ID. For each one:
+When I move a card in "Status", the line says from where to where, and before which one:
+
+    - YYYY-MM-DD hh:mm · Who · P-09 «Title» · Move: from Not now to Maybe · before P-04
+    - YYYY-MM-DD hh:mm · Who · P-09 «Title» · Move: in In progress · at the end
+
+The board writes other lines in the same format. " ↵ " is a line break:
+
+    - YYYY-MM-DD hh:mm · Who · P-09 «Title» · Comment: what I want to tell you, clarify or ask
+    - YYYY-MM-DD hh:mm · Who · P-09 «Title» · Delete
+    - YYYY-MM-DD hh:mm · Who · N-01 «Title» · Create: in Maybe · task · refs: INV-01 · detail
+    - YYYY-MM-DD hh:mm · Who · INV-01 «Title» · Needs review: reason
+    - YYYY-MM-DD hh:mm · Who · DX-01 «Diagnosis» · Diagnosis: where we are · Way: the recommended one · Approved: P-09 to In progress; create N-01
+    - YYYY-MM-DD hh:mm · Board · P-09 «Title» · Move: from Maybe to Not now · at the end · inactive: 30 days
+
+**Applying an answer.** When a session starts (§15), read ANSWERS.md. A line of mine is unapplied when none of yours ("Applied" or "Replies") with the same ID comes after it. A card can have several in a row: apply them all, in order. For each one:
 - Chose or Other decision: record the decision in the decision log, approved by me, with the date and "board" as its source, and update the documents that cite it (§4, Synchronization).
 - Looks good or Approved: the element becomes "approved by [me], date".
 - Try it: the element becomes "on trial, approved by [me], date", valid "until further notice". Its line stays in "To resolve" as "on trial · since date".
 - Change: make the change, or propose how if it is level 3. Whatever changes an earlier decision marks it as superseded (§2).
-- Answer: take it to the document where it belongs.
+- Answer: take it to the document where it belongs. If it answers a question from the dossier's questionnaire, fold it in and mark the question as answered (§12). If it is the reason for a model change, put it in that log entry (§14).
 - Question: reply with a "Replies: …" line in ANSWERS.md. Its line stays in "To resolve".
+- Move: take the line, with its detail, to that group and that place in "Status". Apply every pending "Move" in the order they are written, before choosing what to work on; if the card used as the reference is no longer in that group, it goes at the end. "In progress" is an instruction: start there. "Done" means I consider it finished: add the date and tell me if you see something pending. In "Blockers", if it doesn't say until when, ask me. If you can't do what it asks, don't move it and tell me why.
+- Comment: a card's thread is every line with its ID; read all of it before working on the card. Always reply with "Replies: …", even if it is one line. If the comment changes what has to be done, update the card's detail too. If it asks for work and the card isn't in "In progress", reply and ask me whether to move it up. A "Replies" line signed "board · Claude" is a quick, unverified answer: correct it if it is wrong.
+- Delete: remove the card from PROJECT-STATE. If something depends on it, tell me first. Its ID isn't reused.
+- Create: add the card to that group with the next P-, "created date by whom" and the N- in its refs. In the "Applied" line say which one it got: "it is P-31".
+- Needs review: write it on that research record (§18).
+- Diagnosis: it is the record of what I approved; each action comes on its own line (§17).
+- Inactive: it is applied like any other "Move". It doesn't mean I discarded the card.
 - If the answer authorizes something at level 3 and the line didn't carry its implications, show them to me before you act.
 
-Then remove the line from PROJECT-STATE (except for "Try it" and "Question") and add to ANSWERS.md:
+Then remove the line from PROJECT-STATE (except for "Try it", "Question", "Move", "Comment" and "Create") and add to ANSWERS.md:
 
     - YYYY-MM-DD hh:mm · [chat | Claude Code] · [model] · ID · Applied: what changed and where
 
@@ -337,14 +362,14 @@ ANSWERS.md is Memory: lines are only added; nothing is edited or deleted. If I a
 
 **The snapshot.** When closing an iteration in which something changed, or when I ask for it, write docs/board/BOARD-YYYY-MM-DD_hh-mm.md: what waits for my answer, the work by group and the finished items leaving PROJECT-STATE. It is Memory and is never overwritten. In a project whose documents don't live in a folder on my computer, the board can't read them: there the snapshot is the view, and I answer in the chat.
 
-**The board.** A single HTML file that reads, from each project folder, PROJECT-STATE.md (or CONTEXT.md), ANSWERS.md and MODEL-LOG.md; it also reads them under their earlier Spanish names. Installed as a Claude app, it reads the project folders; in Chrome or Edge, you pick a folder; in Safari or Firefox everything is visible, and the answer is copied to paste into the chat. Where it opens: the file `tablero/fiel-tablero.html` in the Fiel repository, with a double click. To have it as a Claude app, ask Claude to publish it as an artifact with desktop access.
+**The board.** A single HTML file that reads, from each project folder, PROJECT-STATE.md (or CONTEXT.md), ANSWERS.md, MODEL-LOG.md, the research in EVIDENCE.md (§18) and the questionnaire questions in its dossiers (§12); it also reads them under their earlier Spanish names. To give context it reads, in the project's documents, the elements each line cites, and it shows or opens the files it mentions. When several "confirm" lines cite the same element, I can answer them together: the board writes one line for each. "Status" is shown in columns (Not now, Maybe, In progress, Blocked and Done), and there I order, move and delete the cards; one I moved says "To apply" until an agent writes its "Applied". Each card has a thread with my comments, your replies and its moves. One that goes without activity for the days I chose on the board is marked as stalled and then moves by itself to "Not now", except in "Blocked". "Diagnose" does a short version of §17, from the documents only. Installed as a Claude app, it reads the project folders; in Chrome or Edge, you pick a folder; in Safari or Firefox everything is visible, and the answer is copied to paste into the chat. Where it opens: the file `tablero/fiel-tablero.html` in the Fiel repository, with a double click. To have it as a Claude app, ask Claude to publish it as an artifact with desktop access.
 
 **Introducing it**
 - The first time you leave something in "Open decisions" or "To resolve", tell me what you left, that I can answer in the chat or on the board, and how to open it. Note "Board introduced: date" under "Updated", in PROJECT-STATE, and don't repeat it in that project.
 - Ask me once where I prefer to see it and give me the line for my general instructions: "I see what waits for my answer on: board | chat". If I say chat, show it to me at the start and at the close.
 - At the close of each iteration, end with one line: how many things wait for my answer, how many are on trial and where to see them.
 
-**Moving a project that already exists.** Rewrite "Status" and "Open decisions" in PROJECT-STATE with this format, add "To resolve" and search the documents for what is "proposed by Claude" and not yet approved. If the project kept its pending items somewhere else (another file, an artifact's database), move them here with the same numbers; the earlier place stays as Memory, with a note pointing here. Show me the before and after, and apply when I approve.
+**Moving a project that already exists.** Rewrite "Status" and "Open decisions" in PROJECT-STATE with this format, add "To resolve" and search the documents for what is "proposed by Claude" and not yet approved. If the project kept its pending items somewhere else (another file, an artifact's database), move them here with the same numbers; the earlier place stays as Memory, with a note pointing here. Write the options of each open decision ("options: A | B"), taken from the documents; if you can't find them, say so in its detail, so it doesn't look as if only "Other" and "Question" fit. Where a line's detail isn't enough to answer, write it from the element the line cites. Whatever cites the earlier name or place is updated as §4 says, in memory too. Show me the before and after, and apply when I approve.
 
 **Known limits**
 - It isn't proven that two agents can write PROJECT-STATE at the same time without overwriting each other. With several agents, follow §16.
@@ -354,7 +379,9 @@ ANSWERS.md is Memory: lines are only added; nothing is edited or deleted. If I a
 ## 14. Model log
 Each project has a MODEL-LOG.md next to PROJECT-STATE. It is Memory: it records which model did each iteration and how it went, to compare with data and not from memory.
 
-**When.** When a work session starts, compare your model with the last entry from the same place (chat or Claude Code). If it changed and you don't know why, ask me. When closing each work iteration (§15), add an entry at the end. Not for quick questions. If both the chat and Claude Code worked in the iteration, there is one entry for each. If the log doesn't exist, create it with the first entry.
+**My models.** The rules speak of roles, not of models: the **default model**, used for everything, building included, and the **model for hard problems**, which I move up to when the default one falls short because of how hard the problem is. Which model plays each role is said in a single line, "My models", in my general instructions, or in the header if a project uses others. Don't write model or vendor names in rules, criteria or decisions: they go only in the records (this log, ANSWERS, the dossier), with the exact name. If an old rule names a model, propose rewriting it by roles.
+
+**When.** When a work session starts, compare your model with the last entry from the same place (chat or Claude Code). If only the version of the same model changed, write "why: new version" without asking me. If the model or the vendor changed and you don't know why, ask me; if I'm not there, write "why: pending", and the board asks me. Tell me too when a task seems to be beyond the default model, or when that model falls short: I choose the model. When closing each work iteration (§15), add an entry at the end. Not for quick questions. If both the chat and Claude Code worked in the iteration, there is one entry for each. If the log doesn't exist, create it with the first entry.
 
 **Each entry**
 
@@ -363,12 +390,18 @@ Each project has a MODEL-LOG.md next to PROJECT-STATE. It is Memory: it records 
     - Work: [feature, task, research, qa, process or publish]
     - Change: from [previous model] · why: [reason | pending]
     - What was done: one line
+    - Skills: name (what for); name (what for) | none | unknown
     - Corrections: [number] · which, in a few words
+    - Corrections by Claude: [number] · which, in a few words
     - Rating: pending
 
-"Change" goes only when the model differs from the previous entry from the same place. "Corrections" counts what I had to correct or reject; if there were none, 0.
+"Change" goes only when the model differs from the previous entry from the same place; a new version of the same model counts too, with "why: new version", so versions can be compared. "Corrections" counts what I corrected or rejected; "Corrections by Claude", what you corrected before delivering. If there were none, 0.
 
-**My rating.** It is mine: it stays "pending" until I give it. The board asks me for it in "To resolve" and writes it in ANSWERS.md as "Rating: good", "mixed" or "bad", or in my own words. When you apply it (§13), replace "pending" with the rating and its date. It is the only data in an entry that is completed later.
+**Skills.** Note the ones that changed the result, with their exact name and what for. If you only consulted one, say so: "name (consulted: what for)". Fiel itself, connectors and skills that only read or build a file format don't count. Don't add the line to an earlier entry that lacks it: there, it wasn't noted.
+
+**The catalog.** If my general instructions or the header say "Skills catalog: [path]", a single SKILLS.md gathers the cards for all my projects. Only the project where it lives writes it, from these lines. Its format and its rule for retiring a skill are at the top of that file.
+
+**My rating.** It is mine: it stays "pending" until I give it. The board asks me for it in "To resolve" and writes it in ANSWERS.md as "Rating: good", "mixed" or "bad", or in my own words. When you apply it (§13), replace "pending" with the rating and its date. An entry that came to the log from an earlier record, and that I can no longer rate from memory, carries "Rating: unrated": the board doesn't ask for it. The rating and the reason for a model change are the only data in an entry that are completed later.
 
 **What we are learning.** Above the entries, the section "What we are learning" gathers the patterns. Each pattern is a Memory element with its card (§2):
 
@@ -380,20 +413,20 @@ Propose it only when it rests on three iterations or more, and write it when I a
 - Date and time in the local time set in the general instructions. Use the model's exact name. If you don't know the effort or the reason, don't assume them: "unknown", or ask me.
 - It isn't rewritten: corrections are added with their date.
 - A failure that coincides with a model change is a data point, not a cause: note it and look first for the component that was missing (§7).
-- When it finishes, Claude Code reports its model, its effort and what had to be corrected; whoever writes the records (§16) notes the entry.
+- When it finishes, Claude Code reports its model, its effort, the skills it used and what had to be corrected; whoever writes the records (§16) notes the entry.
 - If you can't write to the folder, leave the entry in your closing message so the next chat copies it.
 
 ## 15. Starting and closing
 **When a work session starts in a project**
 1. Read PROJECT-STATE: the context map (§3) and what's pending (§13).
-2. Read ANSWERS.md and apply my unapplied answers (§13).
+2. Read ANSWERS.md, apply my unapplied answers and reply to my comments (§13).
 3. Compare your model with the last entry in the log (§14).
-4. Open only what the task needs.
+4. Take the work in "In progress", in its order, and open only what the task needs.
 
 **When closing an iteration**
 1. PROJECT-STATE: "Status", "Open decisions" and "To resolve" up to date (§13).
 2. Model log: this iteration's entry (§14).
-3. Canonical documents: what was decided is recorded (§4).
+3. Canonical documents: what was decided is recorded (§4), and what was researched, on its record (§18).
 4. Dossier, if the project has one (§12).
 5. The snapshot, if something changed (§13). Handoff, only if it applies (§5).
 6. Signals in "When to evolve the structure" (§4): if one shows up, propose the change.
@@ -415,3 +448,46 @@ It applies when one agent hands work to others (a coordinator with threads, suba
 **Shared instructions.** If the tool has project instructions that every agent receives, put the project header and these rules there. What belongs to one repository goes in its CLAUDE.md or AGENTS.md.
 
 **Model log.** The coordinator notes one entry for each agent that closed work in the iteration, with its model (§14).
+
+## 17. Diagnosis (/fiel-en diagnosis)
+For when there is too much to review and it isn't clear where to go next. It is meant to take weight off me: if the result is another long report, it failed.
+
+**Before writing**
+1. **Read.** PROJECT-STATE, ANSWERS, the recent decisions, the research and, if you have them, the code, its history and the chats. Say what you read and what you couldn't see.
+2. **Assumptions and hard constraints.** For each one, where it comes from and what to do with it: validate it, relax it, drop it or respect it.
+3. **Context.** What intention, what history and what forces gave the work the shape it has today.
+4. **First principles, with polarities.** Impact and effort; reversible and irreversible; easing the bottleneck or optimizing elsewhere (theory of constraints); short-term momentum and scale; proven and experimental; unblocking dependencies or moving ahead separately. Use only the ones that say something here. Say "high" or "low" and why, with no scores, and mark them as inference.
+5. **Via negativa and failure mode.** What to stop doing, remove or not start. How what you recommend could fail, and which signal would warn of it.
+
+**What you give me, in this order**
+1. Where we are, in two or three sentences: what was achieved, what is holding it back and what weighs most today.
+2. Two or three paths that are truly different, one of them recommended, with its reason and what is given up in exchange.
+3. What I can let go of.
+4. Three to eight concrete actions, with their ID: move, delete, create or comment. Leave "In progress" with three cards or fewer.
+5. At the end and briefly, where it comes from: assumptions, forces, polarities, failures and what you couldn't see.
+
+**Afterwards.** I approve action by action; nothing is applied before that. What I approve goes to PROJECT-STATE right away, and a line stays in ANSWERS.md with the next DX- ("DX-01 «Diagnosis» · Diagnosis: … · Way: … · Approved: …"), with its "Applied". That is how the board shows it. Whatever changes the direction also goes to the decision log. If there is an earlier diagnosis, start with what changed since then.
+
+## 18. Research
+What was researched has to be quick to find and has to say whether it still holds. Each piece of research (on users, the market, tools, technical matters or design) has a record in EVIDENCE.md, under "## Research" ("## Investigaciones" in Spanish). The long document, if there is one, stays where it is. The prefix INV- is shared with the Spanish version.
+
+    ### INV-01 · How people cook away from home
+    - Topic: users | market | tools | technical | design
+    - Date: 2026-12-10
+    - What for: the decision it had to inform (DEC-12)
+    - How: method, sample and sources
+    - Findings:
+      - What was found
+    - Insights:
+      - What is concluded from it
+    - Status: confirmada | respaldada | direccional | supuesta
+    - Review: 2027-06-10, or the condition that invalidates it
+    - Document: `path/to/the/document.md`
+    - refs: DEC-12, P-21
+
+- Findings are what was seen; insights are what is inferred. They don't mix.
+- Before researching or proposing something, check whether there is already a record, and cite it ("refs: INV-01").
+- When something learned later contradicts it or makes it stale, add "- Needs review: what changed and where it is recorded", and tell me. Don't correct the earlier findings.
+- A record that is past its review date or needs review doesn't support a level 3 decision until it is reviewed.
+- When you redo it, adjust the objective and the method to what is already known. The new one gets its own INV-; the earlier one, "- Superseded by: INV-07". It isn't deleted.
+- The next number goes on a "Next ID: INV-xx" line, at the start of the section.

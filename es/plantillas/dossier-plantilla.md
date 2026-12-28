@@ -50,4 +50,4 @@ Material de trabajo para contar el proyecto: caso de estudio, artículo, charla.
 [Si hubo construcción: forma, arquitectura, datos, pruebas y límites.]
 
 ## Cuestionario · lo que solo tú sabes
-1. …
+[Una pregunta por línea, con un número que no se repite: `- **p1.** pregunta`]
