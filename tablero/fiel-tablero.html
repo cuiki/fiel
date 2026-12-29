@@ -504,7 +504,7 @@ body.is-desk .fph{padding-top:22px}
 .mdoc .hit{background:var(--focusbg);border-radius:8px;box-shadow:0 0 0 6px var(--focusbg)}
 .mdoc .mlink{text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
 .tk{display:inline-grid;place-items:center;width:14px;height:14px;border:1.5px solid var(--ink3);border-radius:4px;font-size:10px;line-height:1;vertical-align:-2px}.tk.on{background:var(--ink2);border-color:var(--ink2);color:var(--card)}
-ol.enum{margin:6px 0 10px;padding-left:24px;display:grid;gap:6px}ol.enum li{padding-left:2px}.desc ol.enum{margin:4px 0 2px}.enpre{display:block;margin:0 0 2px}
+ol.enum{margin:6px 0 10px;padding-left:24px;display:grid;gap:6px}ol.enum.w2{padding-left:36px}ol.enum li{padding-left:2px}.desc ol.enum{margin:4px 0 2px}.enpre{display:block;margin:0 0 2px}
 .cite .ch{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:6px;color:var(--ink3);margin:0 0 6px}.cite .ch .lnk{color:var(--ink2)}
 .cite .cst p{margin:0 0 6px}
 .ficha{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0 0;color:var(--ink3)}.ficha dt{color:var(--ink3)}.ficha dd{margin:0;color:var(--ink2)}
@@ -1090,11 +1090,19 @@ function parseCat(text){const out=[];let cur=null,grp='',f='';for(const l of Str
     if(b[1].length>=2){if(f==='uses'){const u=parseUse(b[2]);if(u)cur.uses.push(u)}continue}
     const kv=b[2].match(/^([^:]{2,40}):\s*(.*)$/),k=kv&&CATF.find(x=>x[1].test(kv[1].trim()));f=k?k[0]:'';if(k&&f!=='uses')cur[f]=kv[2].trim()}
   return out}
+/* One name per model: «Claude Opus 5.6», «claude-opus-5-6» and «Claude Opus 5.6 (claude-opus-5-6)» are the same one. Only the ID in parentheses goes: «(Max)» or «(preview)» may say something else */
+const MNAME=new Map();
+function modelName(x){const raw=String(x||'').replace(/`/g,'').trim();if(MNAME.has(raw))return MNAME.get(raw);
+  const cap=w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase();
+  let n=raw.replace(/\s*\(([^()]*)\)$/,(m,id)=>/^[a-z0-9]+(?:[-._:/@][a-z0-9]+)+$/.test(id.trim())?'':m).trim()||raw;
+  const id=n.match(/^claude-([a-z]+)-(\d+)(?:-(\d{1,2}))?(?:-(?:\d{8}|latest))?$/i),old=n.match(/^claude-(\d+)(?:-(\d{1,2}))?-([a-z]+)(?:-(?:\d{8}|latest))?$/i),says=n.match(/^claude\s+([a-z]+)\s+(\d+(?:\.\d+)?)$/i);
+  if(id)n=`Claude ${cap(id[1])} ${id[2]}${id[3]?'.'+id[3]:''}`;else if(old)n=`Claude ${old[1]}${old[2]?'.'+old[2]:''} ${cap(old[3])}`;else if(says)n=`Claude ${cap(says[1])} ${says[2]}`;
+  MNAME.set(raw,n);return n}
 function parseLog(text){const o={entries:[],patterns:[]};let cur=null,inPat=false;
   for(const raw of String(text||'').split(/\r?\n/)){
     const h=raw.match(/^#{2,4}\s+(.*?)\s*$/);
     if(h){const e=h[1].match(/^(IT-\d+) · (\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?) · (.+?) · (.+)$/i);
-      if(e){cur={id:e[1].toUpperCase(),when:e[2],model:e[3].trim(),place:e[4].trim(),effort:'',work:[],change:'',did:'',corr:'',corrN:null,skills:null,rating:'',pending:true};o.entries.push(cur);inPat=false}
+      if(e){cur={id:e[1].toUpperCase(),when:e[2],model:modelName(e[3]),modelRaw:e[3].trim(),place:e[4].trim(),effort:'',work:[],change:'',did:'',corr:'',corrN:null,skills:null,rating:'',pending:true};o.entries.push(cur);inPat=false}
       else{cur=null;inPat=/aprendiendo|learning/i.test(h[1])}continue}
     const b=raw.match(/^\s*[-*]\s+(.*)$/);if(!b)continue;
     if(cur){const kv=b[1].match(/^([^:]+):\s*(.*)$/);if(!kv)continue;const k=kv[1].toLowerCase().trim(),v=kv[2].trim();
@@ -1121,7 +1129,7 @@ function buildProjects(raws){const out=[],skipped=[];
     p.moves=p.resp.map((r,k)=>r.move&&!r.agent&&!p.resp.slice(k+1).some(a=>a.id===r.id&&a.agent&&/^(aplicad|applied)/i.test(a.text))?{...r.move,id:r.id,when:r.when,line:r.text}:null).filter(Boolean);
     p.resp.forEach((r,k)=>{if(r.kind==='new'&&!p.items.some(i=>i.id===r.id)&&!p.resp.slice(k+1).some(x=>x.id===r.id&&x.agent&&APPLIED.test(x.text))){const i=newCard(r);i.pos=9500+p.items.length;p.items.push(i)}});
     for(const e of log.entries){e.proj=p;if(e.pending)p.items.push({id:e.id,title:e.did||e.id,detail:[e.corr&&t('corr')+': '+e.corr,e.change&&t('change',e.change)].filter(Boolean).join('\n\n'),sec:'log',grp:null,done:false,kind:'valorar',work:null,options:[],refs:[],meta:[e.model,e.place,e.effort&&t('effort',e.effort)].filter(Boolean),due:'',since:e.when,until:'',closed:'',pos:9000+p.items.length})}
-    for(const e of log.entries){const w=String(e.change||'').match(/^(?:de|from)\s+(.+?)\s*·\s*(?:por qu[ée]|why):\s*(?:pendiente|pending)\s*$/i);if(w)p.items.push({id:e.id,ukey:e.id+'-why',why:true,title:t('whyq',w[1],e.model),detail:t('whyd',e.id),sec:'log',grp:null,done:false,kind:'responder',work:null,options:[],refs:[],meta:[e.model,e.place].filter(Boolean),due:'',since:e.when,until:'',closed:'',pos:8500+p.items.length})}
+    for(const e of log.entries){const w=String(e.change||'').match(/^(?:de|from)\s+(.+?)\s*·\s*(?:por qu[ée]|why):\s*(?:pendiente|pending)\s*$/i);if(w)p.items.push({id:e.id,ukey:e.id+'-why',why:true,title:t('whyq',modelName(w[1]),e.model),detail:t('whyd',e.id),sec:'log',grp:null,done:false,kind:'responder',work:null,options:[],refs:[],meta:[e.model,e.place].filter(Boolean),due:'',since:e.when,until:'',closed:'',pos:8500+p.items.length})}
     const have=new Set(p.items.map(i=>String(i.id).toUpperCase()));
     for(const d of raw.dossiers||[]){const day=(d.name.match(/\((\d{4}-\d{2}-\d{2})\)/)||[])[1]||'';for(const q of parseQs(d.text)){if(have.has(q.id.toUpperCase()))continue;have.add(q.id.toUpperCase());p.items.push({id:q.id,q:true,title:q.text,detail:'',sec:'res',grp:null,done:false,kind:'responder',work:null,options:[],refs:[],meta:[t('qsrc')],files:[d.name],due:'',since:day,until:'',closed:'',pos:8000+p.items.length})}}
     for(const i of p.items){i.proj=p;const I=String(i.id||'').toUpperCase();const vl=r=>VALRE.test(r.text)||(r.agent&&/valoraci|rating/i.test(r.text));i.thread=i.id?p.resp.filter(r=>r.id===I&&!r.move&&!r.kind&&(i.kind==='valorar'?vl(r):i.why?!vl(r):true)):[]}
@@ -1287,7 +1295,7 @@ const inl=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]
 function enumHtml(s,wrap){s=String(s||'');const re=/\((\d{1,2})\)\s/g;let m,want=1;const cut=[];while((m=re.exec(s))){if(+m[1]===want){cut.push([m.index,m[0].length]);want++}}
   if(cut.length<2)return wrap?`<p>${inl(s)}</p>`:inl(s);
   const pre=s.slice(0,cut[0][0]).trim();const pts=cut.map(([a,n],k)=>s.slice(a+n,k+1<cut.length?cut[k+1][0]:s.length).trim());
-  return (pre?(wrap?`<p>${inl(pre)}</p>`:`<span class="enpre">${inl(pre)}</span>`):'')+`<ol class="enum">${pts.map(x=>`<li>${inl(x)}</li>`).join('')}</ol>`}
+  return (pre?(wrap?`<p>${inl(pre)}</p>`:`<span class="enpre">${inl(pre)}</span>`):'')+`<ol class="enum${pts.length>9?' w2':''}">${pts.map(x=>`<li>${inl(x)}</li>`).join('')}</ol>`}
 function md(x){return String(x||'').split(/\n{2,}/).map(b=>{b=b.replace(/^\s*\n+|\n+\s*$/g,'');const L=b.split('\n');
   if(L.every(l=>/^\s*- /.test(l)))return '<ul>'+L.map(l=>'<li>'+enumHtml(l.replace(/^\s*- /,''))+'</li>').join('')+'</ul>';return enumHtml(b,true)}).join('')}
 /* A whole document, for the side panel: headings, lists (nested, numbered, tasks), tables, quotes, code, rules */
@@ -1351,7 +1359,7 @@ function viewItems(){const L=all().filter(inScope).filter(matchQ);const rc=i=>S.
   if(S.view==='respondido')return L.filter(isWaiting).sort((a,b)=>waitR(b).when.localeCompare(waitR(a).when));
   return L.filter(i=>i.sec==='est').filter(i=>S.tab==='todo'||i.work===S.tab).sort((a,b)=>S.projects.indexOf(a.proj)-S.projects.indexOf(b.proj)||KCOLS.indexOf(grpOfItem(a))-KCOLS.indexOf(grpOfItem(b))||(isDone(a)&&isDone(b)?doneKey(b).localeCompare(doneKey(a)):0)||a.vo-b.vo)}
 const doneKey=i=>(i.mv&&i.mv.when)||i.closed||'';
-const entries=()=>S.projects.filter(inScopeP).flatMap(p=>p.log.entries).filter(e=>!S.q||(e.did+' '+e.model+' '+e.id).toLowerCase().includes(S.q.toLowerCase()));
+const entries=()=>S.projects.filter(inScopeP).flatMap(p=>p.log.entries).filter(e=>!S.q||(e.did+' '+e.model+' '+e.modelRaw+' '+e.id).toLowerCase().includes(S.q.toLowerCase()));
 function modelColors(){const m=new Map();[...S.projects.flatMap(p=>p.log.entries)].sort((a,b)=>a.when.localeCompare(b.when)).forEach(e=>{if(!m.has(e.model))m.set(e.model,'var(--p'+(m.size%SWO.length)+')')});return m}
 function effRating(e){if(!e.pending)return{cls:rateOf(e.rating),text:e.rating};const r=e.proj.resp.filter(x=>x.id===e.id&&!x.agent).pop();
   if(r){const v=r.text.replace(/^[^:]+:\s*/,'');return{cls:rateOf(v),text:v,unapplied:true}}return{cls:'pending',text:''}}
@@ -1471,7 +1479,7 @@ async function openPanel(o){/* o: {u, proj, rel, targets[], from} */
   const ext=(o.rel.split('.').pop()||'').toLowerCase();
   try{if(/^(png|jpe?g|gif|webp|svg)$/.test(ext)){const r=await S.src.readRel(o.proj,o.rel,'base64');fp.src=`data:${ext==='svg'?'image/svg+xml':ext==='jpg'?'image/jpeg':'image/'+ext};base64,${r.b64}`;fp.kind='img'}
     else if(/^(md|markdown|txt|json|csv|tipo)$/.test(ext)){const tx=await docText(o.proj,o.rel);fp.kind=ext==='md'||ext==='markdown'||ext==='txt'?'md':'code';
-      let at=-1;for(const id of o.targets||[]){at=fpTargetIdx(tx,id);if(at>=0){fp.hitId=id;break}}
+      let at=o.own?tx.search(new RegExp('^#{1,6}[ \\t]+\\[?'+String(o.own).replace(/[^\w-]/g,'')+'(?![\\w-])','im')):-1;if(at>=0)fp.hitId=o.own;else for(const id of o.targets||[]){at=fpTargetIdx(tx,id);if(at>=0){fp.hitId=id;break}}
       if(tx.length>FP_MAX){let st=0;if(at>FP_MAX*0.8){const h=tx.lastIndexOf('\n#',at);st=h>=0&&at-h<FP_MAX*0.6?h+1:tx.lastIndexOf('\n',Math.max(0,at-20000))+1}fp.text=tx.slice(st,st+FP_MAX).replace(/\n[^\n]*$/,'');fp.part=true}else fp.text=tx}
     else fp.kind='none'}
   catch(e){const m=String(e?.message||e);fp.err=/ENOENT/.test(m)?t('nofile',o.rel):m}
@@ -1494,8 +1502,9 @@ function drawPanel(first){const el=$('fpanel'),app=document.querySelector('.app'
 const STOPW=new Set('para como esta este estos estas pero porque cuando donde desde hasta sobre entre tiene tienen queda quedo quedó solo también todavía cada otra otro otros otras ahora antes después mismo misma puede pueden hacer hecho hecha está están falta sigue sigues tuyo tuya dijiste origen claude cuiki with from that this have which when where there their about would could should into than then them what will your'.split(' '));
 const words=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-z0-9ñ]{5,}/g)||[];
 function fpFind(body,fp){const A=[...body.querySelectorAll('.mdoc li,.mdoc p,.mdoc tr,.mdoc [role=heading]')];const C=A.filter(x=>!x.querySelector('li,p,tr'));if(!A.length)return null;
-  const ids=(fp.targets||[]).map(x=>String(x).toLowerCase());const st=x=>x.textContent.trim().toLowerCase().replace(/^\[?/,'');
-  for(const id of ids){const h=A.find(x=>{const s=st(x);return s.startsWith(id)&&!/[\w-]/.test(s.charAt(id.length))});if(h)return h}
+  const ids=(fp.targets||[]).map(x=>String(x).toLowerCase());const st=x=>x.textContent.trim().toLowerCase().replace(/^\[?/,'');const leads=(x,id)=>{const s=st(x);return s.startsWith(id)&&!/[\w-]/.test(s.charAt(id.length))};
+  const own=String(fp.own||'').toLowerCase();if(own){const h=A.find(x=>x.matches('[role=heading]')&&leads(x,own));if(h)return h}
+  for(const id of ids){const h=A.find(x=>leads(x,id));if(h)return h}
   const q=new Set(words(fp.query).filter(w=>!STOPW.has(w)));
   if(q.size>=3&&C.length){const W=C.map(x=>new Set(words(x.textContent)));const df=new Map();for(const s of W)for(const w of s)if(q.has(w))df.set(w,(df.get(w)||0)+1);
     let best=-1,bs=0;W.forEach((s,k)=>{let sc=0,n=0;for(const w of q)if(s.has(w)){sc+=Math.log(1+C.length/df.get(w));n++}if(n>=3&&sc>bs){bs=sc;best=k}});
@@ -1506,7 +1515,7 @@ function closePanel(back){const fp=S.fp;if(!fp)return;S.fp=null;drawPanel();sync
   if(back){const b=fp.from&&document.querySelector(fp.from);if(b)b.focus({preventScroll:true});else if(fp.u)focusRow(fp.u)}}
 function syncFileBtns(){document.querySelectorAll('#feed .row').forEach(row=>{const i=item(row.dataset.uid);if(!i)return;const F=filesOf(i);row.querySelectorAll('[data-fview]').forEach(b=>{const on=S.fp?.u===row.dataset.uid&&S.fp?.rel===F[+b.dataset.fview];b.textContent=on?t('fhide'):t('fview');b.setAttribute('aria-expanded',on)})})}
 function toggleFile(u,ix){const i=item(u);if(!i||!S.src?.readRel)return;const rel=filesOf(i)[ix];if(!rel)return;
-  openPanel({u,proj:i.proj,rel,query:[i.title,i.detail,i.context].filter(Boolean).join(' '),targets:[...(/^p\d+$/i.test(i.id||'')?[i.id]:[]),...citedIds(i),i.id].filter(Boolean),from:`#feed .row[data-uid="${CSS.escape(u)}"] [data-fview="${ix}"]`})}
+  openPanel({u,proj:i.proj,rel,query:[i.title,i.detail,i.context].filter(Boolean).join(' '),own:i.id,targets:[...(/^p\d+$/i.test(i.id||'')?[i.id]:[]),...citedIds(i),i.id].filter(Boolean),from:`#feed .row[data-uid="${CSS.escape(u)}"] [data-fview="${ix}"]`})}
 async function openFile(u,ix){const i=item(u);if(!i||!S.src?.openRel)return;const rel=filesOf(i)[ix];try{await S.src.openRel(i.proj,rel)}catch(e){const m=String(e?.message||e);S.err=/ENOENT/.test(m)?t('nofile',rel):t('fopenfail',m);render()}}
 const grpItems=i=>{const r=refId((i.refs||[])[0]);if(i.kind!=='confirmar'||!r)return[];return i.proj.items.filter(o=>o.kind==='confirmar'&&refId((o.refs||[])[0])===r&&isOpen(o)&&!S.receipts.has(uid(o)))};
 function respondGroup(i){const G=grpItems(i);if(G.length<2)return;if(!signer()){respond(i,'bien','');return}for(const g of G)respond(g,'bien','');say(t('grpsay',G.length,refId(i.refs[0]),UNDO_MS/1000))}
@@ -1741,7 +1750,7 @@ async function openCard(u,keep){const i=item(u);if(!i)return;if(S.fp?.card&&S.fp
   S.fp={u,card:true,proj:i.proj,rel:'',from:`#feed .kc[data-uid="${CSS.escape(u)}"]`};const cx=S.ctx.get(u)||{open:false,text:'',busy:false,err:''};cx.open=true;S.ctx.set(u,cx);workSig=workSig||' ';drawPanel(true);render();cardEl(u)?.scrollIntoView({block:'nearest',inline:'nearest'});
   if(!cx.cites){cx.cites=await resolveCites(i).catch(()=>[]);if(S.fp?.card&&S.fp.u===u)drawPanel()}}
 function cardClick(x){const u=S.fp.u;const i=item(u);if(!i)return false;
-  const v=x.closest('[data-fview]');if(v){const f=filesOf(i)[+v.dataset.fview];if(f)openPanel({u:u+'#f',proj:i.proj,rel:f,back:u,query:[i.title,i.detail,i.context].filter(Boolean).join(' '),targets:[...citedIds(i),i.id].filter(Boolean),from:`#feed .kc[data-uid="${CSS.escape(u)}"]`});return true}
+  const v=x.closest('[data-fview]');if(v){const f=filesOf(i)[+v.dataset.fview];if(f)openPanel({u:u+'#f',proj:i.proj,rel:f,back:u,query:[i.title,i.detail,i.context].filter(Boolean).join(' '),own:i.id,targets:[...citedIds(i),i.id].filter(Boolean),from:`#feed .kc[data-uid="${CSS.escape(u)}"]`});return true}
   const c=x.closest('[data-fpcite]');if(c){openPanel({u:u+'#'+c.dataset.fpcite,proj:i.proj,rel:c.dataset.fpfile,back:u,targets:[c.dataset.fpcite],from:`#feed .kc[data-uid="${CSS.escape(u)}"]`});return true}
   const o=x.closest('[data-fopen]');if(o){openFile(u,+o.dataset.fopen);return true}
   return false}
@@ -2061,7 +2070,7 @@ function modelsHtml(E){const col=modelColors();const chrono=[...E].sort((a,b)=>a
   <div class="mleg t-bs">${names.map(n=>`<span><i style="--c:${col.get(n)}"></i>${esc(n)}</span>`).join('')}<span class="nt">${t('stripnote')}</span></div>`+
   E.map(e=>{const r=effRating(e);return `<article class="wrow">${headHtml('cpu',e.place,e.id,shortDay(e.when),e.proj)}<div class="rb"><h3 class="rt t-lm">${esc(e.did||e.id)}</h3>
    ${e.corr&&e.corrN!==0?`<div class="desc t-bm"><p>${esc(t('corr')+': '+e.corr)}</p></div>`:''}${e.change?`<div class="desc t-bs"><p>${esc(t('change',e.change))}</p></div>`:''}
-   <div class="meta t-bs"><span class="chip" style="--c:${col.get(e.model)}"><i></i>${esc(e.model)}</span>${e.effort?`<span>${esc(t('effort',e.effort))}</span>`:''}${e.work.length?`<span>${e.work.map(w=>esc(t('t_'+w))).join(', ')}</span>`:''}<span class="chip ${r.cls}">${esc(rateLabel(r))}${r.unapplied?' · '+t('unapplied'):''}</span></div>${skLine(e)}</div></article>`}).join('')}
+   <div class="meta t-bs"><span class="chip" style="--c:${col.get(e.model)}"${e.modelRaw!==e.model?` title="${esc(e.modelRaw)}"`:''}><i></i>${esc(e.model)}</span>${e.effort?`<span>${esc(t('effort',e.effort))}</span>`:''}${e.work.length?`<span>${e.work.map(w=>esc(t('t_'+w))).join(', ')}</span>`:''}<span class="chip ${r.cls}">${esc(rateLabel(r))}${r.unapplied?' · '+t('unapplied'):''}</span></div>${skLine(e)}</div></article>`}).join('')}
 function modelsCol2(){const E=entries();const col=modelColors();const by=new Map();
   for(const e of E){const m=by.get(e.model)||{n:0,c:0,ck:0,good:0,mixed:0,bad:0};m.n++;if(e.corrN!==null){m.c+=e.corrN;m.ck++}const r=effRating(e).cls;if(m[r]!==undefined)m[r]++;by.set(e.model,m)}
   let html=card(t('bymodel'),'',by.size?`<div class="mt t-bs"><span class="hd">${t('iters')}</span><span class="hd">${t('corr')}</span><span class="hd">${t('r_good')} · ${t('r_mixed')} · ${t('r_bad')}</span>${[...by].map(([n,m])=>`<span class="nm t-bm" style="--c:${col.get(n)}"><i></i><span title="${esc(n)}">${esc(n)}</span></span><span class="n t-fg">${m.n}</span><span class="n t-fg">${m.ck?m.c:'—'}</span><span class="n t-fg">${m.good} · ${m.mixed} · ${m.bad}</span>`).join('')}</div><p class="note2 t-bs">${t('bynote')}</p>`:`<p class="note2 t-bs">${t('e_modelos')}</p>`);
