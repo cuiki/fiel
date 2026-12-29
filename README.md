@@ -20,7 +20,7 @@ Install one version per agent.
 
 ## Install
 
-**Claude (app, chat and Cowork).** Download [fiel-en.zip](https://github.com/cuiki/fiel/raw/main/dist/fiel-en.zip) and upload it in Customize > Skills > Upload a skill.
+**Claude (app, chat and Cowork).** Download [fiel-en.zip](https://github.com/cuiki/fiel/raw/main/dist/fiel-en.zip) and upload it in Plugins › Add › Upload plugin (in some accounts, Customize › Skills).
 
 **Claude Code.**
 
@@ -73,7 +73,7 @@ Instala una sola versión por agente.
 
 ### Instalar
 
-**Claude (app, chat y Cowork).** Descarga [fiel.zip](https://github.com/cuiki/fiel/raw/main/dist/fiel.zip) y súbelo en Customize > Skills > Upload a skill.
+**Claude (app, chat y Cowork).** Descarga [fiel.zip](https://github.com/cuiki/fiel/raw/main/dist/fiel.zip) y súbelo en Plugins › Add › Upload plugin (en algunas cuentas, Customize › Skills).
 
 **Claude Code.**
 

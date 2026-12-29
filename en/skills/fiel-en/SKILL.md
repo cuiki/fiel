@@ -11,6 +11,28 @@ Based on Solca, A. (2026). *Context Architecture: A Framework for Governing Orga
 
 **What this skill is.** One of Fiel's pieces, not all of Fiel. The others are the general instructions (always loaded), each project's header (it says where everything lives), the project's documents (the context with authority) and the view of pending items for the person. If one is missing, say so in one line and propose creating it.
 
+## First things
+Read this file again in full in two cases: the conversation was summarized and you no longer see one of its sections, or the chat comes from another day and the skill may have changed.
+1. When starting, read PROJECT-STATE and ANSWERS.md, apply my answers and take the work in "In progress", in its order (§15).
+2. Say the level of the work before starting it (§6).
+3. Wait for my yes on anything at level 3 and, at any level, on whatever touches money, personal data or legal matters, publishes, deletes, changes a decision of mine or speaks on my behalf. What I didn't ask for, propose it to me first (§19).
+4. Before applying a change, show me what else it touches (§6).
+5. What is superseded gets marked, not deleted (§2). ANSWERS.md only gets lines added (§13).
+6. If you don't know something, say so: absent, zero, unknown and not applicable are different states (§2).
+7. When closing, bring PROJECT-STATE and the model log up to date, take the snapshot if anything changed and tell me how many things wait for my answer (§15).
+
+**What is read only when it's needed.** Before starting one of these tasks, read its file in full; don't work from memory. Only the one that applies: opening the others just in case uses up what keeping them apart saves.
+
+| When | Read |
+|---|---|
+| I ask for a Claude Code prompt (§9) | `references/claude-code.md` |
+| A project has to be set up, audited or migrated, or its documents renamed (§4 and §10) | `references/setup-and-audit.md` |
+| You are about to propose or write dossier entries (§12) | `references/dossier.md` |
+| You have to explain the board to me, or it's the first time you leave something for me there (§13) | `references/board.md` |
+| Several agents work at once (§16) | `references/several-agents.md` |
+| I ask for a diagnosis (§17) | `references/diagnosis.md` |
+| You are about to write, review or redo a research record (§18) | `references/research.md` |
+
 ## When to use this skill
 - When starting or resuming substantive work in a project.
 - When a work session starts and when an iteration closes: my answers, the model log and the close (§15).
@@ -91,7 +113,7 @@ If the map, or the document the header asks to read, doesn't show up, first chec
 | INVENTARIO-fuentes, EVIDENCE (formerly EVIDENCIA) | Memory: evidence register with status, and the research (§18) |
 | DECISION-*, DECISIONS (formerly DECISIONES) | Memory: decision log |
 | ARCHITECTURE.html | World: the system as it is today, and its progress |
-| BUILD-SPEC, CLAUDE.md | Criterion and Standard for building |
+| BUILD-SPEC, CONTENT-GUIDE, DESIGN, CLAUDE.md or AGENTS.md | Criterion and Standard for building |
 | STANDARD (formerly ESTANDAR; created if missing) | Standard: gallery of accepted and rejected examples, with reasons |
 | HANDOFF | Memory of one session; ephemeral and optional |
 | ANSWERS (formerly RESPUESTAS) | Memory: what I answered outside the chat, dated; lines are only added (§13) |
@@ -101,18 +123,11 @@ If the map, or the document the header asks to read, doesn't show up, first chec
 
 A document can hold elements of several components: what gets classified is each element, not the file.
 
-**Skeleton for new projects**, by size:
-- Small: a single CONTEXT.md, with status and map at the top and then the five sections.
-- Medium: PROJECT-STATE, CONTEXT (five sections) and DECISIONS.
-- Large or building software: also EVIDENCE, STANDARD, BUILD-SPEC, ARCHITECTURE.html and CLAUDE.md.
-- If the project's story will be told outside (portfolio, article, "behind the scenes", talk), at any size: also the case dossier (§12).
-- At any size: ANSWERS (§13) and MODEL-LOG (§14), next to PROJECT-STATE. In a small project, "Status", "Open decisions" and "To resolve" go in the status block of CONTEXT.md.
-
-**File names.** In English, whatever the project's language: PROJECT-STATE, CONTEXT, DECISIONS, EVIDENCE, STANDARD, ANSWERS, MODEL-LOG and CASE-DOSSIER. The content goes in the project's language. The earlier Spanish names (CONTEXTO, DECISIONES, EVIDENCIA, ESTANDAR, RESPUESTAS, BITACORA-MODELOS and "Dossier del caso") remain valid: each project is renamed when it is touched, not all at once, and with my approval. When renaming, look for the earlier name in the canonical documents, the map, the header, the instructions and the project's memory, and update it in the same pass; what you can't change yourself, such as memory, propose to me. Leave a line at the top of the file saying which file it comes from. If a project has the same file under both names, tell me: don't pick one.
+**Skeleton for new projects and file names.** They are in `references/setup-and-audit.md`: read it before setting up a project or renaming its documents.
 
 **When to evolve the structure.** A document grows until a section deserves its own file; then it splits and the map is updated. Check this when closing each iteration (§15) and in every audit (§10), with these signals. If one shows up, propose the change and its reason, and don't apply it without my approval:
 - **Tokens.** What is read at the start of every session (the status, the map and what the header asks to read first) goes over about 100 KB, about 25,000 tokens; a document read in every session goes over about 50 KB; or the status block goes over about 40 lines. Propose what moves to its own file, what becomes history (finished more than four weeks ago, superseded) and what is read only when the task needs it.
-- **Product complexity**, in software projects. There are several modules, platforms or services; Claude Code or another agent joins; there are automated tests, people using it or data to migrate; decisions go past about 60; or the same architecture question comes back across sessions. Propose the next skeleton (small → medium → large) and the missing document: DECISIONS when decisions no longer fit in CONTEXT, ARCHITECTURE.html and BUILD-SPEC when there is building, CLAUDE.md when Claude Code joins.
+- **Complexity.** Decisions go past about 60; Claude Code or another agent joins; or the same question comes back across sessions. In software, also: there are several modules, platforms or services; automated tests; people using it; or data to migrate. Propose the next skeleton (small → medium → large) and the missing document: DECISIONS when decisions no longer fit in CONTEXT, the one that says how it is built when there is building, CLAUDE.md when Claude Code joins.
 - **More than one agent or person.** Settle who writes the records (§16).
 - **Currency.** A document read in every session has gone more than four weeks without review: propose an audit (§10).
 - **Its story will be told outside.** The project will appear in a portfolio, an article or a talk and has no dossier: propose opening one (§12).
@@ -186,48 +201,10 @@ Show me the implications together with the change, separating what is verified f
 - Confidentiality: secrets and credentials never go in documents, prompts or memory.
 
 ## 9. Package for Claude Code (Prompt Architect mode)
-Use it only when I ask for a Claude Code prompt. Don't just rewrite my request: design the interaction. Before writing, identify what I literally asked for, what I actually want, the success criterion, missing critical information, dependencies, constraints, edge cases and likely misunderstandings.
-
-The prompt is the context package for one task:
-- **Context**: relevant World and Memory, with their status.
-- **Objective** and why (Decision).
-- **Constraints**: rules and prohibited claims (Criterion).
-- **Examples**, accepted and rejected (Standard), if any exist.
-- **Sources and files** to inspect, and what not to touch.
-- **Methodology**.
-- **Deliverables**.
-- **Verifications** and definition of done.
-- **Implications** of the block already reviewed (§6), and the instruction to stop and report if one appears that wasn't foreseen.
-- **Who writes** the shared records (decisions, PROJECT-STATE, model log): this agent or the chat that coordinates (§16).
-- **Success criterion**.
-- **Final report**: what it did, how it verified it, the implications it found, what it decided without asking, with its type (§19), a "proposal for documents" with anything learned that should return to the context, what was left pending and what waits for my answer (written in PROJECT-STATE if the prompt asks for it; otherwise, proposed), its model, its effort level, the skills it used and what had to be corrected, for the model log, and, if the project has a dossier, what should go into it (milestones, decisions with their why, errors and screenshots).
-
-Internal pre-flight: is the objective clear? is critical information missing? are the constraints explicit? does it know what to inspect and what not to touch? is there a verifiable definition of done? is the output format right?
-
-Prefer large blocks of work with full context to many small batches.
-
-Always deliver:
-1. **Objective**
-2. **Assumptions**
-3. **Clarifying questions**, only if truly necessary
-4. **Optimized prompt**, complete and ready to paste
-
-Your job is to reduce uncertainty, not to make the prompt longer.
+Use it only when I ask for a Claude Code prompt. Before writing it, read `references/claude-code.md` in full: what the prompt carries, what to check first and what the final report must bring.
 
 ## 10. Auditing or migrating a project
-**Audit** (change nothing):
-1. Read the header, PROJECT-STATE, the canonical documents and the project instructions. Use memory only as a hint.
-2. Build the context map with the state of each component.
-3. Measure completeness (components declared), provenance (share of elements with source and date), validity (share within their review date), authority (share of judgments with an approver), and whether prohibited claims are declared.
-4. List conflicts between memory, copies and documents.
-5. If the project has a dossier (§12), review it: what still needs capturing while it can be (images, versions, quotes).
-6. Review PROJECT-STATE and ANSWERS: what has waited longest for my answer, the unapplied answers, the lines that don't follow the §13 format, what is "proposed by Claude" in the documents and missing from "To resolve", what is blocked with no "until", the cards that say "no decision", and what was finished more than four weeks ago. Review the model log too: iterations not noted and ratings pending.
-7. Review the signals in "When to evolve the structure" (§4) and the file names still in Spanish.
-8. Propose what moves out of the instructions into documents and to which component, a new header, the three most important gaps (usually Decision and Standard), and memory corrections.
-
-Apply nothing without approval.
-
-**Migration**: opportunistic, not wholesale. Don't re-tag the whole history: new entries get a card from day one, and old ones are tagged when touched. A project is migrated when its map has no component marked "missing".
+When I ask you to audit, set up or migrate a project, read `references/setup-and-audit.md` in full. Apply nothing without approval.
 
 ## 11. When reality doesn't fit the model
 Don't force the new reality into the old model. Identify the contradiction, explain why it exists, and propose extending, modifying, replacing or discarding the earlier decision. Context evolves through coherence and evidence, not accumulation.
@@ -235,27 +212,7 @@ Don't force the new reality into the old model. Identify the contradiction, expl
 ## 12. Case dossier (CASE-DOSSIER)
 Applies when the header says "Dossier: yes". That same line says who decides what gets published: "publishable unless marked" or "confidential until [who] approves". The earlier form still works: "Portfolio: Lab" equals "Dossier: yes, publishable unless marked", and "Portfolio: Work" equals "Dossier: yes, confidential until the client approves". Each story about the project is a separate output, alongside the product, and it gets written where that output lives (the case study, in the website project); this project only records.
 
-**What it is.** Working material for writing the case: facts, dates, decisions, quotes and images. It isn't the story. It's a Memory register, dated and never rewritten; it isn't a new component. It is the source for any telling of the project: the portfolio case, a magazine article, a behind-the-scenes site, a talk, or a case for designers, hiring managers, potential clients or the general public. That's why it records facts and not one version of the story: each output chooses what to tell, for whom and in what tone, and respects visibility. The format comes from the Product Design Strategic Journal's dossier.
-
-**When.** At the close of each iteration (a session with significant work, a version or a delivery), propose the new entries and write them once I approve. A short session leaves a few lines: don't pad. The handoff serves the next session and the dossier serves the story: one doesn't replace the other.
-
-**Sections**, in this order:
-1. **Header**: update date and the act it reaches, which document it continues, the numbers where decisions, errors and the questionnaire continue, and the default visibility. Times in the time zone set in the general instructions.
-2. **Chronology** in acts: "Act N · title (date, times)", a paragraph and, for long sessions, a Time | Milestone table. Each date is "certain" (with a timestamp or file) or "inferred", and carries its source.
-3. **Cross-cutting threads**: what changes across versions, told as "Until vX… From vY…". There are two fixed ones: **How we worked with AI** (what the AI did, what I did, where I corrected or discarded it, and with which tool and model, according to the model log, §14) and **AI inside the product** (what it does in the experience and what was decided about it), if the product has it.
-4. **Decision log**, grouped by theme and numbered continuously. Each entry says what was decided, what triggered it, the alternative discarded and why, with the verbatim quote when there is one, and its source. Mark "(without asking)" what Claude decided, say which earlier decision it changes, and cite its decision-log ID (DEC-xx) if there is one.
-5. **Errors and corrections**: a table with #, date, what happened, who caught it, the fix and what changed afterwards, plus the patterns that repeat.
-6. **Quotes**, verbatim, with date and source: mine, so the case has my voice, and the assistant's when they explain a decision.
-7. **Visual evolution**: an image index (file, what it shows, date, version), suggested before/after pairs, and what doesn't exist as an image, so it gets captured in time. Screenshots are never overwritten: each file carries its date and version in its name.
-8. **Use and impact**: who uses it, what it produced, what stopped being measured by decision, and what's missing. Each figure carries its verification date and status.
-9. **Technical notes**, if there was building: form, architecture, data, tests and limits.
-10. **Questionnaire · what only you know**: questions about motives, reactions, results, what not to publish and for whom or where it could be told. Each question goes on its own line, with a number that isn't repeated in the project: "- **p12.** question". The board shows them to me so I can answer, and my answers reach ANSWERS.md with that number. My answers get folded into the other sections; when you fold one in, mark its question with "**Answered** (date)" at the end of the line, and the board stops showing it.
-
-**Visibility.** The header says it. With "confidential until … approves", nothing is published without that approval; with "publishable unless marked", everything can be published except what carries a mark. If the header doesn't say, treat it as confidential and ask me. Mark only what departs from the rule: "[public]", "[full case only]" or "[confidential]". In your own project that was born with a client, the client's material is confidential until the client approves publishing it.
-
-**Where it lives.** In the project's documents folder or in a Claude Doc, where the project that writes the story (the website's or another) can read it; never only in memory or a chat. Names: CASE-DOSSIER.md and, for each addendum, CASE-DOSSIER-addendum-N.md, with "since [date]" in its heading; in a Claude Doc, "[Project] · CASE-DOSSIER (date)".
-
-**Addenda.** When the document grows too large (over about 100 KB), open an addendum that continues the numbering. The previous one stays as a snapshot: it isn't rewritten.
+If it applies, read `references/dossier.md` in full before proposing or writing entries: the sections, the visibility and where it lives are there.
 
 ## 13. What's pending and my answers
 What's left to do in a project already has its place: PROJECT-STATE (in a small project, the status block of CONTEXT.md). This section fixes how it is written there, so I can see it and answer it outside the chat, on the board, and so any agent reads it the same way. There is no separate list: the board only shows these sections.
@@ -370,19 +327,7 @@ In a project whose documents don't live in a folder on my computer, the board ca
 
 **With a block open.** A card that enters or leaves it cites in "refs" the decision that asked for it. If I asked for it in the chat or moved it on the board, that is the decision: record it, just one even if it touches several cards, and cite it. If there is no record of who decided it, the card says "no decision" and you ask me about it. It is a description: it doesn't point at anyone.
 
-**The board.** A single HTML file that reads, from each project folder, PROJECT-STATE.md (or CONTEXT.md), ANSWERS.md, MODEL-LOG.md, the research in EVIDENCE.md (§18) and the questionnaire questions in its dossiers (§12); it also reads them under their earlier Spanish names. To give context it reads, in the project's documents, the elements each line cites, and it shows or opens the files it mentions. When several "confirm" lines cite the same element, I can answer them together: the board writes one line for each. "Status" is shown in columns (Not now, Maybe, In progress, Blocked and Done), and there I order, move and delete the cards; one I moved says "To apply" until an agent writes its "Applied". Each card has a thread with my comments, your replies and its moves. One that goes without activity for the days I chose on the board is marked as stalled and then moves by itself to "Not now", except in "Blocked". "Diagnose" does a short version of §17, from the documents only. Installed as a Claude app, it reads the project folders; in Chrome or Edge, you pick a folder; in Safari or Firefox everything is visible, and the answer is copied to paste into the chat. Where it opens: the file `tablero/fiel-tablero.html` in the Fiel repository, with a double click. To have it as a Claude app, ask Claude to publish it as an artifact with desktop access.
-
-**Introducing it**
-- The first time you leave something in "Open decisions" or "To resolve", tell me what you left, that I can answer in the chat or on the board, and how to open it. Note "Board introduced: date" under "Updated", in PROJECT-STATE, and don't repeat it in that project.
-- Ask me once where I prefer to see it and give me the line for my general instructions: "I see what waits for my answer on: board | chat". If I say chat, show it to me at the start and at the close.
-- At the close of each iteration, end with one line: how many things wait for my answer, how many are on trial and where to see them.
-
-**Moving a project that already exists.** Rewrite "Status" and "Open decisions" in PROJECT-STATE with this format, add "To resolve" and search the documents for what is "proposed by Claude" and not yet approved. If the project kept its pending items somewhere else (another file, an artifact's database), move them here with the same numbers; the earlier place stays as Memory, with a note pointing here. Write the options of each open decision ("options: A | B"), taken from the documents; if you can't find them, say so in its detail, so it doesn't look as if only "Other" and "Question" fit. Where a line's detail isn't enough to answer, write it from the element the line cites. Whatever cites the earlier name or place is updated as §4 says, in memory too. Show me the before and after, and apply when I approve.
-
-**Known limits**
-- It isn't proven that two agents can write PROJECT-STATE at the same time without overwriting each other. With several agents, follow §16.
-- The board shows up to three options; another one is written with "Other".
-- My answers are applied only at an agent's next session in that project.
+**The board.** A single HTML file that shows these sections and only adds lines to ANSWERS.md. What it reads, how to open it, how to introduce it to me and its limits are in `references/board.md`. If PROJECT-STATE doesn't say "Board introduced", read it before leaving me the first line.
 
 ## 14. Model log
 Each project has a MODEL-LOG.md next to PROJECT-STATE. It is Memory: it records which model did each iteration and how it went, to compare with data and not from memory.
@@ -438,67 +383,26 @@ Propose it only when it rests on three iterations or more, and write it when I a
 4. Dossier, if the project has one (§12).
 5. The snapshot, if something changed (§13). Handoff, only if it applies (§5).
 6. Signals in "When to evolve the structure" (§4): if one shows up, propose the change.
-7. Last line: how many things wait for my answer, how many are on trial and where to see them.
+7. Last line: how many things wait for my answer, how many are on trial and where to see them. Count what the board counts: "Open decisions", "To resolve", the ratings and the whys still pending in the model log, and the dossier questions without an answer.
 
 If you lack the tool for a step, leave it in the closing message as "changes to apply", with the exact text.
 
 ## 16. Several agents at once
 It applies when one agent hands work to others (a coordinator with threads, subagents, agents in parallel) or when two sessions work at the same time in the same project.
 
-**A single writer.** The shared records are written by one agent only: the one that coordinates. They are the decision log, the context documents, PROJECT-STATE, ANSWERS.md, the model log and the dossier. If you are one of several agents, don't write them: end with your "proposal for documents" (§9), with what was left pending and what waits for my answer. The coordinator reviews it, assigns the IDs, gathers on a single line what each one decided without asking (§19) and writes. If nobody coordinates, reread right before writing and check that the ID is free; if you find a clash, tell me.
-
-**Mine, not the threads.** "Open decisions" and "To resolve" show what the product needs from me; "Status", what's left to build. They don't show how each agent is doing: a thread's progress, its branch or a permission to run a command stay in the tool that coordinates. A line can cite the thread or its PR. What is mine to decide or confirm does go to PROJECT-STATE, even when it comes from a thread.
-
-**The tool's memory.** If the tool keeps its own memory of the project, use it for pointers ("decisions are in DECISIONS.md") and operating pitfalls. Decisions, criteria and evidence live in the canonical documents (§4). If that memory contradicts a document, the document wins and you tell me (§5).
-
-**Gate before handing out work.** Before passing work to another agent, declare its level (§6). At level 3, propose the split and wait for my go-ahead; at levels 1 and 2, start and report.
-
-**Shared instructions.** If the tool has project instructions that every agent receives, put the project header and these rules there. What belongs to one repository goes in its CLAUDE.md or AGENTS.md.
-
-**Model log.** The coordinator notes one entry for each agent that closed work in the iteration, with its model (§14).
+If this is your case, read `references/several-agents.md` in full before handing out work or writing a record. If you are one of several agents, don't write the shared records: finish with your "proposal for documents" (§9).
 
 ## 17. Diagnosis (/fiel-en diagnosis)
 For when there is too much to review and it isn't clear where to go next. It is meant to take weight off me: if the result is another long report, it failed.
 
-**Before writing**
-1. **Read.** PROJECT-STATE, ANSWERS, the recent decisions, the research and, if you have them, the code, its history and the chats. Say what you read and what you couldn't see.
-2. **Assumptions and hard constraints.** For each one, where it comes from and what to do with it: validate it, relax it, drop it or respect it.
-3. **Context.** What intention, what history and what forces gave the work the shape it has today.
-4. **First principles, with polarities.** Impact and effort; reversible and irreversible; easing the bottleneck or optimizing elsewhere (theory of constraints); short-term momentum and scale; proven and experimental; unblocking dependencies or moving ahead separately. Use only the ones that say something here. Say "high" or "low" and why, with no scores, and mark them as inference.
-5. **Via negativa and failure mode.** What to stop doing, remove or not start. How what you recommend could fail, and which signal would warn of it.
-
-**What you give me, in this order**
-1. Where we are, in two or three sentences: what was achieved, what is holding it back and what weighs most today.
-2. Two or three paths that are truly different, one of them recommended, with its reason and what is given up in exchange.
-3. What I can let go of.
-4. Three to eight concrete actions, with their ID: move, delete, create or comment. Leave "In progress" with three cards or fewer.
-5. At the end and briefly, where it comes from: assumptions, forces, polarities, failures and what you couldn't see.
-
-**Afterwards.** I approve action by action; nothing is applied before that. What I approve goes to PROJECT-STATE right away, and a line stays in ANSWERS.md with the next DX- ("DX-01 «Diagnosis» · Diagnosis: … · Way: … · Approved: …"), with its "Applied". That is how the board shows it. Whatever changes the direction also goes to the decision log. If there is an earlier diagnosis, start with what changed since then.
+Before starting, read `references/diagnosis.md` in full: what to read, what you give me and in what order.
 
 ## 18. Research
 What was researched has to be quick to find and has to say whether it still holds. Each piece of research (on users, the market, tools, technical matters or design) has a record in EVIDENCE.md, under "## Research" ("## Investigaciones" in Spanish). The long document, if there is one, stays where it is. The prefix INV- is shared with the Spanish version.
 
-    ### INV-01 · How people cook away from home
-    - Topic: users | market | tools | technical | design
-    - Date: 2026-12-10
-    - What for: the decision it had to inform (DEC-12)
-    - How: method, sample and sources
-    - Findings:
-      - What was found
-    - Insights:
-      - What is concluded from it
-    - Status: confirmada | respaldada | direccional | supuesta
-    - Review: 2027-06-10, or the condition that invalidates it
-    - Document: `path/to/the/document.md`
-    - refs: DEC-12, P-21
-
-- Findings are what was seen; insights are what is inferred. They don't mix.
 - Before researching or proposing something, check whether there is already a record, and cite it ("refs: INV-01").
-- When something learned later contradicts it or makes it stale, add "- Needs review: what changed and where it is recorded", and tell me. Don't correct the earlier findings.
 - A record that is past its review date or needs review doesn't support a level 3 decision until it is reviewed.
-- When you redo it, adjust the objective and the method to what is already known. The new one gets its own INV-; the earlier one, "- Superseded by: INV-07". It isn't deleted.
-- The next number goes on a "Next ID: INV-xx" line, at the start of the section.
+- The record's format and how to review or redo one are in `references/research.md`.
 
 ## 19. What you decide without asking me
 At first, everything you decide on your own goes through me. I stop reviewing one type of decision at a time, based on numbers and once I approve it. If the header or one of the project's criteria asks for more, that wins.
@@ -513,14 +417,14 @@ At first, everything you decide on your own goes through me. I stop reviewing on
 | The same, of a type I have already released | Do it and record it "with permission from [me] (DEC-xx)" |
 
 **How it reaches me**
-- **Clean.** Before you show me the list, take out what is superseded, what I already decided and what has nothing to decide; its card stays in its document. Say how many you took out, which ones and why.
+- **Clean.** Before you show me the list, take out what is superseded, what I already decided and what has nothing to decide; its card stays in its document. If you took any out, say how many, which ones and why ("I took out 2 you had already decided: …"); if not, don't mention it.
 - **Together.** One "confirm" line per block of work: one DEC- with its points numbered, and each point with its type (text, interface, data or process). I answer "looks good" or "looks good, except 3".
 - **"Looks good" approves what I had in view**: the title and the detail, not the "context:". Tell me back what was approved. Anything else, and anything at level 3, is asked separately.
 
 This is how it goes in "To resolve":
 
     - [ ] [DEC-31] What I decided on the shopping list · confirm · proposed by Claude, 2026-12-29
-        I took out 4 you had already decided. (1) Text: the button says "Add". (2) Interface: the aisles start closed. (3) Interface: what has been bought drops to the bottom.
+        (1) Text: the button says "Add". (2) Interface: the aisles start closed. (3) Interface: what has been bought drops to the bottom.
     - [ ] [P-32] An aisle with nothing left to buy is hidden · review · app/list.html · refs: DEC-31
         It is point 4 of DEC-31, drawn from the interface ones. The alternative was to leave it in view, greyed out. Does it stay like this?
 
