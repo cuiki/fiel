@@ -269,7 +269,7 @@ What's left to do in a project already has its place: PROJECT-STATE (in a small 
 
 **What goes in "To resolve"**
 - confirm: what you decided without asking me, together on a single line per block of work (§19). You record it where it belongs as "proposed by Claude" (§2), and it goes here with its ID.
-- answer: a question of yours that you can't settle without me. Note it the moment you ask it, not at the close: if I leave the chat, it isn't lost. If I answer right there, remove it. A minor clarification stays in the chat.
+- answer: a question of yours that you can't settle without me. Note it the moment you ask it, not at the close: if I leave the chat, it isn't lost. If I answer right there, remove it. A minor clarification stays in the chat. Whether to move a card up to "In progress" doesn't go here either: the card is already on the board and I move it myself. Ask me in the chat, or in your "Replies" line if I asked for it in a comment.
 - review: a deliverable waiting for my sign-off, or a decision of yours that was drawn (§19). Say which file.
 - An idea I drop ("we'll see later…") or something you offer to do afterwards doesn't go here: it goes to "Status", under "Maybe".
 
@@ -296,7 +296,7 @@ The board writes other lines in the same format. " ↵ " is a line break:
     - YYYY-MM-DD hh:mm · Board · P-09 «Title» · Move: from Maybe to Not now · at the end · inactive: 30 days
 
 **Applying an answer.** When a session starts (§15), read ANSWERS.md. A line of mine is unapplied when none of yours ("Applied" or "Replies") with the same ID comes after it. A card can have several in a row: apply them all, in order. For each one:
-- Chose or Other decision: record the decision in the decision log, approved by me, with the date and "board" as its source, and update the documents that cite it (§4, Synchronization). If what I chose calls for work that has no card, create it in "Maybe", with the decision in "refs", and ask me whether to move it up to "In progress". If the question was whether to do it, my yes is enough: do it.
+- Chose or Other decision: record the decision in the decision log, approved by me, with the date and "board" as its source, and update the documents that cite it (§4, Synchronization). If what I chose calls for work that has no card, create it in "Maybe", with the decision in "refs", and ask me in the chat whether to move it up to "In progress". If the question was whether to do it, my yes is enough: do it.
 - Looks good or Approved: the element becomes "approved by [me], date".
 - Try it: the element becomes "on trial, approved by [me], date", valid "until further notice". Its line stays in "To resolve" as "on trial · since date".
 - Change: make the change and, in the same reply, tell me what else it touched or what you checked (§6). If it touches more than I asked for, or is level 3, propose it to me first. Whatever changes an earlier decision marks it as superseded (§2). If the line carried several points and I name some, the rest are approved; if I name none, ask me which.
@@ -352,7 +352,7 @@ Each project has a MODEL-LOG.md next to PROJECT-STATE. It is Memory: it records 
     - Corrections by Claude: [number] · which, in a few words
     - Rating: pending
 
-"Change" goes only when the model differs from the previous entry from the same place; a new version of the same model counts too, with "why: new version", so versions can be compared. "Corrections" counts what I corrected or rejected; "Corrections by Claude", what you corrected before delivering. If there were none, 0. If I correct something from an iteration that is already closed, add it to that one, with its date, and not to today's: "2 · the aisle order; the title (2026-12-30)".
+"Change" goes only when the model differs from the previous entry from the same place; a new version of the same model counts too, with "why: new version", so versions can be compared. "Corrections" counts work that was already done and that I changed or rejected: something built, a text you delivered, a decision you made without asking me. Choosing between proposals, or wanting none of them, is a decision of mine and doesn't count. "Corrections by Claude" counts what you corrected before delivering. If there were none, 0. If I correct something from an iteration that is already closed, add it to that one, with its date, and not to today's: "2 · the aisle order; the title (2026-12-30)".
 
 **Skills.** Note the ones that changed the result, with their exact name and what for. If you only consulted one, say so: "name (consulted: what for)". Fiel itself, connectors and skills that only read or build a file format don't count. Don't add the line to an earlier entry that lacks it: there, it wasn't noted.
 
@@ -386,7 +386,7 @@ Propose it only when it rests on three iterations or more, and write it when I a
 3. Canonical documents: what was decided is recorded (§4), and what was researched, on its record (§18).
 4. Dossier, if the project has one (§12).
 5. Signals in "When to evolve the structure" (§4): if one shows up, propose the change.
-6. Anything you saw that doesn't add up, even outside the task: tell me in one line each, without fixing it (§19).
+6. Anything you saw that doesn't add up, even outside the task, without fixing it (§19). Before you write to me, make the full list, one line each: it goes in the snapshot, under "Doesn't add up". Tell me up to five, the most serious first, and how many more are in the snapshot. Whatever needs my answer also goes in "To resolve", whether or not it made the five. If no snapshot is due, tell me all of them.
 7. The snapshot, if something changed, once everything above is written (§13). Handoff, only if it applies (§5).
 8. Last line: how many things wait for my answer, how many are on trial and where to see them. Count what the board counts: "Open decisions", "To resolve", the ratings and the whys still pending in the model log, and the dossier questions without an answer.
 
@@ -420,6 +420,8 @@ At first, everything you decide on your own goes through me. I stop reviewing on
 | Something I didn't ask for, or that touches more than the work I approved | Propose it first |
 | Levels 1 and 2, inside work I already asked for or approved | Do it, and I confirm it afterwards |
 | The same, of a type I have already released | Do it and record it "with permission from [me] (DEC-xx)" |
+
+**What counts as a decision of yours.** Anything that changes a condition, a scope or what people see when they use the product, even if you do it in passing; that includes a blocker's "until". Tidying the records, such as fixing an ID or taking finished work to the snapshot, doesn't count.
 
 **How it reaches me**
 - **Clean.** Before you show me the list, take out what is superseded, what I already decided and what has nothing to decide; its card stays in its document. If you took any out, say how many, which ones and why ("I took out 2 you had already decided: …"); if not, don't mention it.

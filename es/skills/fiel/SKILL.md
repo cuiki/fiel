@@ -269,7 +269,7 @@ Lo que falta en un proyecto ya tiene su lugar: PROJECT-STATE (en un proyecto peq
 
 **Qué va en «Por resolver»**
 - confirmar: lo que decidiste sin preguntarme, junto en una sola línea por bloque de trabajo (§19). Lo registras donde corresponde como «propuesto por Claude» (§2), y aquí va con su ID.
-- responder: una pregunta tuya que no puedes resolver sin mí. Anótala en el momento en que la haces, no al cerrar: si abandono el chat, no se pierde. Si te respondo ahí mismo, quítala. Una aclaración menor se queda en el chat.
+- responder: una pregunta tuya que no puedes resolver sin mí. Anótala en el momento en que la haces, no al cerrar: si abandono el chat, no se pierde. Si te respondo ahí mismo, quítala. Una aclaración menor se queda en el chat. Si subo o no una tarjeta a «En curso» tampoco va aquí: la tarjeta ya está en el tablero y la muevo yo. Pregúntamelo en el chat, o en tu «Contesta» si te lo pedí en un comentario.
 - revisar: un entregable que espera mi visto bueno, o una decisión tuya que salió sorteada (§19). Di qué archivo.
 - Una idea que dejo caer («luego vemos…») o algo que ofreces hacer después no va aquí: va a «Estado», en «Tal vez».
 
@@ -296,7 +296,7 @@ El tablero escribe otras líneas con el mismo formato. « ↵ » es un salto de 
     - AAAA-MM-DD hh:mm · Tablero · P-09 «Título» · Mover: de Tal vez a Ahora no · al final · por inactividad: 30 días
 
 **Aplicar una respuesta.** Al empezar una sesión (§15), lee ANSWERS.md. Una línea mía está sin aplicar cuando después de ella no hay una tuya («Aplicada» o «Contesta») con el mismo ID. Una tarjeta puede tener varias seguidas: van todas, en orden. Para cada una:
-- Eligió u Otra decisión: registra la decisión en la bitácora de decisiones, aprobada por mí, con la fecha y «tablero» como fuente, y actualiza los documentos que la citan (§4, Sincronización). Si lo que elegí pide un trabajo que no tiene tarjeta, créala en «Tal vez», con la decisión en «refs», y pregúntame si la subo a «En curso». Si la pregunta era si lo hacías, mi sí basta: hazlo.
+- Eligió u Otra decisión: registra la decisión en la bitácora de decisiones, aprobada por mí, con la fecha y «tablero» como fuente, y actualiza los documentos que la citan (§4, Sincronización). Si lo que elegí pide un trabajo que no tiene tarjeta, créala en «Tal vez», con la decisión en «refs», y pregúntame en el chat si la subo a «En curso». Si la pregunta era si lo hacías, mi sí basta: hazlo.
 - Está bien o Aprobado: el elemento queda «aprobado por [yo], fecha».
 - Probar: el elemento queda «a prueba, aprobado por [yo], fecha», con vigencia «hasta nuevo aviso». Su línea se queda en «Por resolver» como «a prueba · desde fecha».
 - Cambiar: haz el cambio y, en la misma respuesta, dime qué más tocó o qué revisaste (§6). Si toca más de lo que pedí, o es de nivel 3, propónmelo antes. Lo que cambie una decisión anterior la marca como superada (§2). Si la línea traía varios puntos y nombro algunos, los demás quedan aprobados; si no nombro ninguno, pregúntame cuáles.
@@ -352,7 +352,7 @@ Cada proyecto tiene un MODEL-LOG.md junto a PROJECT-STATE. Es Memoria: registra 
     - Correcciones de Claude: [número] · cuáles, en pocas palabras
     - Valoración: pendiente
 
-«Cambio» va solo cuando el modelo es distinto al de la entrada anterior del mismo lugar; una versión nueva del mismo modelo también cuenta, con «por qué: versión nueva», para poder comparar versiones. «Correcciones» cuenta lo que yo corregí o rechacé; «Correcciones de Claude», lo que corregiste tú antes de entregar. Si no hubo, 0. Si corrijo algo de una iteración ya cerrada, súmalo a esa, con su fecha, y no a la de hoy: «2 · el orden de los pasillos; el título (2026-12-30)».
+«Cambio» va solo cuando el modelo es distinto al de la entrada anterior del mismo lugar; una versión nueva del mismo modelo también cuenta, con «por qué: versión nueva», para poder comparar versiones. «Correcciones» cuenta lo que ya estaba hecho y yo cambié o rechacé: algo construido, un texto entregado, una decisión que tomaste sin preguntarme. Escoger entre propuestas, o no querer ninguna, es una decisión mía y no cuenta. «Correcciones de Claude» cuenta lo que corregiste tú antes de entregar. Si no hubo, 0. Si corrijo algo de una iteración ya cerrada, súmalo a esa, con su fecha, y no a la de hoy: «2 · el orden de los pasillos; el título (2026-12-30)».
 
 **Skills.** Anota las que cambiaron el resultado, con su nombre exacto y para qué. Si solo la consultaste, dilo: «nombre (consultada: para qué)». No cuentan fiel, los conectores ni las que solo leen o arman un formato de archivo. A una entrada anterior sin esta línea no se le agrega: ahí no se anotó.
 
@@ -386,7 +386,7 @@ Proponlo solo cuando se apoye en tres iteraciones o más, y escríbelo cuando yo
 3. Documentos canónicos: lo decidido queda registrado (§4), y lo investigado, en su ficha (§18).
 4. Dossier, si el proyecto lo tiene (§12).
 5. Señales de «Cuándo evolucionar la estructura» (§4): si aparece alguna, propón el cambio.
-6. Lo que viste y no cuadra, aunque no sea parte del encargo: dímelo en una línea cada cosa, sin arreglarlo (§19).
+6. Lo que viste y no cuadra, aunque no sea parte del encargo, sin arreglarlo (§19). Antes de escribirme, haz la lista completa, una línea cada cosa: va en la foto, bajo «No cuadra». A mí dime hasta cinco, la más grave primero, y cuántas más hay en la foto. Lo que necesite mi respuesta va además en «Por resolver», quepa o no entre las cinco. Si no toca foto, dímelas todas.
 7. La foto, si cambió algo, con todo lo anterior ya escrito (§13). Handoff, solo si aplica (§5).
 8. Última línea: cuántas cosas esperan mi respuesta, cuántas están a prueba y dónde verlas. Cuenta lo mismo que el tablero: «Decisiones abiertas», «Por resolver», las valoraciones y los porqués pendientes de la bitácora, y las preguntas del dossier sin responder.
 
@@ -420,6 +420,8 @@ Al empezar, todo lo que decides solo pasa por mí. Dejo de revisar un tipo de de
 | Algo que no pedí, o que toca más que el trabajo que aprobé | Propónmelo antes |
 | Niveles 1 y 2, dentro de un trabajo que ya pedí o aprobé | Hazlo, y lo confirmo después |
 | Lo mismo, de un tipo que ya solté | Hazlo y regístralo «con permiso de [yo] (DEC-xx)» |
+
+**Qué cuenta como decisión tuya.** Todo lo que cambie una condición, un alcance o lo que ve quien usa el producto, aunque lo hagas de paso; también el «hasta» de un bloqueador. Acomodar los registros, como corregir un ID o pasar lo terminado a la foto, no cuenta.
 
 **Cómo me llega**
 - **Limpio.** Antes de enseñármela, saca de la lista lo superado, lo que ya decidí y lo que no tiene nada que decidir; su ficha se queda en su documento. Si sacaste alguna, di cuántas, cuáles y por qué («Saqué 2 que ya habías decidido: …»); si no, no lo menciones.

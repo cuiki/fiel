@@ -13,7 +13,9 @@ Parte de la skill fiel. Los números (§) son las secciones de SKILL.md.
 1. Dónde estamos, en dos o tres frases: qué se logró, qué lo detiene y qué pesa más hoy.
 2. Dos o tres caminos distintos de verdad, uno recomendado, con su porqué y lo que se deja a cambio.
 3. Lo que puedo soltar.
-4. De tres a ocho acciones concretas, con su ID: mover, eliminar, crear, comentar, decidir (contesto ahí mismo una pregunta abierta) o posponer (la pregunta pasa a «Bloqueadores», con «hasta» y su fecha o su condición). Deja «En curso» en tres tarjetas o menos.
+4. De tres a ocho acciones concretas, con su ID: mover, eliminar, crear, comentar, decidir (contesto ahí mismo una pregunta abierta) o posponer (la pregunta pasa a «Bloqueadores», con «hasta» y su fecha o su condición). Una acción es un renglón; si toca varias tarjetas, nómbralas todas. Deja «En curso» en tres tarjetas o menos.
 5. Al final y breve, de dónde sale: supuestos, fuerzas, polaridades, fallos y lo que no pudiste ver.
 
 **Después.** Apruebo acción por acción; nada se aplica antes. Lo aprobado va a PROJECT-STATE en el momento, y queda una línea en ANSWERS.md con el siguiente DX- («DX-01 «Diagnóstico» · Diagnóstico: … · Camino: … · Aprobé: …»), con su «Aplicada». Así se ve en el tablero. Lo que cambie el rumbo va además a la bitácora de decisiones. Si ya hay un diagnóstico anterior, empieza por lo que cambió desde entonces.
+
+**No cierra la iteración.** Se cierra cuando ya contesté y aplicaste lo aprobado. Si algo no cuadra y no cupo, di al final cuántas cosas son, para que pueda pedírtelas; la lista completa va al cerrar (§15).
