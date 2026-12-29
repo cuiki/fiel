@@ -4,7 +4,7 @@ Part of the fiel-en skill. The numbers (§) are the sections of SKILL.md.
 
 **What it is.** Working material for writing the case: facts, dates, decisions, quotes and images. It isn't the story. It's a Memory register, dated and never rewritten; it isn't a new component. It is the source for any telling of the project: the portfolio case, a magazine article, a behind-the-scenes site, a talk, or a case for designers, hiring managers, potential clients or the general public. That's why it records facts and not one version of the story: each output chooses what to tell, for whom and in what tone, and respects visibility. The format comes from the Product Design Strategic Journal's dossier.
 
-**When.** At the close of each iteration (a session with significant work, a version or a delivery), propose the new entries and write them once I approve. A short session leaves a few lines: don't pad. The handoff serves the next session and the dossier serves the story: one doesn't replace the other.
+**When.** At the close of each iteration (a session with significant work, a version or a delivery), propose the new entries and write them once I approve. Until then they wait on a "review" line in "To resolve", with each entry numbered; if there are more than three, the full text goes in a file that line cites. A short session leaves a few lines: don't pad. The handoff serves the next session and the dossier serves the story: one doesn't replace the other.
 
 **Sections**, in this order:
 1. **Header**: update date and the act it reaches, which document it continues, the numbers where decisions, errors and the questionnaire continue, and the default visibility. Times in the time zone set in the general instructions.

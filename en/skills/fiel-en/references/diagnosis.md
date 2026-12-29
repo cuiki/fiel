@@ -9,11 +9,11 @@ Part of the fiel-en skill. The numbers (§) are the sections of SKILL.md.
 4. **First principles, with polarities.** Impact and effort; reversible and irreversible; easing the bottleneck or optimizing elsewhere (theory of constraints); short-term momentum and scale; proven and experimental; unblocking dependencies or moving ahead separately. Use only the ones that say something here. Say "high" or "low" and why, with no scores, and mark them as inference.
 5. **Via negativa and failure mode.** What to stop doing, remove or not start. How what you recommend could fail, and which signal would warn of it.
 
-**What you give me, in this order**
+**What you give me, in this order and in 450 words or fewer**
 1. Where we are, in two or three sentences: what was achieved, what is holding it back and what weighs most today.
 2. Two or three paths that are truly different, one of them recommended, with its reason and what is given up in exchange.
 3. What I can let go of.
-4. Three to eight concrete actions, with their ID: move, delete, create or comment. Leave "In progress" with three cards or fewer.
+4. Three to eight concrete actions, with their ID: move, delete, create, comment, decide (I answer an open question right there) or postpone (the question moves to "Blockers", with "until" and its date or condition). Leave "In progress" with three cards or fewer.
 5. At the end and briefly, where it comes from: assumptions, forces, polarities, failures and what you couldn't see.
 
 **Afterwards.** I approve action by action; nothing is applied before that. What I approve goes to PROJECT-STATE right away, and a line stays in ANSWERS.md with the next DX- ("DX-01 «Diagnosis» · Diagnosis: … · Way: … · Approved: …"), with its "Applied". That is how the board shows it. Whatever changes the direction also goes to the decision log. If there is an earlier diagnosis, start with what changed since then.

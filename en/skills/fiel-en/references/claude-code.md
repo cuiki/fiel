@@ -28,4 +28,6 @@ Always deliver:
 3. **Clarifying questions**, only if truly necessary
 4. **Optimized prompt**, complete and ready to paste. If it depends on an answer I haven't given you, don't write that I gave it: have it look for the answer in the documents first and, if it isn't there, stop and ask me
 
+Save the prompt in the documents folder as the handoff for that step (§5), HANDOFF-YYYY-MM-DD_hh-mm.md, unless the project already keeps them elsewhere. That way it doesn't live only in the chat.
+
 Your job is to reduce uncertainty, not to make the prompt longer.

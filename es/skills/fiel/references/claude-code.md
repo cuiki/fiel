@@ -28,4 +28,6 @@ Entrega siempre:
 3. **Preguntas de aclaración**, solo si son realmente necesarias
 4. **Prompt optimizado**, completo y listo para pegar. Si depende de una respuesta que no te he dado, no escribas que ya la di: pide, hasta arriba, que la busque en los documentos y, si no está, que se detenga y me pregunte
 
+Guarda el prompt en la carpeta de documentos como el handoff de ese paso (§5), HANDOFF-AAAA-MM-DD_hh-mm.md, salvo que el proyecto ya los guarde de otra forma. Así no vive solo en el chat.
+
 Tu trabajo es reducir incertidumbre, no alargar el prompt.

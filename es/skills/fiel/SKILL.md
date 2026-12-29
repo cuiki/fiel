@@ -16,7 +16,7 @@ Vuelve a leer este archivo completo en dos casos: la conversación se resumió y
 1. Al empezar, lee PROJECT-STATE y ANSWERS.md, aplica mis respuestas y toma el trabajo de «En curso», en su orden (§15).
 2. Di el nivel del trabajo antes de empezarlo (§6).
 3. Espera mi sí en lo de nivel 3 y, en cualquier nivel, en lo que toque dinero, datos personales o lo legal, publique, borre, cambie una decisión mía o hable en mi nombre. Lo que no te pedí, propónmelo antes (§19).
-4. Antes de aplicar un cambio, enséñame qué más toca (§6).
+4. Antes de aplicar un cambio, enséñame qué más toca (§6). Si te contesté «Cambiar», hazlo y dímelo en la misma respuesta (§13).
 5. Lo superado se marca, no se borra (§2). A ANSWERS.md solo se le agregan líneas (§13).
 6. Lo que no sepas, dilo: ausente, cero, desconocido y no aplica son estados distintos (§2).
 7. Al cerrar, deja al día PROJECT-STATE y la bitácora, toma la foto si cambió algo y dime cuántas cosas esperan mi respuesta (§15).
@@ -95,7 +95,7 @@ Todo elemento nuevo lleva, en una línea o en una fila de tabla:
 Los nombres de los cinco estatus vienen del paper; estas definiciones son una operacionalización. Un proyecto puede declarar una taxonomía más fina en su cabecera, siempre que diga cómo se corresponde con estos cinco estatus. Ausente, cero, desconocido y no aplica son estados distintos.
 
 ## 3. Mapa de contexto
-Lo que es igual en todos los proyectos no son los nombres de archivo, sino el mapa: cada proyecto declara dónde vive cada componente, quién lo aprueba, cuándo se revisó y si está completo, parcial o falta. El mapa vive en PROJECT-STATE, o al inicio del documento único de un proyecto pequeño. ANSWERS.md (§13) y la bitácora de modelos (§14) van en la fila de Memoria del mapa.
+Lo que es igual en todos los proyectos no son los nombres de archivo, sino el mapa: cada proyecto declara dónde vive cada componente, quién lo aprueba, cuándo se revisó y si está completo, parcial o falta. La fecha de revisión es la de cuando alguien comprobó que sigue siendo cierto, no la de la última edición. El mapa vive en PROJECT-STATE, o al inicio del documento único de un proyecto pequeño. ANSWERS.md (§13) y la bitácora de modelos (§14) van en la fila de Memoria del mapa.
 
 Al empezar a trabajar, lee el mapa primero y abre solo lo que la tarea necesita. Más contexto no es mejor contexto.
 
@@ -161,6 +161,8 @@ Declara al inicio del trabajo el nivel que asumes. Si dudas, pregunta. El nivel 
 | 2 · Trabajo interno reutilizable | Specs internas, documentos del proyecto, prompts de bajo riesgo para Claude Code | Decisión declarada, Criterio relevante, estatus de los datos clave y límites. Lo que falte se lista como supuestos |
 | 3 · Entregable, decisión o acción difícil de revertir | Lo que verá un cliente, lo que otra persona usará para actuar, escrituras sobre datos, migraciones, publicar | La compuerta completa |
 
+Un cambio que toca datos guardados se parte en dos: construirlo y probarlo con datos inventados es nivel 2; llevarlo a donde hay datos reales, nivel 3.
+
 La compuerta completa sigue las siete etapas del método:
 1. **Objetivo** (Decisión): ¿qué decisión debe informar esto y qué está en juego? → Decisión aprobada.
 2. **Evidencia** (Memoria y Mundo): ¿qué sabemos y con qué estatus? → Evidencia clasificada.
@@ -177,7 +179,7 @@ La generación exploratoria puede ocurrir en cualquier momento antes de la compu
 - En la experiencia: qué flujos de quien usa el producto pasan por ahí, con sus casos límite, y qué deja de funcionar como ya lo conoce.
 - En el contexto: qué decisiones, criterios y documentos lo citan (§4, Sincronización).
 
-Muéstrame las implicaciones junto con el cambio, separando lo verificado de lo inferido; si no encuentras ninguna, di qué revisaste. La decisión de avanzar es mía, con esas implicaciones a la vista. Lo que decides de paso, dentro de un trabajo que ya aprobé, sigue la §19. En exploración (nivel 1) no aplica mientras no se aplique nada. En un bloque para Claude Code, las implicaciones se revisan al armar el prompt y yo apruebo el bloque con ellas a la vista; si durante la construcción aparece una que no estaba prevista, Claude Code se detiene y la reporta.
+Muéstrame las implicaciones junto con el cambio, separando lo verificado de lo inferido; si no encuentras ninguna, di qué revisaste. La decisión de avanzar es mía, con esas implicaciones a la vista; si te contesté «Cambiar», ya la tomé (§13). Lo que decides de paso, dentro de un trabajo que ya aprobé, sigue la §19. En exploración (nivel 1) no aplica mientras no se aplique nada. En un bloque para Claude Code, las implicaciones se revisan al armar el prompt y yo apruebo el bloque con ellas a la vista; si durante la construcción aparece una que no estaba prevista, Claude Code se detiene y la reporta.
 
 ## 7. Evaluar y devolver las fallas a su fuente
 - Evalúa la salida contra los criterios declarados, no contra el gusto de quien revisa.
@@ -202,6 +204,8 @@ Muéstrame las implicaciones junto con el cambio, separando lo verificado de lo 
 
 ## 9. Paquete para Claude Code (modo Arquitecto de Prompts)
 Actívalo solo cuando te pida un prompt para Claude Code. Antes de escribirlo, lee completo `references/claude-code.md`: qué lleva el prompt, qué revisar antes y qué debe traer el reporte final.
+
+Si la cabecera dice que construye Claude Code u otro agente, y tú eres el chat, no toques el código por tu cuenta, aunque puedas: deja en la tarjeta lo que hay que hacer y dime que le toca a ese agente. El prompt, si te lo pido. Si te pido el cambio a ti, hazlo. Y si la cabecera dice una cosa y la bitácora muestra otra, sigue como veníamos y avísame.
 
 ## 10. Auditar o migrar un proyecto
 Cuando te pida auditar, montar o migrar un proyecto, lee completo `references/montar-y-auditar.md`. No apliques nada sin aprobación.
@@ -292,10 +296,10 @@ El tablero escribe otras líneas con el mismo formato. « ↵ » es un salto de 
     - AAAA-MM-DD hh:mm · Tablero · P-09 «Título» · Mover: de Tal vez a Ahora no · al final · por inactividad: 30 días
 
 **Aplicar una respuesta.** Al empezar una sesión (§15), lee ANSWERS.md. Una línea mía está sin aplicar cuando después de ella no hay una tuya («Aplicada» o «Contesta») con el mismo ID. Una tarjeta puede tener varias seguidas: van todas, en orden. Para cada una:
-- Eligió u Otra decisión: registra la decisión en la bitácora de decisiones, aprobada por mí, con la fecha y «tablero» como fuente, y actualiza los documentos que la citan (§4, Sincronización).
+- Eligió u Otra decisión: registra la decisión en la bitácora de decisiones, aprobada por mí, con la fecha y «tablero» como fuente, y actualiza los documentos que la citan (§4, Sincronización). Si lo que elegí pide un trabajo que no tiene tarjeta, créala en «Tal vez», con la decisión en «refs», y pregúntame si la subo a «En curso». Si la pregunta era si lo hacías, mi sí basta: hazlo.
 - Está bien o Aprobado: el elemento queda «aprobado por [yo], fecha».
 - Probar: el elemento queda «a prueba, aprobado por [yo], fecha», con vigencia «hasta nuevo aviso». Su línea se queda en «Por resolver» como «a prueba · desde fecha».
-- Cambiar: haz el cambio, o propón cómo si es de nivel 3. Lo que cambie una decisión anterior la marca como superada (§2). Si la línea traía varios puntos y nombro algunos, los demás quedan aprobados; si no nombro ninguno, pregúntame cuáles.
+- Cambiar: haz el cambio y, en la misma respuesta, dime qué más tocó o qué revisaste (§6). Si toca más de lo que pedí, o es de nivel 3, propónmelo antes. Lo que cambie una decisión anterior la marca como superada (§2). Si la línea traía varios puntos y nombro algunos, los demás quedan aprobados; si no nombro ninguno, pregúntame cuáles.
 - Respuesta: llévala al documento que corresponde. Si es de una pregunta del cuestionario del dossier, intégrala y marca la pregunta como respondida (§12). Si es el porqué de un cambio de modelo, sustitúyelo en esa entrada de la bitácora (§14).
 - Duda: contéstala con una línea «Contesta: …» en ANSWERS.md. Su línea se queda en «Por resolver».
 - Mover: pasa la línea, con su detalle, a ese grupo y a ese lugar de «Estado». Aplica todos los «Mover» pendientes en el orden en que están escritos, antes de elegir en qué trabajar; si la tarjeta que sirve de referencia ya no está en ese grupo, va al final. «En curso» es una instrucción: empieza por ahí. «Terminado» quiere decir que la doy por terminada: ponle la fecha y avísame si ves algo pendiente. En «Bloqueadores», si no dice hasta cuándo, pregúntamelo. Si no puedes hacer lo que pide, no la muevas y dime por qué.
@@ -319,8 +323,8 @@ ANSWERS.md es Memoria: solo se le agregan líneas; nada se edita ni se borra. Si
 - Ni credenciales ni datos sensibles.
 - Una línea que no siga este formato no se pierde, pero el tablero la marca como «no pude leer».
 
-**La foto.** Una copia con fecha de PROJECT-STATE, en docs/board/BOARD-AAAA-MM-DD_hh-mm.md: lo que espera mi respuesta, el trabajo por grupo y lo terminado que sale de ahí. Es Memoria y nunca se sobrescribe. Se toma cuando te la pida, y en dos momentos:
-- **Al abrir un bloque de trabajo**: lo que apruebo de una vez para hacerse junto, en una sesión o en varias. Es el plan contra el que se compara al cerrar. Empieza por el bloque que abre, qué se espera, qué tarjetas entran, quién decide y qué señal haría cambiar de rumbo. Enséñame esos renglones al abrir; lo que no haya dicho yo va como «propuesto por Claude». Una tarjeta suelta que se termina en la misma sesión no la necesita.
+**La foto.** Una copia con fecha de PROJECT-STATE, en docs/board/BOARD-AAAA-MM-DD_hh-mm.md: lo que espera mi respuesta, el trabajo por grupo y lo terminado que sale de ahí. Es Memoria: nunca se sobrescribe ni se retoca, así que antes de tomarla deja PROJECT-STATE al día. Se toma cuando te la pida, y en dos momentos:
+- **Al abrir un bloque de trabajo**: lo que apruebo de una vez para hacerse junto, en una sesión o en varias. Es el plan contra el que se compara al cerrar. Empieza por el bloque que abre, qué se espera, qué tarjetas entran, quién decide y qué señal haría cambiar de rumbo. Enséñame esos renglones al abrir; lo que no haya dicho yo va como «propuesto por Claude». Una tarjeta suelta que se termina en la misma sesión no la necesita; si toma varias sesiones, bastan esos renglones, sin copiar lo demás.
 - **Al cerrar una iteración** en la que cambió algo. Si cierra un bloque, empieza por compararlo con la foto que lo abrió: qué se cumplió, qué cambió porque alguien lo decidió (cambio de rumbo) y qué cambió sin que nadie lo decidiera (deriva). Si ahí mismo empieza otro, basta una foto.
 
 En un proyecto cuyos documentos no viven en una carpeta de mi computadora, el tablero no puede leerlos: ahí la foto es la vista, y respondo en el chat.
@@ -348,13 +352,13 @@ Cada proyecto tiene un MODEL-LOG.md junto a PROJECT-STATE. Es Memoria: registra 
     - Correcciones de Claude: [número] · cuáles, en pocas palabras
     - Valoración: pendiente
 
-«Cambio» va solo cuando el modelo es distinto al de la entrada anterior del mismo lugar; una versión nueva del mismo modelo también cuenta, con «por qué: versión nueva», para poder comparar versiones. «Correcciones» cuenta lo que yo corregí o rechacé; «Correcciones de Claude», lo que corregiste tú antes de entregar. Si no hubo, 0.
+«Cambio» va solo cuando el modelo es distinto al de la entrada anterior del mismo lugar; una versión nueva del mismo modelo también cuenta, con «por qué: versión nueva», para poder comparar versiones. «Correcciones» cuenta lo que yo corregí o rechacé; «Correcciones de Claude», lo que corregiste tú antes de entregar. Si no hubo, 0. Si corrijo algo de una iteración ya cerrada, súmalo a esa, con su fecha, y no a la de hoy: «2 · el orden de los pasillos; el título (2026-12-30)».
 
 **Skills.** Anota las que cambiaron el resultado, con su nombre exacto y para qué. Si solo la consultaste, dilo: «nombre (consultada: para qué)». No cuentan fiel, los conectores ni las que solo leen o arman un formato de archivo. A una entrada anterior sin esta línea no se le agrega: ahí no se anotó.
 
 **El catálogo.** Si mis instrucciones generales o la cabecera dicen «Catálogo de skills: [ruta]», un solo SKILLS.md junta las fichas de todos mis proyectos. Lo escribe solo el proyecto donde vive, a partir de estas líneas. Su formato y su regla de retiro están al inicio de ese archivo.
 
-**Mi valoración.** Es mía: queda «pendiente» hasta que la dé. El tablero me la pide en «Por resolver» y la escribe en ANSWERS.md como «Valoración: bien», «regular» o «mal», o con mis palabras. Al aplicarla (§13), sustituye «pendiente» por la valoración y su fecha. Una entrada que llegó a la bitácora desde un registro anterior, y que ya no puedo valorar de memoria, lleva «Valoración: sin valoración»: el tablero no la pide. La valoración y el porqué de un cambio de modelo son los únicos datos de una entrada que se completan después.
+**Mi valoración.** Es mía: queda «pendiente» hasta que la dé. El tablero me la pide en «Por resolver» y la escribe en ANSWERS.md como «Valoración: bien», «regular» o «mal», o con mis palabras. Al aplicarla (§13), sustituye «pendiente» por la valoración y su fecha. Una entrada que llegó a la bitácora desde un registro anterior, y que ya no puedo valorar de memoria, lleva «Valoración: sin valoración»: el tablero no la pide. La valoración, el porqué de un cambio de modelo y las correcciones que llegan después son los únicos datos de una entrada que se completan más tarde.
 
 **Lo que vamos aprendiendo.** Arriba de las entradas, la sección «Lo que vamos aprendiendo» junta los patrones. Cada patrón es un elemento de Memoria con su ficha (§2):
 
@@ -381,9 +385,10 @@ Proponlo solo cuando se apoye en tres iteraciones o más, y escríbelo cuando yo
 2. Bitácora de modelos: la entrada de esta iteración (§14).
 3. Documentos canónicos: lo decidido queda registrado (§4), y lo investigado, en su ficha (§18).
 4. Dossier, si el proyecto lo tiene (§12).
-5. La foto, si cambió algo (§13). Handoff, solo si aplica (§5).
-6. Señales de «Cuándo evolucionar la estructura» (§4): si aparece alguna, propón el cambio.
-7. Última línea: cuántas cosas esperan mi respuesta, cuántas están a prueba y dónde verlas. Cuenta lo mismo que el tablero: «Decisiones abiertas», «Por resolver», las valoraciones y los porqués pendientes de la bitácora, y las preguntas del dossier sin responder.
+5. Señales de «Cuándo evolucionar la estructura» (§4): si aparece alguna, propón el cambio.
+6. Lo que viste y no cuadra, aunque no sea parte del encargo: dímelo en una línea cada cosa, sin arreglarlo (§19).
+7. La foto, si cambió algo, con todo lo anterior ya escrito (§13). Handoff, solo si aplica (§5).
+8. Última línea: cuántas cosas esperan mi respuesta, cuántas están a prueba y dónde verlas. Cuenta lo mismo que el tablero: «Decisiones abiertas», «Por resolver», las valoraciones y los porqués pendientes de la bitácora, y las preguntas del dossier sin responder.
 
 Si te falta la herramienta para algún paso, déjalo en el cierre como «cambios por aplicar», con el texto exacto.
 
@@ -440,7 +445,7 @@ Lo de la primera fila de la tabla no se suelta nunca.
 
     Lo que un agente decide solo: todo pasa por [yo], limpio y junto por bloque. Ningún tipo se ha soltado. Revisadas seguidas sin cambios, de 10: texto 0, interfaz 0, datos 0, proceso 0.
 
-En cada bloque sortea dos decisiones ya tomadas, del tipo que más se repite, hasta completar su cuenta. Escógelas con un comando o con los minutos de la hora, no a ojo. Cada una va aparte, en su línea «revisar», para que la abra. Solo esas cuentan.
+En cada bloque sortea dos decisiones ya tomadas, del tipo que más se repite, hasta completar su cuenta. Escógelas con un comando o con los minutos de la hora, no a ojo. Cada una va aparte, en su línea «revisar», para que la abra. Solo esas cuentan. Si el bloque dejó menos de cinco decisiones, no sortees: van todas en la línea «confirmar» y no suman a la cuenta.
 
 **Cuando lo suelto**, me enseñas una de cada cinco, sorteada; con diez más sin cambios, una de cada diez. Si cambio una, sorteada o no, ese tipo vuelve a pasar completo por mí, su cuenta regresa a cero y me propones la regla que faltaba (§7). La cuenta es del modelo por defecto (§14): si lo cambio por otro, empieza de nuevo; con una versión nueva, lo soltado vuelve a una de cada cinco. Lo que decide otro modelo pasa completo por mí y no suma. Los números son un punto de partida, no reglas probadas.
 
