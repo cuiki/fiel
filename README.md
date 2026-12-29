@@ -42,6 +42,7 @@ npx skills@latest add cuiki/fiel --skill fiel-en -g
 1. Paste `en/templates/general-instructions.md` into your Claude instructions and fill in what's in brackets.
 2. In each project, paste `en/templates/header.md` into its instructions and adjust it.
 3. For an existing project, start with `audit.md`. To move a chat to this way of working, use `closing-prompt.md` in the old chat and `start-prompt.md` in a new one.
+4. To see in one place what is waiting for you, download [`fiel-tablero.html`](tablero/fiel-tablero.html), open it with a double click in Chrome or Edge and choose your projects folder. What you answer there counts the same as in the chat: your agent applies it the next time it works on that project.
 
 ## Credit
 
@@ -95,6 +96,7 @@ npx skills@latest add cuiki/fiel --skill fiel -g
 1. Pega `es/plantillas/instrucciones-generales.md` en tus instrucciones de Claude y llena lo que está entre corchetes.
 2. En cada proyecto, pega `es/plantillas/cabecera-proyecto.md` en sus instrucciones y ajústala.
 3. Para un proyecto que ya existe, empieza con `prompt-auditoria.md`. Para pasar un chat a esta forma de trabajo, usa `prompt-cierre.md` en el chat viejo y `prompt-arranque.md` en uno nuevo.
+4. Para ver en un solo lugar lo que espera tu respuesta, descarga [`fiel-tablero.html`](tablero/fiel-tablero.html), ábrelo con doble clic en Chrome o Edge y elige la carpeta de tus proyectos. Lo que respondas ahí vale igual que en el chat: tu agente lo aplica la próxima vez que trabaje en ese proyecto.
 
 ### Crédito
 
