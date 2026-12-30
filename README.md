@@ -6,6 +6,8 @@ Your decisions stay yours: your vision and the evidence travel with the work, in
 
 *Fiel* is Spanish for "faithful". It is a context system for working with Claude and other agents. With Fiel, context is **governed**: every decision, criterion, piece of evidence and standard says where it comes from, who approved it and how long it holds. It comes with a skill and templates to use the method in your projects.
 
+See what it does: [cuiki.github.io/fiel](https://cuiki.github.io/fiel/)
+
 [Español abajo](#español)
 
 ## What's inside
@@ -61,6 +63,8 @@ MIT. See [LICENSE](LICENSE).
 Tus decisiones siguen siendo tuyas: tu visión y la evidencia viajan con el trabajo, en una sesión o con muchos agentes a la vez, y lo que pasa queda contado para quien lo necesite ver.
 
 Fiel es un sistema de contexto para trabajar con Claude y otros agentes. Con Fiel, el contexto está **gobernado**: cada decisión, criterio, evidencia y estándar dice de dónde viene, quién lo aprobó y hasta cuándo vale. Incluye una skill y las plantillas para usar el método en tus proyectos.
+
+Mira qué hace: [cuiki.github.io/fiel/es](https://cuiki.github.io/fiel/es/)
 
 ### Qué incluye
 

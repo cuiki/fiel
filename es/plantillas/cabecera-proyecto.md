@@ -10,6 +10,7 @@ Aplican mis instrucciones generales y la skill fiel. Esta cabecera agrega solo l
 - **Al empezar:** lee PROJECT-STATE (estado, compuerta y mapa de contexto) y aplica mis respuestas de ANSWERS.md. Si no puedes abrirlo, pídeme acceso; si de verdad no existe, el proyecto está arrancando: propón crearlo.
 - **Compuerta por defecto:** nivel [1 · exploración | 2 · trabajo interno | 3 · entregable]. Aquí siempre es nivel 3: …
 - **Dossier:** [no | sí, publicable salvo lo marcado | sí, confidencial hasta que lo apruebe [cliente o rol]]. Vive en: … (Sirve para contar el proyecto fuera: portafolio, artículo, «detrás de escena», charla.)
+- **Iniciativas (opcional):** la lista está en: … La semana se entrega en: [el chat | el formato que yo pegue | …].
 - **Reglas duras (máximo 7):**
   - …
 - **Afirmaciones prohibidas** (lo que no puedes inventar ni dar por hecho):

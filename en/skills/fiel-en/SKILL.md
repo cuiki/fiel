@@ -1,6 +1,6 @@
 ---
 name: "fiel-en"
-description: "Fiel, a context system. Builds, audits and maintains a project's governed context (Decision, Criterion, Memory, World, Standard), its gate, what waits for the person's answer, what an agent can decide without asking, the comments on each card, the diagnosis of where to go next (/fiel-en diagnosis), the research, the model log, Claude Code prompts and the case dossier for telling the project's story."
+description: "Fiel, a context system. Builds, audits and maintains a project's governed context (Decision, Criterion, Memory, World, Standard), its gate, what waits for the person's answer, what an agent can decide without asking, the comments on each card, the diagnosis of where to go next (/fiel-en diagnosis), what changed this week (/fiel-en week), the research, the model log, Claude Code prompts and the case dossier for telling the project's story."
 ---
 
 # Fiel — a context system for working with AI
@@ -31,6 +31,7 @@ Read this file again in full in two cases: the conversation was summarized and y
 | You have to explain the board to me, or it's the first time you leave something for me there (§13) | `references/board.md` |
 | Several agents work at once (§16) | `references/several-agents.md` |
 | I ask for a diagnosis (§17) | `references/diagnosis.md` |
+| I ask for "/fiel-en week", or what changed between two dates (§13) | `references/week.md` |
 | You are about to write, review or redo a research record (§18) | `references/research.md` |
 
 ## When to use this skill
@@ -41,6 +42,7 @@ Read this file again in full in two cases: the conversation was summarized and y
 - When you're unsure whether you can do something without asking me (§19).
 - When several agents work in the project at once (§16).
 - When I ask for "/fiel-en diagnosis", or tell you I feel lost with so much to do (§17).
+- When I ask for "/fiel-en week", or what changed between two dates (§13).
 - When starting or closing a piece of research, and before proposing something that was already researched (§18).
 - Before producing anything to deliver, decide on or execute (gate, §6).
 - When preparing a prompt for Claude Code (§9).
@@ -265,6 +267,7 @@ What's left to do in a project already has its place: PROJECT-STATE (in a small 
 | until … | Blockers | What has to happen, or when, to pick it up again |
 | date | Done | The day it was finished |
 | refs: IDs | Where it helps; always on what enters or leaves an open block | Where it comes from: "refs: DEC-48". If there is no record of who decided it, "no decision" |
+| initiative: key or name | Status, if the header says where the list of initiatives lives | Which one it belongs to, written exactly as on the list: "initiative: INI-07". If you don't know which one, leave it out: you ask me when preparing the week. Don't invent initiatives or fill in cards that are already done |
 | Other | Where it helps | Where it came from, the file to review, the owner |
 
 **What goes in "To resolve"**
@@ -296,7 +299,7 @@ The board writes other lines in the same format. " ↵ " is a line break:
     - YYYY-MM-DD hh:mm · Board · P-09 «Title» · Move: from Maybe to Not now · at the end · inactive: 30 days
 
 **Applying an answer.** When a session starts (§15), read ANSWERS.md. A line of mine is unapplied when none of yours ("Applied" or "Replies") with the same ID comes after it. A card can have several in a row: apply them all, in order. For each one:
-- Chose or Other decision: record the decision in the decision log, approved by me, with the date and "board" as its source, and update the documents that cite it (§4, Synchronization). If what I chose calls for work that has no card, create it in "Maybe", with the decision in "refs", and ask me in the chat whether to move it up to "In progress". If the question was whether to do it, my yes is enough: do it.
+- Chose or Other decision: record the decision in the decision log, approved by me, with the date, "board" as its source and the options that were discarded, and update the documents that cite it (§4, Synchronization). If what I chose calls for work that has no card, create it in "Maybe", with the decision in "refs", and ask me in the chat whether to move it up to "In progress". If the question was whether to do it, my yes is enough: do it.
 - Looks good or Approved: the element becomes "approved by [me], date".
 - Try it: the element becomes "on trial, approved by [me], date", valid "until further notice". Its line stays in "To resolve" as "on trial · since date".
 - Change: make the change and, in the same reply, tell me what else it touched or what you checked (§6). If it touches more than I asked for, or is level 3, propose it to me first. Whatever changes an earlier decision marks it as superseded (§2). If the line carried several points and I name some, the rest are approved; if I name none, ask me which.

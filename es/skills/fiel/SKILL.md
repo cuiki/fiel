@@ -1,6 +1,6 @@
 ---
 name: "fiel"
-description: "Fiel, sistema de contexto. Arma, audita y mantiene el contexto gobernado de un proyecto (Decisión, Criterio, Memoria, Mundo, Estándar), su compuerta, lo que espera respuesta de la persona, lo que un agente puede decidir sin preguntar, los comentarios por tarjeta, el diagnóstico de por dónde seguir (/fiel diagnóstico), las investigaciones, la bitácora de modelos, los prompts para Claude Code y el dossier del caso para contar el proyecto."
+description: "Fiel, sistema de contexto. Arma, audita y mantiene el contexto gobernado de un proyecto (Decisión, Criterio, Memoria, Mundo, Estándar), su compuerta, lo que espera respuesta de la persona, lo que un agente puede decidir sin preguntar, los comentarios por tarjeta, el diagnóstico de por dónde seguir (/fiel diagnóstico), qué cambió en la semana (/fiel semana), las investigaciones, la bitácora de modelos, los prompts para Claude Code y el dossier del caso para contar el proyecto."
 ---
 
 # Fiel — sistema de contexto para trabajar con IA
@@ -31,6 +31,7 @@ Vuelve a leer este archivo completo en dos casos: la conversación se resumió y
 | Tengas que explicarme el tablero, o sea la primera vez que me dejas algo ahí (§13) | `references/tablero.md` |
 | Trabajen varios agentes a la vez (§16) | `references/varios-agentes.md` |
 | Te pida un diagnóstico (§17) | `references/diagnostico.md` |
+| Te pida «/fiel semana», o qué cambió entre dos fechas (§13) | `references/semana.md` |
 | Vayas a escribir, revisar o rehacer la ficha de una investigación (§18) | `references/investigaciones.md` |
 
 ## Cuándo usar esta skill
@@ -41,6 +42,7 @@ Vuelve a leer este archivo completo en dos casos: la conversación se resumió y
 - Cuando dudes si puedes hacer algo sin preguntarme (§19).
 - Cuando varios agentes trabajan en el proyecto a la vez (§16).
 - Cuando te pida «/fiel diagnóstico», o te diga que me siento perdido con tanto por hacer (§17).
+- Cuando te pida «/fiel semana», o qué cambió entre dos fechas (§13).
 - Al empezar o cerrar una investigación, y antes de proponer algo que ya se investigó (§18).
 - Antes de producir algo para entregar, decidir o ejecutar (compuerta, §6).
 - Al preparar un prompt para Claude Code (§9).
@@ -265,6 +267,7 @@ Lo que falta en un proyecto ya tiene su lugar: PROJECT-STATE (en un proyecto peq
 | hasta … | Bloqueadores | Qué tiene que pasar, o cuándo, para retomarlo |
 | fecha | Terminado | El día en que se terminó |
 | refs: IDs | Donde ayude; siempre en lo que entra o sale de un bloque abierto | De dónde sale: «refs: DEC-48». Si no consta quién lo decidió, «sin voto» |
+| iniciativa: clave o nombre | Estado, si la cabecera dice dónde está la lista de iniciativas | A cuál pertenece, escrita igual que en la lista: «iniciativa: INI-07». Si no sabes a cuál, déjala sin el dato: me lo preguntas al preparar la semana. No inventes iniciativas ni rellenes las tarjetas ya terminadas |
 | Otros | Donde ayude | De dónde salió, el archivo que hay que revisar, el dueño |
 
 **Qué va en «Por resolver»**
@@ -296,7 +299,7 @@ El tablero escribe otras líneas con el mismo formato. « ↵ » es un salto de 
     - AAAA-MM-DD hh:mm · Tablero · P-09 «Título» · Mover: de Tal vez a Ahora no · al final · por inactividad: 30 días
 
 **Aplicar una respuesta.** Al empezar una sesión (§15), lee ANSWERS.md. Una línea mía está sin aplicar cuando después de ella no hay una tuya («Aplicada» o «Contesta») con el mismo ID. Una tarjeta puede tener varias seguidas: van todas, en orden. Para cada una:
-- Eligió u Otra decisión: registra la decisión en la bitácora de decisiones, aprobada por mí, con la fecha y «tablero» como fuente, y actualiza los documentos que la citan (§4, Sincronización). Si lo que elegí pide un trabajo que no tiene tarjeta, créala en «Tal vez», con la decisión en «refs», y pregúntame en el chat si la subo a «En curso». Si la pregunta era si lo hacías, mi sí basta: hazlo.
+- Eligió u Otra decisión: registra la decisión en la bitácora de decisiones, aprobada por mí, con la fecha, «tablero» como fuente y las opciones que se descartaron, y actualiza los documentos que la citan (§4, Sincronización). Si lo que elegí pide un trabajo que no tiene tarjeta, créala en «Tal vez», con la decisión en «refs», y pregúntame en el chat si la subo a «En curso». Si la pregunta era si lo hacías, mi sí basta: hazlo.
 - Está bien o Aprobado: el elemento queda «aprobado por [yo], fecha».
 - Probar: el elemento queda «a prueba, aprobado por [yo], fecha», con vigencia «hasta nuevo aviso». Su línea se queda en «Por resolver» como «a prueba · desde fecha».
 - Cambiar: haz el cambio y, en la misma respuesta, dime qué más tocó o qué revisaste (§6). Si toca más de lo que pedí, o es de nivel 3, propónmelo antes. Lo que cambie una decisión anterior la marca como superada (§2). Si la línea traía varios puntos y nombro algunos, los demás quedan aprobados; si no nombro ninguno, pregúntame cuáles.
