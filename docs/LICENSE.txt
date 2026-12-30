@@ -1,0 +1,14 @@
+Fiel · the website (docs/)
+
+The MIT license at the root of this repository covers Fiel: the skill, the templates and the board.
+It does not cover the text, drawings and images of this website, which are
+© 2026 Darío Muñoz González. All rights reserved.
+The typefaces keep their own licenses, in assets/fonts.
+
+
+Fiel · el sitio (docs/)
+
+La licencia MIT de la raíz de este repositorio cubre Fiel: la skill, las plantillas y el tablero.
+No cubre los textos, los dibujos ni las imágenes de este sitio, que son
+© 2026 Darío Muñoz González. Todos los derechos reservados.
+Las tipografías conservan su propia licencia, en assets/fonts.

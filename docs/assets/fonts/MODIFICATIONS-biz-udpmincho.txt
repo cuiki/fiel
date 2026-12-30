@@ -1,0 +1,31 @@
+BIZ UDPMincho, modified for the Fiel site
+==========================================
+
+File: biz-udpmincho-latin-400-normal-fiel.woff2
+Made from: biz-udpmincho-latin-400-normal.woff2 (Fontsource 5.3.1, Latin subset, unchanged; kept in the project's working folder, not on this site)
+Date: 11 December 2026
+
+What changed
+  Only the horizontal spacing of four glyphs: the curly quotes
+  U+2018 ‘  U+2019 ’  U+201C “  U+201D ”
+  In the original they are half an em wide (1024 of 2048 units), made for Japanese text.
+  In Latin text that leaves a gap ("what’ s"). Each one now takes its drawing plus 110 units
+  on each side (529 units for the single quotes, 918 for the double). The outlines are not
+  redrawn; they are only moved. Nothing else in the font changed.
+
+Why
+  So the headings keep the typeface Darío chose without the gap after apostrophes.
+
+How to redo it
+  If the font is updated, run tools/fuentes/estrechar-comillas.py again (it lives in the
+  project's working folder, not on this site).
+
+Licence
+  The modified font is still under the SIL Open Font License 1.1 (LICENSE-biz-udpmincho.txt).
+  Copyright 2022 The BIZ UDMincho Project Authors. The font has no Reserved Font Name.
+
+---
+
+Español: copia modificada de BIZ UDPMincho. Solo cambia el espaciado de las cuatro comillas
+curvas (529 y 918 unidades en lugar de 1024) para quitar el hueco en texto latino. Sigue bajo
+la OFL 1.1. Si se actualiza la fuente, hay que volver a hacerla.
